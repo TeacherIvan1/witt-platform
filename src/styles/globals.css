@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --witt-chalk: #F6F4EE;
+    --witt-putty: #EAE6DC;
+    --witt-ink: #141413;
+    --witt-cobalt: #1A4BFF;
+    --witt-lime: #C8F53B;
+    --witt-slate: #4B4A45;
+    --witt-hairline: #D4CFC3;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--witt-chalk);
+    color: var(--witt-ink);
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  html,
+  body {
+    overflow-x: clip;
+    max-width: 100%;
+    background-color: var(--witt-chalk);
+  }
+}
+
+.font-display-witt {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom tactile scrollbar in Electric Cobalt */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #EAE6DC;
+}
+::-webkit-scrollbar-thumb {
+  background: #1A4BFF;
+  border-radius: 999px;
+  border: 2px solid #EAE6DC;
+}
