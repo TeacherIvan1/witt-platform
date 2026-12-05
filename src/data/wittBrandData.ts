@@ -1,0 +1,764 @@
+import type {
+  BehindTheWorkItem,
+  CapabilityTag,
+  FaqItem,
+  FounderMember,
+  Lang,
+  OfficePrinciple,
+  SectorItem,
+  WorkDimension,
+} from '../types/wittBrand';
+
+const BASE = import.meta.env.BASE_URL;
+export const wittAsset = (relativePath: string) =>
+  `${BASE}${relativePath.replace(/^\/+/, '')}`;
+
+export const WITT_BRAND_CONFIG = {
+  brand: 'witt',
+  expansion: 'Whatever It Takes',
+  whatsappNumber: '59177123456',
+  email: 'info@witt.bo',
+  foundersEmail: 'fundadores@witt.bo',
+  location: {
+    es: 'Latinoamérica · Atención digital global',
+    en: 'Latin America · Global digital studio',
+  },
+  hours: {
+    es: { label: 'Lunes a viernes', value: '09:00 – 18:00' },
+    en: { label: 'Monday–Friday', value: '09:00 – 18:00' },
+  },
+};
+
+export function buildWhatsAppUrl(message: string): string {
+  return `https://wa.me/${WITT_BRAND_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
+
+export const FOUNDERS_BY_LANG: Record<Lang, FounderMember[]> = {
+  es: [
+    {
+      id: 'laura',
+      name: 'Laura Ledezma',
+      role: 'COFUNDADORA · DISEÑO, MARCA Y CAMPAÑAS',
+      specialty: 'Identidad visual, rediseño web y adquisición pagada',
+      bio: 'Traduce la personalidad de cada negocio en experiencias claras, interfaces confiables y campañas publicitarias enfocadas en resultados reales.',
+      image: wittAsset('images/witt/team/laura-ledezma.webp'),
+      pillars: ['Diseño y Marca', 'Catálogos y Web', 'Campañas Ads'],
+      email: 'laura@witt.bo',
+    },
+    {
+      id: 'majo',
+      name: 'Majo Iriarte',
+      role: 'COFUNDADORA · IMPLEMENTACIÓN, CAPACITACIÓN Y SOPORTE',
+      specialty: 'Acompañamiento, gestión web y transferencia de conocimiento',
+      bio: 'Asegura que cada herramienta implementada funcione en la operación diaria y capacita al equipo cliente para usarla con total autonomía.',
+      image: wittAsset('images/witt/team/majo-iriarte.webp'),
+      pillars: ['Capacitación', 'Soporte Web', 'Operación Diaria'],
+      email: 'majo@witt.bo',
+    },
+    {
+      id: 'ricardo',
+      name: 'Ricardo Rivero',
+      role: 'COFUNDADOR · DESARROLLO WEB, SAAS Y AUTOMATIZACIÓN',
+      specialty: 'Software modular, reservas, citas y flujos automatizados',
+      bio: 'Construye sistemas web, herramientas de agendamiento, plataformas SaaS e integraciones que reducen tareas manuales y ordenan procesos.',
+      image: wittAsset('images/witt/team/ricardo-rivero.webp'),
+      pillars: ['Desarrollo Web', 'Reservas y SaaS', 'Automatización'],
+      email: 'ricardo@witt.bo',
+    },
+    {
+      id: 'ivan',
+      name: 'Teacher Ivan',
+      role: 'COFUNDADOR · INDEXACIÓN, MÉTRICAS Y EDUCACIÓN DIGITAL',
+      specialty: 'SEO técnico en Google, analítica y guías de aprendizaje',
+      bio: 'Conecta indexación en Google, medición limpia de métricas y formación práctica para que cada negocio entienda y aproveche su ecosistema digital.',
+      image: wittAsset('images/witt/team/teacher-ivan.webp'),
+      pillars: ['Indexación Google', 'Métricas', 'Guías y Enseñanza'],
+      email: 'ivan@witt.bo',
+    },
+  ],
+  en: [
+    {
+      id: 'laura',
+      name: 'Laura Ledezma',
+      role: 'CO-FOUNDER · DESIGN, BRAND & CAMPAIGNS',
+      specialty: 'Visual identity, brand redesign & paid acquisition',
+      bio: 'Turns each business identity into clear interfaces, cohesive digital design systems, and accountable advertising campaigns.',
+      image: wittAsset('images/witt/team/laura-ledezma.webp'),
+      pillars: ['Brand Redesign', 'Web & Catalogs', 'Ad Campaigns'],
+      email: 'laura@witt.bo',
+    },
+    {
+      id: 'majo',
+      name: 'Majo Iriarte',
+      role: 'CO-FOUNDER · IMPLEMENTATION, TRAINING & SUPPORT',
+      specialty: 'Client onboarding, web service management & enablement',
+      bio: 'Ensures every deployed tool fits daily operations smoothly and trains your team so they manage their digital stack with confidence.',
+      image: wittAsset('images/witt/team/majo-iriarte.webp'),
+      pillars: ['Team Training', 'Web Support', 'Daily Operations'],
+      email: 'majo@witt.bo',
+    },
+    {
+      id: 'ricardo',
+      name: 'Ricardo Rivero',
+      role: 'CO-FOUNDER · WEB ENGINEERING, SAAS & AUTOMATION',
+      specialty: 'Custom web tools, booking engines & workflow automation',
+      bio: 'Engineers web platforms, reservation and appointment systems, B2B SaaS products, and automations that cut repetitive manual work.',
+      image: wittAsset('images/witt/team/ricardo-rivero.webp'),
+      pillars: ['Web & SaaS', 'Booking Systems', 'Automation'],
+      email: 'ricardo@witt.bo',
+    },
+    {
+      id: 'ivan',
+      name: 'Teacher Ivan',
+      role: 'CO-FOUNDER · GOOGLE INDEXING, METRICS & ENABLEMENT',
+      specialty: 'Technical SEO, telemetry dashboards & practical guides',
+      bio: 'Connects Google indexing, reliable event metrics, and clear training materials so clients understand and grow their digital tools.',
+      image: wittAsset('images/witt/team/teacher-ivan.webp'),
+      pillars: ['Google Indexing', 'Metrics Tracking', 'Knowledge Transfer'],
+      email: 'ivan@witt.bo',
+    },
+  ],
+};
+
+export const WORK_DIMENSIONS_BY_LANG: Record<Lang, WorkDimension[]> = {
+  es: [
+    {
+      index: '01',
+      title: 'Desarrollar',
+      subtitle: 'Tecnología adaptada a la necesidad real',
+      description:
+        'Creamos sitios web, catálogos, menús digitales, sistemas de reservas, software SaaS y automatizaciones pensadas para el funcionamiento concreto de tu negocio.',
+      highlights: ['Sitios web y catálogos', 'Reservas, citas y SaaS', 'Flujos automatizados'],
+    },
+    {
+      index: '02',
+      title: 'Implementar',
+      subtitle: 'Integración ordenada en la operación diaria',
+      description:
+        'Dejamos cada herramienta conectada con WhatsApp, buscadores, métricas y canales comerciales sin interrumpir el ritmo de trabajo de tu equipo.',
+      highlights: ['Conexión con WhatsApp', 'Indexación en Google', 'Medición y campañas'],
+    },
+    {
+      index: '03',
+      title: 'Capacitar y Soportar',
+      subtitle: 'Autonomía real con acompañamiento continuo',
+      description:
+        'No entregamos una caja negra: enseñamos a tu equipo a gestionar contenidos y herramientas con guías prácticas, y respaldamos la operación con soporte y mantenimiento.',
+      highlights: ['Capacitación práctica', 'Guías y tutoriales', 'Mantenimiento continuo'],
+    },
+  ],
+  en: [
+    {
+      index: '01',
+      title: 'Develop',
+      subtitle: 'Technology tailored to real operations',
+      description:
+        'We build websites, digital catalogs, QR menus, booking and appointment tools, B2B SaaS products, and automations aligned to how your business actually works.',
+      highlights: ['Websites & catalogs', 'Bookings, scheduling & SaaS', 'Workflow automation'],
+    },
+    {
+      index: '02',
+      title: 'Implement',
+      subtitle: 'Seamless integration into daily workflows',
+      description:
+        'Every solution goes live connected to WhatsApp, Google indexing, event metrics, and customer touchpoints without disrupting your daily operations.',
+      highlights: ['WhatsApp integration', 'Google indexing & SEO', 'Metrics & ad funnels'],
+    },
+    {
+      index: '03',
+      title: 'Train & Support',
+      subtitle: 'Real autonomy backed by ongoing maintenance',
+      description:
+        'Your relationship with witt never stops at launch: we train your staff with clear guides so they stay autonomous, backed by proactive maintenance and technical support.',
+      highlights: ['Hands-on training', 'Clear user guides', 'Ongoing web maintenance'],
+    },
+  ],
+};
+
+export const VALUES_BY_LANG: Record<Lang, string[]> = {
+  es: [
+    'Determinación',
+    'Innovación aplicada',
+    'Profesionalismo',
+    'Cercanía',
+    'Eficiencia',
+    'Adaptabilidad',
+    'Transferencia de conocimiento',
+  ],
+  en: [
+    'Determination',
+    'Applied Innovation',
+    'Professionalism',
+    'Approachability',
+    'Efficiency',
+    'Adaptability',
+    'Knowledge Transfer',
+  ],
+};
+
+export const SECTORS_BY_LANG: Record<Lang, SectorItem[]> = {
+  es: [
+    {
+      id: 'gastronomia',
+      name: 'Gastronomía',
+      examples: 'Restaurantes, cafeterías y cocinas digitales',
+      needsSolved:
+        'Menús digitales actualizables al instante, pedidos directos por WhatsApp y visibilidad local en Google.',
+      recommendedTools: ['Menú digital QR', 'Pedidos vía WhatsApp', 'Google Business & SEO'],
+    },
+    {
+      id: 'hoteleria',
+      name: 'Hotelería',
+      examples: 'Hoteles, alojamientos y hospedajes boutique',
+      needsSolved:
+        'Presencia web sólida, motores de consulta o reservas directas y automatización de respuestas a huéspedes.',
+      recommendedTools: ['Web de reservas', 'Catálogo de habitaciones', 'Mensajería automatizada'],
+    },
+    {
+      id: 'salud',
+      name: 'Clínicas y Salud',
+      examples: 'Clínicas, centros médicos y consultorios profesionales',
+      needsSolved:
+        'Agendamiento ordenado de citas, recordatorios automáticos y directorio claro de especialidades y médicos.',
+      recommendedTools: ['Sistema de citas', 'Recordatorios automáticos', 'Web informativa'],
+    },
+    {
+      id: 'educacion',
+      name: 'Educación',
+      examples: 'Colegios, universidades e instituciones educativas',
+      needsSolved:
+        'Portales claros de admisiones, automatización de solicitudes de información y capacitación a personal administrativo.',
+      recommendedTools: ['Portal institucional', 'Formularios automatizados', 'Capacitación interna'],
+    },
+    {
+      id: 'turismo',
+      name: 'Turismo',
+      examples: 'Agencias de viaje y operadores turísticos',
+      needsSolved:
+        'Catálogos visuales de paquetes y rutas, solicitudes rápidas por WhatsApp y campañas estacionales medibles.',
+      recommendedTools: ['Catálogo de experiencias', 'Reservas directas', 'Campañas Ads + Métricas'],
+    },
+    {
+      id: 'comercio',
+      name: 'Comercio y PyMEs',
+      examples: 'Tiendas, emprendedores y negocios locales',
+      needsSolved:
+        'Profesionalizar la presencia digital, mostrar productos sin fricción y centralizar consultas en un solo flujo.',
+      recommendedTools: ['Catálogo interactivo', 'Rediseño de marca', 'Automatización de ventas'],
+    },
+    {
+      id: 'deportes',
+      name: 'Centros Deportivos',
+      examples: 'Gimnasios, centros de entrenamiento y clubes',
+      needsSolved:
+        'Reserva de clases o canchas, gestión digital de planes y seguimiento claro de nuevos inscritos.',
+      recommendedTools: ['Agenda de clases', 'Catálogo de membresías', 'Métricas de conversión'],
+    },
+    {
+      id: 'b2b-saas',
+      name: 'B2B y SaaS',
+      examples: 'Empresas de servicios, software y startups',
+      needsSolved:
+        'Plataformas SaaS a medida, gestión de servicios web, indexación técnica, medición de eventos y campañas escalables.',
+      recommendedTools: ['Producto SaaS B2B', 'Gestión web + SLA', 'SEO, Métricas y Ads'],
+    },
+  ],
+  en: [
+    {
+      id: 'gastronomia',
+      name: 'Gastronomy',
+      examples: 'Restaurants, coffee shops & food brands',
+      needsSolved:
+        'Instantly editable QR digital menus, streamlined WhatsApp ordering, and crisp local search visibility.',
+      recommendedTools: ['QR Digital Menu', 'WhatsApp Ordering', 'Local Google Indexing'],
+    },
+    {
+      id: 'hoteleria',
+      name: 'Hospitality',
+      examples: 'Hotels, lodges & boutique stays',
+      needsSolved:
+        'Trust-building web presence, direct booking inquiry flows, and automated guest follow-up.',
+      recommendedTools: ['Direct Booking Web', 'Room Catalog', 'Automated Inquiries'],
+    },
+    {
+      id: 'salud',
+      name: 'Clinics & Healthcare',
+      examples: 'Clinics, care centers & private practices',
+      needsSolved:
+        'Frictionless appointment scheduling, automated patient reminders, and clear specialist directories.',
+      recommendedTools: ['Appointment System', 'Automated Reminders', 'Accessible Clinic Site'],
+    },
+    {
+      id: 'educacion',
+      name: 'Education',
+      examples: 'Schools, universities & training institutes',
+      needsSolved:
+        'Structured admissions portals, automated inquiry routing, and staff training for autonomous updates.',
+      recommendedTools: ['Institutional Portal', 'Automated Admissions', 'Staff Enablement'],
+    },
+    {
+      id: 'turismo',
+      name: 'Tourism',
+      examples: 'Travel agencies & tour operators',
+      needsSolved:
+        'Visual itinerary catalogs, instant WhatsApp quote requests, and measurable seasonal campaigns.',
+      recommendedTools: ['Tour Catalog', 'Booking Requests', 'Ads & Tracking'],
+    },
+    {
+      id: 'comercio',
+      name: 'Retail & Small Business',
+      examples: 'Shops, entrepreneurs & growing local brands',
+      needsSolved:
+        'Professional digital presence, mobile product catalogs, and simplified order capture.',
+      recommendedTools: ['Digital Catalog', 'Brand Redesign', 'Sales Automation'],
+    },
+    {
+      id: 'deportes',
+      name: 'Sports Centers',
+      examples: 'Gyms, training facilities & sports clubs',
+      needsSolved:
+        'Class and court booking flows, clear membership showcases, and measurable lead acquisition.',
+      recommendedTools: ['Class Scheduling', 'Membership Portal', 'Conversion Tracking'],
+    },
+    {
+      id: 'b2b-saas',
+      name: 'B2B & SaaS',
+      examples: 'Software startups & B2B service teams',
+      needsSolved:
+        'Modular SaaS applications, managed web operations, technical Google indexing, server-side metrics, and ad campaigns.',
+      recommendedTools: ['B2B SaaS Core', 'Managed Web Ops', 'SEO, Metrics & Ads'],
+    },
+  ],
+};
+
+export const PRINCIPLES_BY_LANG: Record<Lang, OfficePrinciple[]> = {
+  es: [
+    {
+      number: '01',
+      title: 'LA TECNOLOGÍA DEBE RESOLVER, NO COMPLICAR',
+      description:
+        'No creemos en sumar complejidad técnica solo para sonar sofisticados. Cuestionamos el brief desde el inicio para diseñar la herramienta exacta que tu equipo sí va a usar todos los días.',
+      tag: 'Soluciones prácticas',
+    },
+    {
+      number: '02',
+      title: 'DESARROLLAMOS Y ENSEÑAMOS A USARLO',
+      description:
+        'Un proyecto de witt no termina el día que se publica la web o la automatización. Capacitamos a tu personal con guías comprensibles para que tengan autonomía real sin depender de terceros para cada cambio.',
+      tag: 'Autonomía del cliente',
+    },
+    {
+      number: '03',
+      title: 'DISEÑO SIN ESTRATEGIA ES SOLO DECORACIÓN',
+      description:
+        'Cuidamos cada detalle visual bajo nuestro sistema Dynamic Digital, pero siempre conectado a objetivos concretos: carga rápida, indexación en Google, medición confiable de métricas y conversión directa.',
+      tag: 'Impacto medible',
+    },
+    {
+      number: '04',
+      title: 'CERO PROMESAS VACÍAS, MÁXIMA EJECUCIÓN',
+      description:
+        'Whatever It Takes significa compromiso real y comunicación honesta sin rodeos. Mostramos demostraciones reales, explicamos cada paso en lenguaje cotidiano y respaldamos lo implementado con soporte continuo.',
+      tag: 'Compromiso Whatever It Takes',
+    },
+  ],
+  en: [
+    {
+      number: '01',
+      title: 'TECHNOLOGY SHOULD SOLVE, NOT COMPLICATE',
+      description:
+        'We never add technical complexity just to sound impressive. We review your operational reality first so every website, booking flow, or SaaS tool gets used comfortably every day.',
+      tag: 'Practical engineering',
+    },
+    {
+      number: '02',
+      title: 'WE BUILD IT AND TRAIN YOUR TEAM',
+      description:
+        'Launch day is not the finish line. We provide hands-on training and clear documentation so your staff understands and operates your new digital tools with real independence.',
+      tag: 'Client autonomy',
+    },
+    {
+      number: '03',
+      title: 'DESIGN WITHOUT STRATEGY IS JUST DECOR',
+      description:
+        'We care deeply about bold, clean design—paired directly with fast loading speeds, Google indexing, clean event telemetry, and frictionless WhatsApp conversion.',
+      tag: 'Wired to outcomes',
+    },
+    {
+      number: '04',
+      title: 'ZERO HYPE, RELENTLESS EXECUTION',
+      description:
+        'Whatever It Takes means honest communication, realistic timelines, and four senior founders staying accountable through development, training, and ongoing maintenance.',
+      tag: 'Whatever It Takes',
+    },
+  ],
+};
+
+export const CAPABILITIES_BY_LANG: Record<Lang, CapabilityTag[]> = {
+  es: [
+    {
+      id: 'cap-web',
+      label: 'Desarrollo Web Corporativo',
+      serviceId: 'web-dev',
+      category: 'Presencia Digital',
+      detail: 'Sitios web claros, rápidos y adaptados a móvil para presentar tu negocio con profesionalismo.',
+      deliverable: 'Arquitectura web + diseño responsive + conexión directa a WhatsApp',
+    },
+    {
+      id: 'cap-menus',
+      label: 'Catálogos y Menús Digitales',
+      serviceId: 'catalogs-menus',
+      category: 'Gastronomía y Comercio',
+      detail: 'Cartas QR y catálogos de productos fáciles de actualizar para restaurantes, tiendas y servicios.',
+      deliverable: 'Catálogo interactivo administrable con envío de pedidos por WhatsApp',
+    },
+    {
+      id: 'cap-booking',
+      label: 'Reservas y Agendamiento',
+      serviceId: 'booking-scheduling',
+      category: 'Operación de Clientes',
+      detail: 'Sistemas de citas y reservas en línea pensados para clínicas, hoteles, turismo y centros deportivos.',
+      deliverable: 'Calendario en línea + confirmaciones automáticas + control de cupos',
+    },
+    {
+      id: 'cap-auto',
+      label: 'Automatización de Procesos',
+      serviceId: 'automation',
+      category: 'Eficiencia Operativa',
+      detail: 'Conectamos formularios, WhatsApp, CRM y hojas internas para eliminar tareas manuales repetitivas.',
+      deliverable: 'Flujos integrados entre herramientas + alertas automáticas',
+    },
+    {
+      id: 'cap-saas',
+      label: 'Productos SaaS B2B',
+      serviceId: 'saas',
+      category: 'Software Escalable',
+      detail: 'Desarrollo de herramientas web modulares y portales de clientes listos para operar por suscripción.',
+      deliverable: 'Plataforma web multiusuario + paneles de administración y control',
+    },
+    {
+      id: 'cap-training',
+      label: 'Capacitación y Guías',
+      serviceId: 'training',
+      category: 'Transferencia de Conocimiento',
+      detail: 'Enseñamos a tu equipo a usar, editar y aprovechar cada herramienta digital implementada.',
+      deliverable: 'Sesiones prácticas en vivo + manuales breves y material de apoyo',
+    },
+    {
+      id: 'cap-support',
+      label: 'Soporte y Mantenimiento Web',
+      serviceId: 'support',
+      category: 'Continuidad Técnica',
+      detail: 'Gestión de servicios web, actualizaciones, monitoreo de disponibilidad y asistencia técnica oportuna.',
+      deliverable: 'Mantenimiento preventivo + respaldo + gestión de hosting y rendimiento',
+    },
+    {
+      id: 'cap-brand',
+      label: 'Rediseño de Marca',
+      serviceId: 'brand-growth',
+      category: 'Identidad Visual',
+      detail: 'Actualización de imagen, sistemas visuales, tipografía y piezas comerciales listas para vender.',
+      deliverable: 'Sistema visual adaptable + componentes de marca y UI',
+    },
+    {
+      id: 'cap-google',
+      label: 'Indexación en Google y SEO',
+      serviceId: 'brand-growth',
+      category: 'Visibilidad Orgánica',
+      detail: 'Rastreo técnico, sitemaps, datos estructurados y optimización para que tu negocio aparezca en Google.',
+      deliverable: 'Auditoría Search Console + Schema JSON-LD + velocidad optimizada',
+    },
+    {
+      id: 'cap-metrics',
+      label: 'Medición de Métricas',
+      serviceId: 'brand-growth',
+      category: 'Datos y Claridad',
+      detail: 'Configuración limpia de eventos de conversión y tableros para saber exactamente qué funciona.',
+      deliverable: 'Instrumentación de eventos + tablero de indicadores clave',
+    },
+    {
+      id: 'cap-ads',
+      label: 'Campañas Publicitarias',
+      serviceId: 'brand-growth',
+      category: 'Adquisición Pagada',
+      detail: 'Gestión de anuncios en Google y Meta enfocada en consultas reales y retorno transparente.',
+      deliverable: 'Estructura de campañas + creatividades + optimización semanal',
+    },
+    {
+      id: 'cap-wa',
+      label: 'Embudos con WhatsApp',
+      serviceId: 'automation',
+      category: 'Conversión Directa',
+      detail: 'Mensajes prellenados por servicio, respuestas rápidas y ordenamiento de solicitudes entrantes.',
+      deliverable: 'Enlace inteligente por servicio + flujo de atención inicial',
+    },
+  ],
+  en: [
+    {
+      id: 'cap-web',
+      label: 'Business Web Development',
+      serviceId: 'web-dev',
+      category: 'Digital Presence',
+      detail: 'Fast, mobile-first websites engineered to present your business clearly and convert visitors.',
+      deliverable: 'Custom web architecture + responsive UI + direct WhatsApp hooks',
+    },
+    {
+      id: 'cap-menus',
+      label: 'Digital Catalogs & QR Menus',
+      serviceId: 'catalogs-menus',
+      category: 'Hospitality & Retail',
+      detail: 'Self-editable product catalogs and restaurant menus ready for instant mobile browsing.',
+      deliverable: 'Interactive catalog + WhatsApp order routing',
+    },
+    {
+      id: 'cap-booking',
+      label: 'Booking & Scheduling Systems',
+      serviceId: 'booking-scheduling',
+      category: 'Client Operations',
+      detail: 'Online appointment and reservation workflows tailored to clinics, hotels, tours, and gyms.',
+      deliverable: 'Online calendar + automated confirmations + slot management',
+    },
+    {
+      id: 'cap-auto',
+      label: 'Workflow Automation',
+      serviceId: 'automation',
+      category: 'Operational Efficiency',
+      detail: 'Connect forms, WhatsApp, CRMs, and internal spreadsheets to eliminate repetitive manual entry.',
+      deliverable: 'API & webhook integrations + automated team notifications',
+    },
+    {
+      id: 'cap-saas',
+      label: 'B2B SaaS Software',
+      serviceId: 'saas',
+      category: 'Modular Software',
+      detail: 'Multi-tenant web tools and customer portals built for reliability and recurring usage.',
+      deliverable: 'Custom web application + admin & client dashboards',
+    },
+    {
+      id: 'cap-training',
+      label: 'Team Training & Guides',
+      serviceId: 'training',
+      category: 'Knowledge Transfer',
+      detail: 'We teach your team how to manage, update, and get real daily value from every tool shipped.',
+      deliverable: 'Live walkthrough sessions + concise playbooks',
+    },
+    {
+      id: 'cap-support',
+      label: 'Web Management & Support',
+      serviceId: 'support',
+      category: 'Technical Continuity',
+      detail: 'Managed hosting, updates, uptime checks, speed optimization, and responsive technical support.',
+      deliverable: 'Preventive maintenance + backups + managed deployments',
+    },
+    {
+      id: 'cap-brand',
+      label: 'Brand Redesign',
+      serviceId: 'brand-growth',
+      category: 'Visual Identity',
+      detail: 'Modern identity overhauls, component libraries, and commercial collateral built for clarity.',
+      deliverable: 'Visual identity system + reusable UI & deck assets',
+    },
+    {
+      id: 'cap-google',
+      label: 'Google Indexing & Technical SEO',
+      serviceId: 'brand-growth',
+      category: 'Organic Visibility',
+      detail: 'Crawlability, XML sitemaps, structured schema, and Core Web Vitals optimization.',
+      deliverable: 'Search Console setup + JSON-LD schema + performance pass',
+    },
+    {
+      id: 'cap-metrics',
+      label: 'Metrics & Event Tracking',
+      serviceId: 'brand-growth',
+      category: 'Data Clarity',
+      detail: 'Clean conversion instrumentation and KPI dashboards your whole team can understand.',
+      deliverable: 'Conversion tracking + executive KPI view',
+    },
+    {
+      id: 'cap-ads',
+      label: 'Advertising Campaigns',
+      serviceId: 'brand-growth',
+      category: 'Paid Acquisition',
+      detail: 'Focused Google and Meta ad campaigns aligned with landing pages and measurable leads.',
+      deliverable: 'Campaign setup + creative variants + weekly optimization',
+    },
+    {
+      id: 'cap-wa',
+      label: 'WhatsApp Conversion Flows',
+      serviceId: 'automation',
+      category: 'Direct Conversion',
+      detail: 'Pre-filled service intents and clean inquiry routing straight into your sales channel.',
+      deliverable: 'Service-specific WhatsApp triggers + structured intake',
+    },
+  ],
+};
+
+export const BEHIND_THE_WORK_BY_LANG: Record<Lang, BehindTheWorkItem[]> = {
+  es: [
+    {
+      id: 'btw-1',
+      title: 'Sitios web, catálogos y menús QR',
+      category: 'SOLUCIONES WEB',
+      caption: 'Experiencias rápidas para gastronomía, hotelería y comercios conectadas a WhatsApp.',
+      image: wittAsset('images/witt/editorial/editorial-web-catalogs.png'),
+    },
+    {
+      id: 'btw-2',
+      title: 'Carpeta corporativa Dynamic Digital',
+      category: 'SISTEMA DE MARCA',
+      caption: 'Identidad oficial en Graphite, Off White y cortes diagonales Acid Green.',
+      image: wittAsset('images/witt/editorial/brand-folder.webp'),
+    },
+    {
+      id: 'btw-3',
+      title: 'Reservas, citas y automatización',
+      category: 'PROCESOS DIGITALES',
+      caption: 'Menos tareas repetitivas mediante agendas en línea y flujos conectados.',
+      image: wittAsset('images/witt/editorial/editorial-bookings-automation.png'),
+    },
+    {
+      id: 'btw-4',
+      title: 'Desarrollar · Implementar · Capacitar',
+      category: 'METODOLOGÍA WITT',
+      caption: 'Acompañamos a tu equipo con guías prácticas para que domine sus herramientas.',
+      image: wittAsset('images/witt/editorial/editorial-training-autonomy.png'),
+    },
+    {
+      id: 'btw-5',
+      title: 'Diagnóstico y propuesta comercial',
+      category: 'ESTRATEGIA CLARA',
+      caption: 'Alcance concreto, diagnóstico honesto y próximos pasos definidos desde el día uno.',
+      image: wittAsset('images/witt/editorial/brand-proposal.webp'),
+    },
+    {
+      id: 'btw-6',
+      title: 'SaaS, indexación Google y campañas',
+      category: 'TECNOLOGÍA Y DATOS',
+      caption: 'Software modular, posicionamiento técnico, métricas confiables y pauta digital.',
+      image: wittAsset('images/witt/editorial/editorial-saas-growth.png'),
+    },
+  ],
+  en: [
+    {
+      id: 'btw-1',
+      title: 'Websites, Catalogs & QR Menus',
+      category: 'WEB SOLUTIONS',
+      caption: 'Fast mobile experiences for hospitality, food, and retail wired straight to WhatsApp.',
+      image: wittAsset('images/witt/editorial/editorial-web-catalogs.png'),
+    },
+    {
+      id: 'btw-2',
+      title: 'Dynamic Digital Brand Folder',
+      category: 'BRAND SYSTEM',
+      caption: 'Official Graphite, Off White, and Acid Green diagonal brand system.',
+      image: wittAsset('images/witt/editorial/brand-folder.webp'),
+    },
+    {
+      id: 'btw-3',
+      title: 'Bookings & Workflow Automation',
+      category: 'DIGITAL OPERATIONS',
+      caption: 'Fewer repetitive tasks through connected calendars and automated confirmations.',
+      image: wittAsset('images/witt/editorial/editorial-bookings-automation.png'),
+    },
+    {
+      id: 'btw-4',
+      title: 'Develop · Implement · Train',
+      category: 'WITT METHODOLOGY',
+      caption: 'We train your team with practical guides so they run their tools independently.',
+      image: wittAsset('images/witt/editorial/editorial-training-autonomy.png'),
+    },
+    {
+      id: 'btw-5',
+      title: 'Clear Diagnostic & Proposal',
+      category: 'STRUCTURED SCOPE',
+      caption: 'Transparent scope, practical diagnostics, and defined next steps from day one.',
+      image: wittAsset('images/witt/editorial/brand-proposal.webp'),
+    },
+    {
+      id: 'btw-6',
+      title: 'SaaS, Google Indexing & Campaigns',
+      category: 'TECH & DATA',
+      caption: 'Modular software, technical SEO, reliable metrics, and paid campaign management.',
+      image: wittAsset('images/witt/editorial/editorial-saas-growth.png'),
+    },
+  ],
+};
+
+export const FAQS_BY_LANG: Record<Lang, FaqItem[]> = {
+  es: [
+    {
+      id: 'faq-1',
+      question: '¿Qué incluye exactamente la capacitación cuando terminan un proyecto?',
+      answer:
+        'Cada entrega incluye sesiones prácticas con tu equipo y guías paso a paso adaptadas a tu operación. El objetivo es que sepan actualizar contenidos, gestionar reservas o catálogos y leer sus métricas sin depender de soporte externo para tareas cotidianas.',
+    },
+    {
+      id: 'faq-2',
+      question: '¿Cuál es la diferencia entre capacitación y soporte y mantenimiento?',
+      answer:
+        'La capacitación desarrolla el conocimiento y la autonomía de tu equipo para usar las herramientas todos los días. El soporte y mantenimiento cubre actualizaciones técnicas, monitoreo, copias de seguridad y resolución rápida ante cualquier incidencia.',
+    },
+    {
+      id: 'faq-3',
+      question: '¿Trabajan solo con los siete sectores listados o también con empresas B2B y SaaS?',
+      answer:
+        'Tenemos experiencia directa en gastronomía, hotelería, clínicas y salud, educación, turismo, comercio minorista y centros deportivos, y aplicamos la misma metodología práctica para empresas B2B, startups SaaS y equipos que necesitan automatización, SEO y campañas.',
+    },
+    {
+      id: 'faq-4',
+      question: '¿Cómo iniciamos un proyecto con witt?',
+      answer:
+        'El primer paso es una conversación breve por WhatsApp o formulario. Escuchamos cómo opera hoy tu negocio, identificamos qué herramienta genera mayor impacto primero y te enviamos una propuesta clara de alcance, tiempos y capacitación.',
+    },
+    {
+      id: 'faq-5',
+      question: '¿Pueden rediseñar nuestra marca o sitio actual sin perder posicionamiento en Google?',
+      answer:
+        'Sí. Al ejecutar un rediseño cuidamos redirecciones, estructura de URLs, marcado Schema JSON-LD, velocidad de carga e indexación en Google Search Console para proteger y fortalecer tu visibilidad orgánica.',
+    },
+    {
+      id: 'faq-6',
+      question: '¿Cómo funciona la medición de métricas y campañas publicitarias?',
+      answer:
+        'Configuramos primero una medición confiable de eventos clave (formularios, clics a WhatsApp, reservas o registros SaaS) y sobre esa base gestionamos campañas en Google y Meta Ads con reportes claros y comprensibles.',
+    },
+  ],
+  en: [
+    {
+      id: 'faq-1',
+      question: 'What is included in your training and knowledge transfer?',
+      answer:
+        'Every project includes live hands-on walkthroughs with your staff plus concise guides tailored to your daily tools—so your team can update catalogs, manage bookings, and read metrics independently.',
+    },
+    {
+      id: 'faq-2',
+      question: 'How does training differ from support and maintenance?',
+      answer:
+        'Training empowers your team with everyday autonomy. Support and maintenance handles ongoing technical updates, hosting stewardship, backups, and fast troubleshooting whenever needed.',
+    },
+    {
+      id: 'faq-3',
+      question: 'Do you only serve the seven listed sectors or B2B/SaaS companies as well?',
+      answer:
+        'We actively serve gastronomy, hospitality, healthcare clinics, education, tourism, retail/small businesses, and sports centers, while also building B2B SaaS platforms, workflow automations, and growth engines for tech-forward teams.',
+    },
+    {
+      id: 'faq-4',
+      question: 'How do we kick off a project with witt?',
+      answer:
+        'Start directly via WhatsApp or our quick inquiry modal. We review your current process, pinpoint what brings immediate operational clarity, and share a concrete scope covering build, implementation, and training.',
+    },
+    {
+      id: 'faq-5',
+      question: 'Can you redesign our brand or website without hurting Google indexing?',
+      answer:
+        'Yes. Every redesign includes URL mapping, clean redirects, JSON-LD structured data, fast Core Web Vitals, and Google Search Console checks so organic visibility is protected and strengthened.',
+    },
+    {
+      id: 'faq-6',
+      question: 'How do you handle metrics tracking and advertising campaigns?',
+      answer:
+        'We instrument reliable conversion events first (WhatsApp clicks, bookings, lead forms, or SaaS signups) and then manage Google and Meta campaigns using transparent KPIs you can verify anytime.',
+    },
+  ],
+};

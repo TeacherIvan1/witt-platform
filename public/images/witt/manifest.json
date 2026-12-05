@@ -1,0 +1,97 @@
+{
+  "brand": "witt (Whatever It Takes)",
+  "generatedAt": "2026-12-05",
+  "palette": {
+    "graphite": "#343A46",
+    "acidGreen": "#B7F000",
+    "offWhite": "#F5F6FA",
+    "white": "#FFFFFF",
+    "black": "#111318"
+  },
+  "assets": {
+    "brand": [
+      {
+        "file": "brand/witt-wordmark-graphite.svg",
+        "source": "manual_marca_Witt.html (official vector SVG)",
+        "usage": "Primary logo on Off White (#F5F6FA) and White (#FFFFFF) surfaces"
+      },
+      {
+        "file": "brand/witt-wordmark-light.svg",
+        "source": "manual_marca_Witt.html (official vector SVG)",
+        "usage": "Negative logo on Graphite (#343A46) and Black (#111318) surfaces"
+      },
+      {
+        "file": "brand/witt-wordmark-primary.webp",
+        "source": "manual_marca_Witt.html",
+        "usage": "Raster reference of primary Graphite + Acid Green wordmark"
+      },
+      {
+        "file": "brand/witt-isotipo-framed-graphite.webp",
+        "source": "manual_marca_Witt.html",
+        "usage": "Standalone W isotipo framed in Acid Green on Graphite"
+      }
+    ],
+    "team": [
+      {
+        "file": "team/laura-ledezma.webp",
+        "dimensions": "900x1125",
+        "aspectRatio": "4:5",
+        "source": "Reimagined with image-generator from laura-ledezma2.jpg + ref-image.png",
+        "status": "ref-aligned-ai"
+      },
+      {
+        "file": "team/majo-iriarte.webp",
+        "dimensions": "900x1125",
+        "aspectRatio": "4:5",
+        "source": "Reimagined with image-generator from majo-iriarte.jpg + ref-image.png",
+        "status": "ref-aligned-ai"
+      },
+      {
+        "file": "team/ricardo-rivero.webp",
+        "dimensions": "900x1125",
+        "aspectRatio": "4:5",
+        "source": "Studio-graded from Ricardo-rivero.jpg aligned to ref-image1.png tonal curve",
+        "status": "studio-graded-pending-ai-quota-reset"
+      },
+      {
+        "file": "team/teacher-ivan.webp",
+        "dimensions": "900x1125",
+        "aspectRatio": "4:5",
+        "source": "Studio-graded from teacher-ivan.jpg aligned to ref-image1.png tonal curve",
+        "status": "studio-graded-pending-ai-quota-reset"
+      }
+    ],
+    "editorial": [
+      {
+        "file": "editorial/editorial-web-catalogs.png",
+        "dimensions": "1350x1350",
+        "usage": "Behind the Work — Sitios web, catálogos y menús digitales"
+      },
+      {
+        "file": "editorial/brand-folder.webp",
+        "source": "manual_marca_Witt.html",
+        "usage": "Behind the Work — Carpeta corporativa y sistema Dynamic Digital"
+      },
+      {
+        "file": "editorial/editorial-bookings-automation.png",
+        "dimensions": "1350x1350",
+        "usage": "Behind the Work — Reservas, agendamiento y automatización"
+      },
+      {
+        "file": "editorial/editorial-training-autonomy.png",
+        "dimensions": "1350x1350",
+        "usage": "Behind the Work — Desarrollar, implementar y capacitar"
+      },
+      {
+        "file": "editorial/brand-proposal.webp",
+        "source": "manual_marca_Witt.html",
+        "usage": "Behind the Work — Propuesta comercial y diagnóstico"
+      },
+      {
+        "file": "editorial/editorial-saas-growth.png",
+        "dimensions": "1350x1350",
+        "usage": "Behind the Work — Software SaaS, indexación Google, métricas y Ads"
+      }
+    ]
+  }
+}

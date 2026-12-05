@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { MessageSquare, Send, X, Check } from 'lucide-react';
-import { SparkKnotEmblem } from './WittBrandMarks';
+import { MessageSquare, Send, X, Check, ArrowUpRight } from 'lucide-react';
+import { WittIsotipo } from './WittLogo';
+import { buildWhatsAppUrl } from '../data/wittBrandData';
+import type { Lang } from '../types/wittBrand';
 
-export function FeedbackTab() {
+export function FeedbackTab({ lang }: { lang: Lang }) {
   const [open, setOpen] = useState(false);
   const [rating, setRating] = useState<number | null>(5);
   const [note, setNote] = useState('');
@@ -21,25 +23,29 @@ export function FeedbackTab() {
     }, 1400);
   };
 
+  const quickWaUrl = buildWhatsAppUrl(
+    lang === 'es'
+      ? 'Hola witt, vi su sitio web y quiero consultar sobre una solución digital para mi negocio.'
+      : 'Hi witt, I visited your website and would like to ask about a digital solution for our business.'
+  );
+
   return (
     <>
-      {/* Vertical Right-Edge Tab styled in Carbon Ink + Acid Lime */}
       <button
         type="button"
         onClick={() => setOpen(true)}
-        aria-label="Abrir panel de comentarios de witt"
-        className="fixed right-0 top-1/2 -translate-y-1/2 z-30 flex flex-col items-center justify-center gap-2 bg-[#141413] text-[#F6F4EE] hover:bg-[#1A4BFF] transition-colors py-4 px-2.5 rounded-l-xl border-2 border-r-0 border-[#141413] shadow-lg"
+        aria-label={lang === 'es' ? 'Abrir panel rápido' : 'Open quick panel'}
+        className="fixed right-0 top-1/2 -translate-y-1/2 z-30 flex flex-col items-center justify-center gap-2 bg-[#111318] text-[#F5F6FA] hover:bg-[#343A46] transition-colors py-3.5 px-2.5 rounded-l-xl border border-r-0 border-[#343A46] shadow-lg"
       >
-        <SparkKnotEmblem size={20} />
+        <WittIsotipo variant="framed-graphite" size={22} />
         <span
-          className="text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-[#C8F53B]"
+          className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#B7F000]"
           style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
         >
-          Opinión
+          {lang === 'es' ? 'Opinión' : 'Feedback'}
         </span>
       </button>
 
-      {/* Slide-out Feedback Card */}
       <AnimatePresence>
         {open && (
           <motion.div
@@ -47,20 +53,20 @@ export function FeedbackTab() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: 40 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed right-4 top-1/2 -translate-y-1/2 z-50 w-[300px] sm:w-[330px] bg-[#F6F4EE] border-2 border-[#141413] rounded-2xl p-5 shadow-ink-lg"
+            className="fixed right-4 top-1/2 -translate-y-1/2 z-50 w-[305px] sm:w-[335px] bg-[#FFFFFF] border border-[#DCE0E7] rounded-2xl p-5 shadow-editorial-dark text-[#343A46]"
           >
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
-                <MessageSquare className="w-4 h-4 text-[#1A4BFF]" />
-                <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#141413]">
-                  Comentario rápido
+                <MessageSquare className="w-4 h-4 text-[#343A46]" />
+                <span className="text-xs font-bold uppercase tracking-wider text-[#111318]">
+                  {lang === 'es' ? 'Contacto y opinión' : 'Quick Feedback'}
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                aria-label="Cerrar comentarios"
-                className="w-7 h-7 rounded-full border border-[#141413]/30 flex items-center justify-center hover:bg-[#141413] hover:text-[#F6F4EE] transition-colors"
+                aria-label={lang === 'es' ? 'Cerrar' : 'Close'}
+                className="w-7 h-7 rounded-full border border-[#DCE0E7] flex items-center justify-center hover:bg-[#343A46] hover:text-white transition-colors"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -68,51 +74,70 @@ export function FeedbackTab() {
 
             {submitted ? (
               <div className="py-6 text-center space-y-2">
-                <div className="w-10 h-10 rounded-full bg-[#C8F53B] text-[#141413] border-2 border-[#141413] mx-auto flex items-center justify-center">
+                <div className="w-10 h-10 rounded-full bg-[#B7F000] text-[#111318] mx-auto flex items-center justify-center">
                   <Check className="w-5 h-5 stroke-[2.5]" />
                 </div>
-                <p className="font-bold text-sm">¡Recibido, gracias!</p>
-                <p className="text-xs text-[#4B4A45]">
-                  Los cuatro fundadores de witt leemos cada mensaje directamente.
+                <p className="font-bold text-sm text-[#111318]">
+                  {lang === 'es' ? '¡Gracias por tu mensaje!' : 'Received — thank you!'}
+                </p>
+                <p className="text-xs text-[#69707E]">
+                  {lang === 'es'
+                    ? 'El equipo fundador de witt lee cada comentario directamente.'
+                    : 'The witt founders read every note directly.'}
                 </p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-3.5">
-                <p className="text-xs text-[#4B4A45] leading-relaxed">
-                  ¿Algo llamó tu atención o quieres retar nuestro enfoque? Déjanos una nota rápida.
-                </p>
-                <div className="flex gap-1.5">
-                  {[1, 2, 3, 4, 5].map((num) => (
-                    <button
-                      key={num}
-                      type="button"
-                      onClick={() => setRating(num)}
-                      className={`flex-1 py-1.5 rounded-lg text-xs font-mono font-bold border-[1.5px] transition-colors ${
-                        rating === num
-                          ? 'bg-[#C8F53B] text-[#141413] border-[#141413]'
-                          : 'bg-white text-[#141413] border-[#D4CFC3] hover:border-[#141413]'
-                      }`}
-                    >
-                      {num}★
-                    </button>
-                  ))}
-                </div>
-                <textarea
-                  value={note}
-                  onChange={(e) => setNote(e.target.value)}
-                  rows={3}
-                  required
-                  placeholder="Cuéntanos qué estás construyendo o qué mejorarías..."
-                  className="w-full rounded-xl border-[1.5px] border-[#141413]/30 bg-white px-3 py-2 text-xs text-[#141413] placeholder:text-[#4B4A45]/70 focus:outline-none focus:border-[#1A4BFF]"
-                />
-                <button
-                  type="submit"
-                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-full bg-[#141413] text-[#F6F4EE] text-xs font-bold hover:bg-[#1A4BFF] transition-colors"
+              <div className="space-y-4">
+                <a
+                  href={quickWaUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-[#B7F000] text-[#111318] text-xs font-bold hover:brightness-95 transition-all"
                 >
-                  <span>Enviar comentario</span>
-                  <Send className="w-3.5 h-3.5" />
-                </button>
-              </form>
+                  <span>
+                    {lang === 'es' ? 'Escribir directo por WhatsApp' : 'Chat directly on WhatsApp'}
+                  </span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+
+                <form onSubmit={handleSubmit} className="space-y-3 pt-2 border-t border-[#DCE0E7]">
+                  <div className="flex gap-1.5">
+                    {[1, 2, 3, 4, 5].map((num) => (
+                      <button
+                        key={num}
+                        type="button"
+                        onClick={() => setRating(num)}
+                        className={`flex-1 py-1.5 rounded-lg text-xs font-bold border transition-colors ${
+                          rating === num
+                            ? 'bg-[#343A46] text-[#B7F000] border-[#343A46]'
+                            : 'bg-[#F5F6FA] text-[#343A46] border-[#DCE0E7] hover:border-[#343A46]'
+                        }`}
+                      >
+                        {num}★
+                      </button>
+                    ))}
+                  </div>
+                  <textarea
+                    value={note}
+                    onChange={(e) => setNote(e.target.value)}
+                    rows={3}
+                    required
+                    placeholder={
+                      lang === 'es'
+                        ? 'Cuéntanos qué solución digital necesita tu negocio...'
+                        : 'Tell us what digital solution your business needs...'
+                    }
+                    className="w-full rounded-xl border border-[#DCE0E7] bg-[#F5F6FA] px-3 py-2 text-xs text-[#111318] placeholder:text-[#69707E] focus:outline-none focus:border-[#343A46]"
+                  />
+                  <button
+                    type="submit"
+                    className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-full bg-[#111318] text-[#F5F6FA] text-xs font-semibold hover:bg-[#343A46] transition-colors"
+                  >
+                    <span>{lang === 'es' ? 'Enviar comentario' : 'Send note'}</span>
+                    <Send className="w-3.5 h-3.5" />
+                  </button>
+                </form>
+              </div>
             )}
           </motion.div>
         )}

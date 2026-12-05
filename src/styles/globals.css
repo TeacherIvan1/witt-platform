@@ -4,32 +4,39 @@
 
 @layer base {
   :root {
-    --witt-chalk: #F6F4EE;
-    --witt-putty: #EAE6DC;
-    --witt-ink: #141413;
-    --witt-cobalt: #1A4BFF;
-    --witt-lime: #C8F53B;
-    --witt-slate: #4B4A45;
-    --witt-hairline: #D4CFC3;
+    --witt-graphite: #343A46;
+    --witt-acid: #B7F000;
+    --witt-offwhite: #F5F6FA;
+    --witt-white: #FFFFFF;
+    --witt-black: #111318;
+    --witt-line: #DCE0E7;
+    --witt-muted: #69707E;
   }
 
   html {
     scroll-behavior: smooth;
-    background-color: var(--witt-chalk);
-    color: var(--witt-ink);
-    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--witt-offwhite);
+    color: var(--witt-graphite);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
   }
 
   html,
   body {
     overflow-x: clip;
     max-width: 100%;
-    background-color: var(--witt-chalk);
+    background-color: var(--witt-offwhite);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Manrope', system-ui, sans-serif;
   }
 }
 
 .font-display-witt {
-  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-family: 'Manrope', system-ui, sans-serif;
   letter-spacing: -0.03em;
 }
 
@@ -37,16 +44,44 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Custom tactile scrollbar in Electric Cobalt */
+/* Official Dynamic Digital skewed accent motif from Manual de Marca WItt */
+.witt-kicker-bar {
+  display: inline-block;
+  width: 14px;
+  height: 22px;
+  background-color: var(--witt-acid);
+  transform: skew(-25deg);
+  flex-shrink: 0;
+}
+
+.witt-diagonal-cut {
+  clip-path: polygon(0 0, 100% 0, 92% 100%, 0% 100%);
+}
+
+/* Respect prefers-reduced-motion per Section 7.5 of Manual de Marca */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 ::-webkit-scrollbar {
   width: 9px;
   height: 9px;
 }
 ::-webkit-scrollbar-track {
-  background: #EAE6DC;
+  background: #F5F6FA;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1A4BFF;
+  background: #343A46;
   border-radius: 999px;
-  border: 2px solid #EAE6DC;
+  border: 2px solid #F5F6FA;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #111318;
 }

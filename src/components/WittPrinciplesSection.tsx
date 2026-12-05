@@ -1,33 +1,45 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { OFFICE_RULES } from '../data/wittData';
+import { PRINCIPLES_BY_LANG } from '../data/wittBrandData';
+import type { Lang } from '../types/wittBrand';
 
-export function OfficeRulesSection() {
+export function WittPrinciplesSection({ lang }: { lang: Lang }) {
   const [expandedAll, setExpandedAll] = useState(true);
   const [focusedRule, setFocusedRule] = useState<string>('01');
+  const principles = PRINCIPLES_BY_LANG[lang];
 
   return (
-    <section className="py-16 sm:py-24 bg-[#F6F4EE]">
+    <section className="py-16 sm:py-24 bg-[#FFFFFF] border-y border-[#DCE0E7]">
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-          <span className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#4B4A45]">
-            CÓMO TRABAJAMOS — CULTURA LO QUE HAGA FALTA
-          </span>
+          <div className="flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.16em] text-[#343A46]">
+            <span className="witt-kicker-bar" />
+            <span>
+              {lang === 'es'
+                ? 'PRINCIPIOS OPERATIVOS — WHATEVER IT TAKES'
+                : 'OPERATING PRINCIPLES — WHATEVER IT TAKES'}
+            </span>
+          </div>
           <button
             type="button"
             onClick={() => setExpandedAll((prev) => !prev)}
-            className="text-xs font-mono font-bold uppercase tracking-wider px-4 py-1.5 rounded-full border-[1.5px] border-[#141413] bg-[#C8F53B] text-[#141413] shadow-ink hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none transition-all"
+            className="text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full border border-[#111318] bg-[#B7F000] text-[#111318] hover:bg-[#343A46] hover:text-[#F5F6FA] transition-colors"
           >
-            {expandedAll ? 'Modo acordeón' : 'Expandir todas las reglas'}
+            {expandedAll
+              ? lang === 'es'
+                ? 'Modo acordeón'
+                : 'Accordion mode'
+              : lang === 'es'
+                ? 'Expandir todos'
+                : 'Expand all'}
           </button>
         </div>
 
-        {/* Four Numbered Rules with crisp Carbon Ink rules */}
-        <div className="border-b-2 border-[#141413]">
-          {OFFICE_RULES.map((rule) => {
+        <div className="border-b border-[#DCE0E7]">
+          {principles.map((rule) => {
             const isOpen = expandedAll || focusedRule === rule.number;
             return (
-              <div key={rule.number} className="border-t-2 border-[#141413] transition-colors">
+              <div key={rule.number} className="border-t border-[#DCE0E7]">
                 <button
                   type="button"
                   onClick={() => {
@@ -41,11 +53,14 @@ export function OfficeRulesSection() {
                   aria-expanded={isOpen}
                   className="w-full py-5 sm:py-6 flex items-center justify-between text-left group"
                 >
-                  <span className="font-mono text-xs sm:text-sm font-bold uppercase tracking-[0.06em] text-[#141413] group-hover:text-[#1A4BFF] transition-colors">
-                    LAS REGLAS DE LA CASA {rule.number}
+                  <span className="inline-flex items-center gap-3 text-xs sm:text-sm font-extrabold uppercase tracking-[0.08em] text-[#343A46] group-hover:text-[#111318] transition-colors">
+                    <span className="w-2.5 h-4 bg-[#B7F000] inline-block -skew-x-[25deg]" />
+                    <span>
+                      {lang === 'es' ? `REGLA DE TRABAJO ${rule.number}` : `OFFICE RULE ${rule.number}`}
+                    </span>
                   </span>
-                  <span className="font-mono text-xs text-[#1A4BFF] font-bold">
-                    {isOpen ? rule.wittPrinciple : '+ Ver regla'}
+                  <span className="text-xs font-bold text-[#343A46] bg-[#F5F6FA] px-3 py-1 rounded-full border border-[#DCE0E7]">
+                    {isOpen ? rule.tag : lang === 'es' ? '+ Ver regla' : '+ Open rule'}
                   </span>
                 </button>
 
@@ -61,12 +76,12 @@ export function OfficeRulesSection() {
                     >
                       <div className="pb-10 sm:pb-14 pt-1 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
                         <div className="lg:col-span-6">
-                          <h3 className="font-display-witt font-extrabold uppercase text-[#1A4BFF] text-3xl sm:text-5xl lg:text-[58px] leading-[0.94] tracking-[-0.03em]">
+                          <h3 className="font-display-witt font-extrabold uppercase text-[#343A46] text-3xl sm:text-5xl lg:text-[56px] leading-[0.95] tracking-[-0.03em]">
                             {rule.title}
                           </h3>
                         </div>
                         <div className="lg:col-span-5 lg:col-start-8 pt-1">
-                          <p className="text-[#141413] text-base sm:text-lg lg:text-[19px] font-medium leading-[1.5]">
+                          <p className="text-[#111318] text-base sm:text-lg lg:text-[19px] font-medium leading-[1.55]">
                             {rule.description}
                           </p>
                         </div>

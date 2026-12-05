@@ -1,28 +1,33 @@
 import { useCallback, useState } from 'react';
+import { MotionConfig } from 'framer-motion';
 import { Preloader } from './components/Preloader';
-import { Navbar } from './components/Navbar';
+import { WittNavbar } from './components/WittNavbar';
 import { FeedbackTab } from './components/FeedbackTab';
-import { LetsTalkModal } from './components/LetsTalkModal';
-import { AboutPage } from './pages/AboutPage';
-import { WorkPage } from './pages/WorkPage';
-import { HomePage } from './pages/HomePage';
-import type { PageRoute, ServiceId } from './types/witt';
+import { WittHero } from './components/WittHero';
+import { WittStoryAndPillars } from './components/WittStoryAndPillars';
+import { WittTeamSection } from './components/WittTeamSection';
+import { BehindTheWorkSection } from './components/BehindTheWorkSection';
+import { WittPrinciplesSection } from './components/WittPrinciplesSection';
+import { CapabilitiesAndFaqSection } from './components/CapabilitiesAndFaqSection';
+import { ContactAndWhatsAppModal } from './components/ContactAndWhatsAppModal';
+import { WittFooter } from './components/WittFooter';
+import type { Lang, ServiceId } from './types/wittBrand';
 
 export default function App() {
+  const [lang, setLang] = useState<Lang>('es');
   const [preloaderVisible, setPreloaderVisible] = useState(true);
-  const [currentPage, setCurrentPage] = useState<PageRoute>('about');
   const [talkOpen, setTalkOpen] = useState(false);
   const [talkService, setTalkService] = useState<ServiceId | undefined>(undefined);
-  const [talkFounder, setTalkFounder] = useState<string | undefined>(undefined);
+  const [talkContext, setTalkContext] = useState<string | undefined>(undefined);
 
   const handleCompletePreloader = useCallback(() => {
     setPreloaderVisible(false);
   }, []);
 
   const handleOpenTalk = useCallback(
-    (options?: { service?: ServiceId; founder?: string }) => {
+    (options?: { service?: ServiceId; context?: string }) => {
       setTalkService(options?.service);
-      setTalkFounder(options?.founder);
+      setTalkContext(options?.context);
       setTalkOpen(true);
     },
     []
@@ -33,33 +38,53 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#F6F4EE] text-[#141413] relative overflow-x-clip">
-      <Preloader visible={preloaderVisible} onComplete={handleCompletePreloader} />
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-[#F5F6FA] text-[#343A46] relative overflow-x-clip">
+        <Preloader visible={preloaderVisible} lang={lang} onComplete={handleCompletePreloader} />
 
-      <Navbar
-        currentPage={currentPage}
-        onNavigate={setCurrentPage}
-        onOpenTalk={() => handleOpenTalk()}
-      />
+        <WittNavbar
+          lang={lang}
+          onToggleLang={setLang}
+          onOpenTalk={() => handleOpenTalk()}
+        />
 
-      <FeedbackTab />
+        <FeedbackTab lang={lang} />
 
-      {currentPage === 'about' && (
-        <AboutPage onNavigate={setCurrentPage} onOpenTalk={handleOpenTalk} />
-      )}
-      {currentPage === 'work' && (
-        <WorkPage onNavigate={setCurrentPage} onOpenTalk={handleOpenTalk} />
-      )}
-      {currentPage === 'home' && (
-        <HomePage onNavigate={setCurrentPage} onOpenTalk={handleOpenTalk} />
-      )}
+        <main>
+          <WittHero lang={lang} onOpenTalk={() => handleOpenTalk()} />
+          <WittStoryAndPillars
+            lang={lang}
+            onOpenTalkWithContext={(context) => handleOpenTalk({ context })}
+          />
+          <WittTeamSection
+            lang={lang}
+            onSelectFounderTalk={(founder) =>
+              handleOpenTalk({
+                context:
+                  lang === 'es'
+                    ? `Hola ${founder} y equipo de witt: me gustaría conversar sobre una solución digital.`
+                    : `Hi ${founder} & witt team: I'd like to discuss a digital solution.`,
+              })
+            }
+          />
+          <BehindTheWorkSection lang={lang} />
+          <WittPrinciplesSection lang={lang} />
+          <CapabilitiesAndFaqSection
+            lang={lang}
+            onOpenTalkWithService={(service) => handleOpenTalk({ service })}
+          />
+        </main>
 
-      <LetsTalkModal
-        open={talkOpen}
-        initialService={talkService}
-        initialFounder={talkFounder}
-        onClose={handleCloseTalk}
-      />
-    </div>
+        <WittFooter lang={lang} onOpenTalk={() => handleOpenTalk()} />
+
+        <ContactAndWhatsAppModal
+          open={talkOpen}
+          lang={lang}
+          initialService={talkService}
+          initialContext={talkContext}
+          onClose={handleCloseTalk}
+        />
+      </div>
+    </MotionConfig>
   );
 }

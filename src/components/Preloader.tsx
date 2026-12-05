@@ -1,18 +1,21 @@
 import { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { SparkKnotEmblem, WittWordmark } from './WittBrandMarks';
+import { WittIsotipo, WittWordmark } from './WittLogo';
+import type { Lang } from '../types/wittBrand';
 
 interface PreloaderProps {
   visible: boolean;
+  lang: Lang;
   onComplete: () => void;
 }
 
-export function Preloader({ visible, onComplete }: PreloaderProps) {
+export function Preloader({ visible, lang, onComplete }: PreloaderProps) {
   useEffect(() => {
     if (!visible) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const timer = window.setTimeout(() => {
       onComplete();
-    }, 1500);
+    }, reduced ? 150 : 1450);
     return () => window.clearTimeout(timer);
   }, [visible, onComplete]);
 
@@ -20,58 +23,59 @@ export function Preloader({ visible, onComplete }: PreloaderProps) {
     <AnimatePresence>
       {visible && (
         <motion.div
-          key="witt-preloader"
+          key="witt-official-preloader"
           initial={{ opacity: 1 }}
           exit={{
             y: '-100%',
-            transition: { duration: 0.65, ease: [0.76, 0, 0.24, 1] },
+            transition: { duration: 0.6, ease: [0.76, 0, 0.24, 1] },
           }}
           onClick={onComplete}
           role="status"
-          aria-label="Cargando estudio witt"
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#F6F4EE] cursor-pointer overflow-hidden"
+          aria-label={lang === 'es' ? 'Cargando witt' : 'Loading witt'}
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#111318] text-[#F5F6FA] cursor-pointer overflow-hidden"
         >
-          {/* Animated Electric Cobalt stroke + Spark-Knot emblem + witt wordmark reveal */}
-          <div className="relative flex flex-col items-center gap-5">
-            <motion.div
-              initial={{ scale: 0.65, rotate: -12, opacity: 0 }}
-              animate={{ scale: [0.65, 1.08, 1], rotate: 0, opacity: 1 }}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className="relative"
-            >
-              <div className="rounded-[24px] shadow-ink-lg">
-                <SparkKnotEmblem size={88} />
-              </div>
+          {/* Dynamic Digital 25-degree Graphite + Acid Green diagonal sweep */}
+          <motion.div
+            initial={{ x: '45%', skewX: -25, opacity: 0 }}
+            animate={{ x: '0%', skewX: -25, opacity: 0.85 }}
+            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+            className="pointer-events-none absolute right-[-24%] top-0 w-[55%] h-full bg-[#343A46]"
+          />
+          <motion.div
+            initial={{ scaleX: 0, skewX: -35, x: -12 }}
+            animate={{ scaleX: 1, skewX: -35, x: -12 }}
+            transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+            className="pointer-events-none absolute bottom-0 left-0 w-[42%] h-4 bg-[#B7F000] origin-left"
+          />
 
-              {/* Orbiting Acid Lime spark dot */}
+          <div className="relative z-10 flex flex-col items-center gap-5">
+            <motion.div
+              initial={{ scale: 0.75, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              className="relative flex items-center justify-center"
+            >
+              <WittIsotipo variant="framed-graphite" size={76} />
               <motion.span
-                initial={{ x: 76, opacity: 0, scale: 0.5 }}
-                animate={{ x: [76, 14, 0], opacity: [0, 1, 0], scale: [0.6, 1.2, 0.4] }}
-                transition={{ duration: 1.0, delay: 0.2, ease: 'easeInOut' }}
-                className="w-3.5 h-3.5 rounded-full bg-[#1A4BFF] border border-[#141413] absolute -right-8 top-1/2 -translate-y-1/2"
+                initial={{ x: 64, opacity: 0 }}
+                animate={{ x: [64, 12, 0], opacity: [0, 1, 0] }}
+                transition={{ duration: 0.9, delay: 0.2 }}
+                className="w-3 h-3 rounded-full bg-[#B7F000] absolute -right-7"
               />
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.45, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="flex flex-col items-center text-center gap-2"
+              transition={{ delay: 0.35, duration: 0.45 }}
+              className="flex flex-col items-center gap-2"
             >
-              <WittWordmark variant="chalk" className="h-11 sm:h-12 w-auto" />
-              <span className="px-3 py-1 rounded-full bg-[#C8F53B] border border-[#141413] font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#141413]">
-                Lo que haga falta
+              <WittWordmark variant="dark" className="h-11 sm:h-12 w-auto" />
+              <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C9CDD5]">
+                Whatever It Takes
               </span>
             </motion.div>
           </div>
-
-          {/* Rising Electric Cobalt curve at bottom edge matching intro sweep */}
-          <motion.div
-            initial={{ y: 140, scale: 0.8 }}
-            animate={{ y: 55, scale: 1.05 }}
-            transition={{ delay: 0.95, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute -bottom-24 w-44 h-44 rounded-full bg-[#1A4BFF] border-2 border-[#141413]"
-          />
         </motion.div>
       )}
     </AnimatePresence>
