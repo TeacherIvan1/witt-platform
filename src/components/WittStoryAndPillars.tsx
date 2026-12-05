@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
+import { motion, useScroll, useSpring, useTransform, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import {
   SECTORS_BY_LANG,
@@ -17,9 +17,16 @@ export function WittStoryAndPillars({ lang, onOpenTalkWithContext }: WittStoryAn
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ['start end', 'end start'],
+    offset: ['start 0.85', 'end 0.45'],
   });
-  const ribbonShift = useTransform(scrollYProgress, [0, 1], [-40, 60]);
+  const smoothScroll = useSpring(scrollYProgress, {
+    stiffness: 110,
+    damping: 22,
+    mass: 0.6,
+  });
+  const ribbonShift = useTransform(smoothScroll, [0, 1], [-45, 55]);
+  const illuLeftY = useTransform(smoothScroll, [0, 1], [-20, 32]);
+  const illuRightY = useTransform(smoothScroll, [0, 1], [28, -28]);
 
   const dimensions = WORK_DIMENSIONS_BY_LANG[lang];
   const values = VALUES_BY_LANG[lang];
@@ -31,9 +38,10 @@ export function WittStoryAndPillars({ lang, onOpenTalkWithContext }: WittStoryAn
     <section
       id="nosotros"
       ref={containerRef}
+      data-cursor-theme="light"
       className="relative py-16 sm:py-24 lg:py-28 bg-[#F5F6FA] overflow-hidden"
     >
-      {/* Continuous Graphite serpentine ribbon echoing two26 flow */}
+      {/* Continuous Graphite serpentine ribbon scrubbing pathLength + vertical parallax (Animation #13) */}
       <motion.svg
         style={{ y: ribbonShift }}
         viewBox="0 0 1440 1320"
@@ -44,16 +52,25 @@ export function WittStoryAndPillars({ lang, onOpenTalkWithContext }: WittStoryAn
       >
         <path
           d="M780 -40 C860 180, 690 360, 380 430 C120 490, 40 620, 140 760 C270 940, 1120 560, 1220 880 C1295 1120, 930 1280, 660 1180 C490 1118, 370 1190, 320 1340"
-          stroke="#343A46"
+          stroke="#DCE0E7"
           strokeWidth="82"
           strokeLinecap="round"
           className="hidden md:block"
         />
-        <path
+        <motion.path
+          d="M780 -40 C860 180, 690 360, 380 430 C120 490, 40 620, 140 760 C270 940, 1120 560, 1220 880 C1295 1120, 930 1280, 660 1180 C490 1118, 370 1190, 320 1340"
+          stroke="#343A46"
+          strokeWidth="82"
+          strokeLinecap="round"
+          style={{ pathLength: smoothScroll }}
+          className="hidden md:block"
+        />
+        <motion.path
           d="M380 430 C210 470, 95 555, 110 675"
           stroke="#B7F000"
           strokeWidth="16"
           strokeLinecap="round"
+          style={{ pathLength: smoothScroll }}
           className="hidden md:block"
         />
       </motion.svg>
@@ -62,6 +79,7 @@ export function WittStoryAndPillars({ lang, onOpenTalkWithContext }: WittStoryAn
         {/* STORY 01: PROPÓSITO Y ORIGEN */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <motion.div
+            style={{ y: illuLeftY }}
             initial={{ opacity: 0, x: -24 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.3 }}
@@ -284,6 +302,7 @@ export function WittStoryAndPillars({ lang, onOpenTalkWithContext }: WittStoryAn
             </motion.div>
 
             <motion.div
+              style={{ y: illuRightY }}
               initial={{ opacity: 0, x: 24 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.3 }}

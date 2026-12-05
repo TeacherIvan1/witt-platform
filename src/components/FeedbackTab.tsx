@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { MessageSquare, Send, X, Check, ArrowUpRight } from 'lucide-react';
 import { WittIsotipo } from './WittLogo';
 import { buildWhatsAppUrl } from '../data/wittBrandData';
+import { WITT_EASE } from '../lib/motion';
 import type { Lang } from '../types/wittBrand';
 
 export function FeedbackTab({ lang }: { lang: Lang }) {
@@ -31,9 +32,13 @@ export function FeedbackTab({ lang }: { lang: Lang }) {
 
   return (
     <>
-      <button
+      <motion.button
         type="button"
         onClick={() => setOpen(true)}
+        whileHover={{ x: -3 }}
+        transition={{ duration: 0.2, ease: WITT_EASE }}
+        data-cursor-theme="dark"
+        data-cursor="pointer"
         aria-label={lang === 'es' ? 'Abrir panel rápido' : 'Open quick panel'}
         className="fixed right-0 top-1/2 -translate-y-1/2 z-30 flex flex-col items-center justify-center gap-2 bg-[#111318] text-[#F5F6FA] hover:bg-[#343A46] transition-colors py-3.5 px-2.5 rounded-l-xl border border-r-0 border-[#343A46] shadow-lg"
       >
@@ -44,15 +49,16 @@ export function FeedbackTab({ lang }: { lang: Lang }) {
         >
           {lang === 'es' ? 'Opinión' : 'Feedback'}
         </span>
-      </button>
+      </motion.button>
 
       <AnimatePresence>
         {open && (
           <motion.div
+            data-cursor-theme="light"
             initial={{ opacity: 0, x: 40 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: 40 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.25, ease: WITT_EASE }}
             className="fixed right-4 top-1/2 -translate-y-1/2 z-50 w-[305px] sm:w-[335px] bg-[#FFFFFF] border border-[#DCE0E7] rounded-2xl p-5 shadow-editorial-dark text-[#343A46]"
           >
             <div className="flex items-center justify-between mb-3">

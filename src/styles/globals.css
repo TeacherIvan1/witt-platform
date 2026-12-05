@@ -58,6 +58,24 @@
   clip-path: polygon(0 0, 100% 0, 92% 100%, 0% 100%);
 }
 
+/* Custom GPU-accelerated W cursor active strictly on fine-pointer desktop hardware */
+@media (hover: hover) and (pointer: fine) {
+  html.witt-custom-cursor-active,
+  html.witt-custom-cursor-active a,
+  html.witt-custom-cursor-active button,
+  html.witt-custom-cursor-active [role='button'],
+  html.witt-custom-cursor-active [data-cursor] {
+    cursor: none !important;
+  }
+
+  html.witt-custom-cursor-active input,
+  html.witt-custom-cursor-active textarea,
+  html.witt-custom-cursor-active select,
+  html.witt-custom-cursor-active [contenteditable='true'] {
+    cursor: text !important;
+  }
+}
+
 /* Respect prefers-reduced-motion per Section 7.5 of Manual de Marca */
 @media (prefers-reduced-motion: reduce) {
   *,

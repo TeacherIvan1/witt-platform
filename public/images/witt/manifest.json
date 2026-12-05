@@ -36,8 +36,8 @@
         "file": "team/laura-ledezma.webp",
         "dimensions": "900x1125",
         "aspectRatio": "4:5",
-        "source": "Reimagined with image-generator from laura-ledezma2.jpg + ref-image.png",
-        "status": "ref-aligned-ai"
+        "source": "Final source portrait integrated from witt-project/images/laura-ledezma.jpg (2026-12-05)",
+        "status": "updated-final-source"
       },
       {
         "file": "team/majo-iriarte.webp",
@@ -57,8 +57,8 @@
         "file": "team/teacher-ivan.webp",
         "dimensions": "900x1125",
         "aspectRatio": "4:5",
-        "source": "Studio-graded from teacher-ivan.jpg aligned to ref-image1.png tonal curve",
-        "status": "studio-graded-pending-ai-quota-reset"
+        "source": "Final source portrait integrated from witt-project/images/teacher-ivan.jpg (2026-12-05)",
+        "status": "updated-final-source"
       }
     ],
     "editorial": [

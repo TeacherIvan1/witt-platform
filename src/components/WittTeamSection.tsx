@@ -1,21 +1,47 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
-import { FOUNDERS_BY_LANG } from '../data/wittBrandData';
-import type { Lang } from '../types/wittBrand';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowUpRight, Mail, MessageCircle, X } from 'lucide-react';
+import { buildWhatsAppUrl, FOUNDERS_BY_LANG } from '../data/wittBrandData';
+import { WITT_EASE, WITT_SPRING } from '../lib/motion';
+import type { FounderMember, Lang } from '../types/wittBrand';
 
 interface WittTeamSectionProps {
   lang: Lang;
   onSelectFounderTalk?: (founderName: string) => void;
 }
 
+/**
+ * Animation #14: Team Section + Clickable Spring Bio Modals (02:17–02:30).
+ * Full-bleed dark contrast band showcasing the 4 founders (`Laura Ledezma`, `Majo Iriarte`,
+ * `Ricardo Rivero`, `Teacher Ivan`). Clicking any card opens a centered spring-animated Bio Modal.
+ */
 export function WittTeamSection({ lang, onSelectFounderTalk }: WittTeamSectionProps) {
-  const [activeFounder, setActiveFounder] = useState<string | null>(null);
+  const [selectedFounder, setSelectedFounder] = useState<FounderMember | null>(null);
   const founders = FOUNDERS_BY_LANG[lang];
+
+  useEffect(() => {
+    if (!selectedFounder) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedFounder(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [selectedFounder]);
+
+  // Keep selected founder synced when toggling ES/EN
+  const modalFounder = selectedFounder
+    ? founders.find((f) => f.id === selectedFounder.id) ?? selectedFounder
+    : null;
 
   return (
     <section
       id="el-equipo"
+      data-cursor-theme="dark"
       className="relative bg-[#343A46] text-[#F5F6FA] py-20 sm:py-28 lg:py-32 overflow-hidden"
     >
       {/* Dynamic Digital diagonal dark contrast panel */}
@@ -43,7 +69,7 @@ export function WittTeamSection({ lang, onSelectFounderTalk }: WittTeamSectionPr
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.6, ease: WITT_EASE }}
             className="lg:col-span-6 text-left lg:text-center"
           >
             <h2 className="font-display-witt font-extrabold uppercase text-[#F5F6FA] text-5xl sm:text-7xl lg:text-[82px] leading-[0.9] tracking-[-0.03em]">
@@ -65,91 +91,225 @@ export function WittTeamSection({ lang, onSelectFounderTalk }: WittTeamSectionPr
 
           <div className="lg:col-span-3 hidden lg:flex justify-end">
             <span className="px-4 py-1.5 rounded-full bg-[#111318] text-[#B7F000] border border-[#B7F000]/45 text-xs font-bold uppercase tracking-wider">
-              {lang === 'es' ? '4 Fundadores · Trato Directo' : '4 Founders · Direct Access'}
+              {lang === 'es' ? 'Haz clic para ver bio · 4 Fundadores' : 'Click card for bio · 4 Founders'}
             </span>
           </div>
         </div>
 
-        {/* 4 Cohesive Studio Portraits (aspect-[4/5], object-top so heads/eyes are never cropped) */}
+        {/* 4 Portraits (aspect-[4/5], object-cover object-top so heads/caps/eyes never crop) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-5">
-          {founders.map((founder, idx) => {
-            const isExpanded = activeFounder === founder.id;
-            return (
-              <motion.article
-                key={founder.id}
-                initial={{ opacity: 0, y: 26 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.55, delay: idx * 0.08 }}
-                className="group flex flex-col"
+          {founders.map((founder, idx) => (
+            <motion.article
+              key={founder.id}
+              initial={{ opacity: 0, y: 26 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.55, delay: idx * 0.08, ease: WITT_EASE }}
+              className="group flex flex-col"
+            >
+              <button
+                type="button"
+                onClick={() => setSelectedFounder(founder)}
+                data-cursor="view"
+                data-cursor-label={lang === 'es' ? 'Ver bio ↗' : 'View bio ↗'}
+                data-founder-card={founder.id}
+                aria-label={`${founder.name} — ${lang === 'es' ? 'Abrir biografía' : 'Open bio'}`}
+                className="relative aspect-[4/5] w-full rounded-[22px] overflow-hidden bg-[#F5F6FA] border-2 border-[#111318] shadow-editorial-dark p-1.5 text-left transition-transform duration-300 group-hover:-translate-y-2 focus:outline-none focus:ring-2 focus:ring-[#B7F000]"
               >
-                <button
-                  type="button"
-                  onClick={() => setActiveFounder(isExpanded ? null : founder.id)}
-                  className="relative aspect-[4/5] w-full rounded-[22px] overflow-hidden bg-[#F5F6FA] border-2 border-[#111318] shadow-editorial-dark p-1.5 text-left transition-transform duration-300 group-hover:-translate-y-1.5 focus:outline-none focus:ring-2 focus:ring-[#B7F000]"
-                  aria-expanded={isExpanded}
-                >
-                  <div className="relative w-full h-full rounded-[15px] overflow-hidden bg-[#ECEAE7]">
-                    <img
-                      src={founder.image}
-                      alt={`${founder.name} — ${founder.role}`}
-                      className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
+                <div className="relative w-full h-full rounded-[15px] overflow-hidden bg-[#ECEAE7]">
+                  <img
+                    src={founder.image}
+                    alt={`${founder.name} — ${founder.role}`}
+                    className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
+                  />
 
-                    {/* Crisp dark scrim overlay on hover/click ensuring legible text */}
-                    <div
-                      className={`absolute inset-x-0 bottom-0 p-3.5 bg-gradient-to-t from-[#111318]/95 via-[#111318]/82 to-transparent text-[#F5F6FA] transition-opacity duration-300 ${
-                        isExpanded ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
-                      }`}
-                    >
-                      <p className="text-xs leading-snug text-[#F5F6FA]/95 mb-2.5">{founder.bio}</p>
-                      <div className="flex flex-wrap gap-1.5">
-                        {founder.pillars.map((pill) => (
-                          <span
-                            key={pill}
-                            className="px-2 py-0.5 rounded bg-[#B7F000] text-[#111318] text-[10px] font-bold uppercase"
-                          >
-                            {pill}
-                          </span>
-                        ))}
-                      </div>
+                  {/* Quick Hover Scrim */}
+                  <div className="absolute inset-x-0 bottom-0 p-3.5 bg-gradient-to-t from-[#111318]/95 via-[#111318]/80 to-transparent text-[#F5F6FA] opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <p className="text-xs leading-snug text-[#F5F6FA]/95 mb-2.5 line-clamp-3">
+                      {founder.bio}
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {founder.pillars.map((pill) => (
+                        <span
+                          key={pill}
+                          className="px-2 py-0.5 rounded bg-[#B7F000] text-[#111318] text-[10px] font-bold uppercase"
+                        >
+                          {pill}
+                        </span>
+                      ))}
                     </div>
                   </div>
-                </button>
+                </div>
+              </button>
 
-                <div className="mt-4 flex items-start justify-between gap-2">
-                  <div>
-                    <h3 className="font-display-witt text-2xl sm:text-[26px] font-extrabold text-[#F5F6FA] tracking-tight leading-tight">
-                      {founder.name}
-                    </h3>
-                    <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.07em] text-[#B7F000]">
-                      {founder.role}
-                    </p>
-                    <p className="mt-1 text-xs font-medium text-[#C9CDD5]">
-                      {founder.specialty}
-                    </p>
-                  </div>
-
-                  {onSelectFounderTalk && (
+              <div className="mt-4 flex items-start justify-between gap-2">
+                <div>
+                  <h3 className="font-display-witt text-2xl sm:text-[26px] font-extrabold text-[#F5F6FA] tracking-tight leading-tight">
                     <button
                       type="button"
-                      onClick={() => onSelectFounderTalk(founder.name)}
-                      title={
-                        lang === 'es'
-                          ? `Conversar con ${founder.name}`
-                          : `Chat with ${founder.name}`
-                      }
-                      className="mt-1 w-8 h-8 rounded-full bg-[#111318] border border-[#B7F000]/60 text-[#B7F000] flex items-center justify-center hover:bg-[#B7F000] hover:text-[#111318] transition-colors shrink-0"
+                      onClick={() => setSelectedFounder(founder)}
+                      className="text-left hover:text-[#B7F000] transition-colors"
                     >
-                      <ArrowUpRight className="w-4 h-4" />
+                      {founder.name}
                     </button>
-                  )}
+                  </h3>
+                  <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.07em] text-[#B7F000]">
+                    {founder.role}
+                  </p>
+                  <p className="mt-1 text-xs font-medium text-[#C9CDD5]">{founder.specialty}</p>
                 </div>
-              </motion.article>
-            );
-          })}
+
+                {onSelectFounderTalk && (
+                  <button
+                    type="button"
+                    onClick={() => onSelectFounderTalk(founder.name)}
+                    data-cursor="pointer"
+                    title={
+                      lang === 'es'
+                        ? `Conversar con ${founder.name}`
+                        : `Chat with ${founder.name}`
+                    }
+                    className="mt-1 w-8 h-8 rounded-full bg-[#111318] border border-[#B7F000]/60 text-[#B7F000] flex items-center justify-center hover:bg-[#B7F000] hover:text-[#111318] transition-colors shrink-0"
+                  >
+                    <ArrowUpRight className="w-4 h-4" />
+                  </button>
+                )}
+              </div>
+            </motion.article>
+          ))}
         </div>
       </div>
+
+      {/* Centered Spring-Animated Founder Bio Modal (Animation #14) */}
+      <AnimatePresence>
+        {modalFounder && (
+          <motion.div
+            key="witt-founder-bio-modal"
+            data-cursor-theme="dark"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.22 }}
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setSelectedFounder(null);
+            }}
+            role="dialog"
+            aria-modal="true"
+            aria-label={modalFounder.name}
+            className="fixed inset-0 z-[95] bg-[#111318]/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+          >
+            <motion.div
+              data-cursor-theme="light"
+              initial={{ opacity: 0, scale: 0.94, y: 18 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.94, y: 12 }}
+              transition={WITT_SPRING}
+              className="relative w-full max-w-[860px] rounded-[28px] bg-[#F5F6FA] text-[#111318] border-2 border-[#111318] shadow-editorial-dark overflow-hidden"
+            >
+              <button
+                type="button"
+                onClick={() => setSelectedFounder(null)}
+                data-cursor="pointer"
+                aria-label={lang === 'es' ? 'Cerrar ficha' : 'Close bio modal'}
+                className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-[#FFFFFF] border border-[#111318] text-[#111318] flex items-center justify-center hover:bg-[#B7F000] transition-colors shadow-sm"
+              >
+                <X className="w-5 h-5 stroke-[2.4]" />
+              </button>
+
+              <div className="grid grid-cols-1 md:grid-cols-12">
+                {/* Left Portrait Frame (4:5 preserved with object-cover object-top) */}
+                <div className="md:col-span-5 bg-[#343A46] p-4 sm:p-5 flex items-center justify-center relative">
+                  <div className="relative aspect-[4/5] w-full max-w-[320px] rounded-2xl overflow-hidden border-2 border-[#B7F000] bg-[#ECEAE7] shadow-lg">
+                    <img
+                      src={modalFounder.image}
+                      alt={modalFounder.name}
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </div>
+                </div>
+
+                {/* Right Founder Bio Details */}
+                <div className="md:col-span-7 p-6 sm:p-9 flex flex-col justify-between gap-6">
+                  <div className="space-y-4 pr-8">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#343A46] text-[#B7F000] text-[11px] font-extrabold uppercase tracking-[0.12em]">
+                      <span className="w-2 h-2 rounded-full bg-[#B7F000]" />
+                      <span>{modalFounder.role}</span>
+                    </div>
+
+                    <h3 className="font-display-witt text-3xl sm:text-4xl font-extrabold uppercase text-[#111318] leading-none">
+                      {modalFounder.name}
+                    </h3>
+
+                    <p className="text-sm font-bold text-[#343A46]">{modalFounder.specialty}</p>
+
+                    <p className="text-sm sm:text-base text-[#343A46]/90 leading-relaxed">
+                      {modalFounder.bio}
+                    </p>
+
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      {modalFounder.pillars.map((pillar) => (
+                        <span
+                          key={pillar}
+                          className="px-3 py-1 rounded-md bg-[#B7F000] text-[#111318] border border-[#111318] text-xs font-extrabold uppercase"
+                        >
+                          {pillar}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="pt-4 border-t border-[#DCE0E7] space-y-3">
+                    <a
+                      href={`mailto:${modalFounder.email}`}
+                      className="inline-flex items-center gap-2 text-sm font-bold text-[#343A46] hover:text-[#111318] hover:underline"
+                    >
+                      <Mail className="w-4 h-4" />
+                      <span>{modalFounder.email}</span>
+                    </a>
+
+                    <div className="flex flex-wrap gap-3">
+                      <a
+                        href={buildWhatsAppUrl(
+                          lang === 'es'
+                            ? `Hola ${modalFounder.name} y equipo witt, me gustaría conversar sobre un proyecto digital.`
+                            : `Hi ${modalFounder.name} & witt team, I'd like to discuss a digital project.`
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-cursor="pointer"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#B7F000] text-[#111318] text-xs sm:text-sm font-extrabold border border-[#111318] shadow-ink hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all"
+                      >
+                        <MessageCircle className="w-4 h-4" />
+                        <span>
+                          {lang === 'es'
+                            ? `Escribir a ${modalFounder.name.split(' ')[0]} por WhatsApp`
+                            : `WhatsApp ${modalFounder.name.split(' ')[0]}`}
+                        </span>
+                      </a>
+
+                      {onSelectFounderTalk && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const founderName = modalFounder.name;
+                            setSelectedFounder(null);
+                            onSelectFounderTalk(founderName);
+                          }}
+                          data-cursor="pointer"
+                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#343A46] text-[#F5F6FA] text-xs sm:text-sm font-bold hover:bg-[#111318] transition-colors"
+                        >
+                          <span>{lang === 'es' ? 'Agendar breve llamada' : 'Schedule brief'}</span>
+                          <ArrowUpRight className="w-4 h-4 text-[#B7F000]" />
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

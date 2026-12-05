@@ -18,6 +18,7 @@ export function WittHero({ lang, onOpenTalk }: WittHeroProps) {
   return (
     <section
       id="inicio"
+      data-cursor-theme="light"
       className="relative pt-28 sm:pt-32 lg:pt-36 pb-14 sm:pb-20 overflow-hidden bg-[#F5F6FA]"
     >
       {/* Dynamic Digital diagonal architectural accent & sweeping Graphite ribbon echoing two26 rhythm */}
@@ -201,7 +202,7 @@ export function WittHero({ lang, onOpenTalk }: WittHeroProps) {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.2 }}
-            className="lg:col-span-6 space-y-6 pb-4 relative z-20 bg-[#F5F6FA]/92 backdrop-blur-[2px] rounded-2xl p-2"
+            className="lg:col-span-6 space-y-6 pb-4 relative z-20 bg-[#F5F6FA]/95 backdrop-blur-[2px] rounded-2xl p-2"
           >
             <p className="text-[#343A46] text-xl sm:text-2xl lg:text-[25px] font-medium leading-[1.38] tracking-[-0.015em]">
               {lang === 'es' ? (

@@ -1,14 +1,35 @@
+import { useRef } from 'react';
+import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import { buildWhatsAppUrl, WITT_BRAND_CONFIG } from '../data/wittBrandData';
-import type { Lang } from '../types/wittBrand';
+import { Magnetic } from '../lib/motion';
+import type { Lang, PageRoute } from '../types/wittBrand';
 import { WittIsotipo, WittWordmark } from './WittLogo';
 
 interface WittFooterProps {
   lang: Lang;
   onOpenTalk: () => void;
+  onNavigate: (next: PageRoute) => void;
 }
 
-export function WittFooter({ lang, onOpenTalk }: WittFooterProps) {
+/**
+ * Animation #11: Rising Giant Wordmark Closing Footer (01:25–01:30, 01:55–02:02, 02:50–02:55).
+ * Bold closing band + directional hover arrows + scroll-linked rising oversized witt wordmark.
+ */
+export function WittFooter({ lang, onOpenTalk, onNavigate }: WittFooterProps) {
+  const footerRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: footerRef,
+    offset: ['start end', 'end end'],
+  });
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 110,
+    damping: 22,
+    mass: 0.6,
+  });
+  const wordmarkY = useTransform(smoothProgress, [0.15, 0.95], [96, 0]);
+  const wordmarkScale = useTransform(smoothProgress, [0.15, 0.95], [0.95, 1]);
+
   const hours = WITT_BRAND_CONFIG.hours[lang];
   const waUrl = buildWhatsAppUrl(
     lang === 'es'
@@ -16,9 +37,18 @@ export function WittFooter({ lang, onOpenTalk }: WittFooterProps) {
       : 'Hi witt, I would like to discuss digital tools or automation for my business.'
   );
 
+  const handleRouteClick = (next: PageRoute, e: React.MouseEvent) => {
+    e.preventDefault();
+    onNavigate(next);
+  };
+
   return (
-    <footer className="relative bg-[#111318] text-[#F5F6FA] pt-16 sm:pt-24 pb-8 overflow-hidden">
-      {/* Dynamic Digital diagonal Graphite panel + Acid Green lower wedge echoing Manual de Marca Cover */}
+    <footer
+      ref={footerRef}
+      data-cursor-theme="dark"
+      className="relative bg-[#111318] text-[#F5F6FA] pt-16 sm:pt-24 pb-8 overflow-hidden"
+    >
+      {/* Dynamic Digital diagonal Graphite panel + Acid Green lower wedge */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute right-[-26%] top-0 w-[55%] h-full bg-[#343A46]/75"
@@ -62,26 +92,33 @@ export function WittFooter({ lang, onOpenTalk }: WittFooterProps) {
             </h2>
 
             <div className="flex flex-wrap gap-3">
-              <a
-                href={waUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#B7F000] text-[#111318] text-sm font-bold hover:brightness-95 transition-all"
-              >
-                <MessageCircle className="w-4 h-4" />
-                <span>WhatsApp</span>
-              </a>
+              <Magnetic strength={6}>
+                <a
+                  href={waUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cursor="pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#B7F000] text-[#111318] text-sm font-bold hover:brightness-95 transition-all"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  <span>WhatsApp</span>
+                </a>
+              </Magnetic>
 
-              <button
-                type="button"
-                onClick={onOpenTalk}
-                className="group inline-flex items-center gap-2.5 pl-5 pr-1.5 py-1.5 rounded-full bg-[#343A46] text-[#F5F6FA] text-sm font-semibold border border-white/15 hover:bg-white hover:text-[#111318] transition-colors"
-              >
-                <span>{lang === 'es' ? 'Hablemos' : "Let's Talk"}</span>
-                <span className="w-8 h-8 rounded-full bg-[#B7F000] text-[#111318] flex items-center justify-center transition-transform duration-200 group-hover:rotate-45">
-                  <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
-                </span>
-              </button>
+              <Magnetic strength={6}>
+                <button
+                  type="button"
+                  onClick={onOpenTalk}
+                  data-cursor="pointer"
+                  className="group inline-flex items-center gap-2.5 pl-5 pr-1.5 py-1.5 rounded-full bg-[#343A46] text-[#F5F6FA] text-sm font-semibold border border-white/15 hover:bg-white hover:text-[#111318] transition-colors"
+                >
+                  <span>{lang === 'es' ? 'Hablemos' : "Let's Talk"}</span>
+                  <span className="relative overflow-hidden w-8 h-8 rounded-full bg-[#B7F000] text-[#111318] flex items-center justify-center">
+                    <ArrowUpRight className="w-4 h-4 stroke-[2.5] transition-transform duration-300 group-hover:translate-x-4 group-hover:-translate-y-4" />
+                    <ArrowUpRight className="w-4 h-4 stroke-[2.5] absolute -translate-x-4 translate-y-4 transition-transform duration-300 group-hover:translate-x-0 group-hover:translate-y-0" />
+                  </span>
+                </button>
+              </Magnetic>
             </div>
 
             <div className="pt-3 space-y-1">
@@ -94,9 +131,7 @@ export function WittFooter({ lang, onOpenTalk }: WittFooterProps) {
               >
                 {WITT_BRAND_CONFIG.email}
               </a>
-              <p className="text-xs text-[#A7ADB8] pt-1">
-                © 2026 witt — Whatever It Takes
-              </p>
+              <p className="text-xs text-[#A7ADB8] pt-1">© 2026 witt — Whatever It Takes</p>
             </div>
           </div>
 
@@ -104,20 +139,32 @@ export function WittFooter({ lang, onOpenTalk }: WittFooterProps) {
           <div className="md:col-span-4 md:col-start-7 flex flex-col justify-between gap-8">
             <div className="space-y-2.5">
               <div className="text-xs font-bold uppercase tracking-wider text-[#B7F000]">
-                {lang === 'es' ? 'Secciones' : 'Navigation'}
+                {lang === 'es' ? 'Páginas' : 'Main Menu'}
               </div>
               <div className="flex flex-col items-start gap-2 text-lg font-bold text-[#F5F6FA]">
-                <a href="#nosotros" className="hover:text-[#B7F000] transition-colors">
-                  {lang === 'es' ? 'Nosotros' : 'About'}
+                <a
+                  href="#/"
+                  onClick={(e) => handleRouteClick('home', e)}
+                  className="group inline-flex items-center gap-1.5 hover:text-[#B7F000] transition-colors"
+                >
+                  <span>{lang === 'es' ? 'Inicio' : 'Home'}</span>
+                  <ArrowUpRight className="w-4 h-4 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-[#B7F000]" />
                 </a>
-                <a href="#soluciones" className="hover:text-[#B7F000] transition-colors">
-                  {lang === 'es' ? 'Desarrollar · Implementar · Capacitar' : 'Develop · Implement · Train'}
+                <a
+                  href="#/work"
+                  onClick={(e) => handleRouteClick('work', e)}
+                  className="group inline-flex items-center gap-1.5 hover:text-[#B7F000] transition-colors"
+                >
+                  <span>{lang === 'es' ? 'Proyectos y Soluciones' : 'Work & Solutions'}</span>
+                  <ArrowUpRight className="w-4 h-4 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-[#B7F000]" />
                 </a>
-                <a href="#sectores" className="hover:text-[#B7F000] transition-colors">
-                  {lang === 'es' ? 'Sectores' : 'Sectors'}
-                </a>
-                <a href="#capacidades" className="hover:text-[#B7F000] transition-colors">
-                  {lang === 'es' ? 'Capacidades y FAQ' : 'Capabilities & FAQ'}
+                <a
+                  href="#/about"
+                  onClick={(e) => handleRouteClick('about', e)}
+                  className="group inline-flex items-center gap-1.5 hover:text-[#B7F000] transition-colors"
+                >
+                  <span>{lang === 'es' ? 'Sobre witt y el Equipo' : 'About us & Team'}</span>
+                  <ArrowUpRight className="w-4 h-4 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-[#B7F000]" />
                 </a>
               </div>
             </div>
@@ -151,40 +198,40 @@ export function WittFooter({ lang, onOpenTalk }: WittFooterProps) {
                     href={waUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 hover:text-[#B7F000] transition-colors"
+                    className="group inline-flex items-center gap-1.5 hover:text-[#B7F000] transition-colors"
                   >
                     <span>WhatsApp</span>
-                    <ArrowUpRight className="w-4 h-4" />
+                    <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </a>
                 </li>
                 <li>
                   <button
                     type="button"
                     onClick={onOpenTalk}
-                    className="inline-flex items-center gap-1 hover:text-[#B7F000] transition-colors"
+                    className="group inline-flex items-center gap-1.5 hover:text-[#B7F000] transition-colors"
                   >
                     <span>Instagram</span>
-                    <ArrowUpRight className="w-4 h-4" />
+                    <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </button>
                 </li>
                 <li>
                   <button
                     type="button"
                     onClick={onOpenTalk}
-                    className="inline-flex items-center gap-1 hover:text-[#B7F000] transition-colors"
+                    className="group inline-flex items-center gap-1.5 hover:text-[#B7F000] transition-colors"
                   >
                     <span>Facebook</span>
-                    <ArrowUpRight className="w-4 h-4" />
+                    <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </button>
                 </li>
                 <li>
                   <button
                     type="button"
                     onClick={onOpenTalk}
-                    className="inline-flex items-center gap-1 hover:text-[#B7F000] transition-colors"
+                    className="group inline-flex items-center gap-1.5 hover:text-[#B7F000] transition-colors"
                   >
                     <span>LinkedIn</span>
-                    <ArrowUpRight className="w-4 h-4" />
+                    <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </button>
                 </li>
               </ul>
@@ -200,9 +247,11 @@ export function WittFooter({ lang, onOpenTalk }: WittFooterProps) {
           </div>
         </div>
 
-        {/* Monumental Full-Width Official Vector Wordmark ("witt.") */}
-        <div className="pt-4 border-t border-white/10">
-          <WittWordmark variant="dark" className="w-full max-w-[1180px] h-auto mx-auto" />
+        {/* Monumental Rising Full-Width Official Vector Wordmark ("witt.") */}
+        <div className="pt-4 border-t border-white/10 overflow-hidden">
+          <motion.div style={{ y: wordmarkY, scale: wordmarkScale }} className="will-change-transform">
+            <WittWordmark variant="dark" className="w-full max-w-[1180px] h-auto mx-auto" />
+          </motion.div>
         </div>
       </div>
     </footer>

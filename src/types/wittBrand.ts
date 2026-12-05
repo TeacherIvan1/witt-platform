@@ -1,5 +1,7 @@
 export type Lang = 'es' | 'en';
 
+export type PageRoute = 'home' | 'work' | 'about';
+
 export type ServiceId =
   | 'web-dev'
   | 'catalogs-menus'
@@ -9,6 +11,8 @@ export type ServiceId =
   | 'training'
   | 'support'
   | 'brand-growth';
+
+export type ProjectCategoryFilter = 'all' | 'saas' | 'web' | 'automation' | 'brand-growth';
 
 export type SectorId =
   | 'gastronomia'
@@ -75,4 +79,60 @@ export interface FaqItem {
   id: string;
   question: string;
   answer: string;
+}
+
+export interface ShowcaseProject {
+  id: string;
+  title: string;
+  category: string;
+  categoryId: Exclude<ProjectCategoryFilter, 'all'>;
+  tagline: string;
+  summary: string;
+  primaryImage: string;
+  secondaryImage: string;
+  secondaryTitle: string;
+  secondaryMetrics: string[];
+  serviceId: ServiceId;
+  monogram: string;
+  accentStyle: 'acid' | 'graphite';
+}
+
+export type ServiceJourneyIcon =
+  | 'saas'
+  | 'web'
+  | 'automation'
+  | 'brand'
+  | 'seo'
+  | 'metrics'
+  | 'ads'
+  | 'training';
+
+export interface ServicePillarItem {
+  id: string;
+  index: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  deliverable: string;
+  serviceId: ServiceId;
+  iconName: ServiceJourneyIcon;
+}
+
+export interface TestimonialCardItem {
+  id: string;
+  sector: string;
+  quote: string;
+  outcomeTag: string;
+  author: string;
+  role: string;
+  context: string;
+}
+
+export interface ManifestoPhrase {
+  text: string;
+  badgeAfter?: {
+    label: string;
+    tone: 'acid' | 'graphite' | 'white';
+    rotate: number;
+  };
 }

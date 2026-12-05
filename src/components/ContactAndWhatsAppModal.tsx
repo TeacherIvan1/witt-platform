@@ -119,6 +119,7 @@ export function ContactAndWhatsAppModal({
           }}
           role="dialog"
           aria-modal="true"
+          data-cursor-theme="dark"
           aria-label={lang === 'es' ? 'Conversar con witt' : 'Talk with witt'}
           className="fixed inset-0 z-[90] bg-[#111318] text-[#F5F6FA] overflow-y-auto"
         >
@@ -229,6 +230,7 @@ export function ContactAndWhatsAppModal({
                 ) : (
                   <form
                     onSubmit={handleSubmit}
+                    data-cursor-theme="light"
                     className="rounded-3xl bg-[#FFFFFF] text-[#111318] p-5 sm:p-7 shadow-editorial-dark space-y-5 max-w-[660px]"
                   >
                     <div>
