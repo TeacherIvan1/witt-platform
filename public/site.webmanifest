@@ -1,0 +1,22 @@
+{
+  "name": "witt — Whatever It Takes",
+  "short_name": "witt",
+  "description": "Software SaaS B2B, desarrollo web, catálogos QR, reservas, automatización, SEO en Google y capacitación práctica para negocios.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F5F6FA",
+  "theme_color": "#343A46",
+  "icons": [
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -21,7 +21,9 @@ import { WittPrinciplesSection } from './components/WittPrinciplesSection';
 import { CapabilitiesSection } from './components/CapabilitiesSection';
 import { ContactAndWhatsAppModal } from './components/ContactAndWhatsAppModal';
 import { WittFooter } from './components/WittFooter';
+import { initAnalytics, trackPageView } from './lib/analytics';
 import { WITT_EASE } from './lib/motion';
+import { useRouteSeo } from './lib/seo';
 import type { Lang, PageRoute, ServiceId } from './types/wittBrand';
 
 function parseHashRoute(hash: string): PageRoute {
@@ -46,6 +48,18 @@ export default function App() {
   const [talkOpen, setTalkOpen] = useState(false);
   const [talkService, setTalkService] = useState<ServiceId | undefined>(undefined);
   const [talkContext, setTalkContext] = useState<string | undefined>(undefined);
+  const [talkFounderId, setTalkFounderId] = useState<string | undefined>(undefined);
+
+  const seoMeta = useRouteSeo(route, lang);
+
+  useEffect(() => {
+    initAnalytics();
+  }, []);
+
+  useEffect(() => {
+    const path = route === 'home' ? '/' : `/${route}`;
+    trackPageView(path, seoMeta.title);
+  }, [route, seoMeta.title]);
 
   useEffect(() => {
     const syncFromHash = () => {
@@ -69,9 +83,10 @@ export default function App() {
   }, []);
 
   const handleOpenTalk = useCallback(
-    (options?: { service?: ServiceId; context?: string }) => {
+    (options?: { service?: ServiceId; context?: string; founderId?: string }) => {
       setTalkService(options?.service);
       setTalkContext(options?.context);
+      setTalkFounderId(options?.founderId);
       setTalkOpen(true);
     },
     []
@@ -137,8 +152,8 @@ export default function App() {
                 <TestimonialDeckSection lang={lang} />
                 <WittTeamSection
                   lang={lang}
-                  onSelectFounderTalk={(founder) =>
-                    handleOpenTalk({ context: founderContext(founder) })
+                  onSelectFounderTalk={(founder, founderId) =>
+                    handleOpenTalk({ context: founderContext(founder), founderId })
                   }
                 />
                 <ChatFaqSection lang={lang} onOpenTalk={() => handleOpenTalk()} />
@@ -181,8 +196,8 @@ export default function App() {
                 />
                 <WittTeamSection
                   lang={lang}
-                  onSelectFounderTalk={(founder) =>
-                    handleOpenTalk({ context: founderContext(founder) })
+                  onSelectFounderTalk={(founder, founderId) =>
+                    handleOpenTalk({ context: founderContext(founder), founderId })
                   }
                 />
                 <BehindTheWorkSection lang={lang} />
@@ -204,6 +219,7 @@ export default function App() {
           lang={lang}
           initialService={talkService}
           initialContext={talkContext}
+          initialFounderId={talkFounderId}
           onClose={handleCloseTalk}
         />
       </div>

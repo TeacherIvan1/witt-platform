@@ -10,6 +10,7 @@ import type {
   ServicePillarItem,
   ShowcaseProject,
   TestimonialCardItem,
+  WhatsAppContact,
   WorkDimension,
 } from '../types/wittBrand';
 
@@ -17,12 +18,69 @@ const BASE = import.meta.env.BASE_URL;
 export const wittAsset = (relativePath: string) =>
   `${BASE}${relativePath.replace(/^\/+/, '')}`;
 
+const cleanOptionalUrl = (raw?: string): string | undefined => {
+  const val = raw?.trim();
+  return val && /^https:\/\//i.test(val) ? val : undefined;
+};
+
+export const WITT_WHATSAPP_CONTACTS: WhatsAppContact[] = [
+  {
+    id: 'majo',
+    name: 'Majo Iriarte',
+    roleShort: {
+      es: 'Implementación y Soporte',
+      en: 'Implementation & Support',
+    },
+    digits: '59176114288',
+    display: '+591 76114288',
+  },
+  {
+    id: 'ricardo',
+    name: 'Ricardo Rivero',
+    roleShort: {
+      es: 'Desarrollo Web, SaaS y Automatización',
+      en: 'Web, SaaS & Automation',
+    },
+    digits: '59177126257',
+    display: '+591 77126257',
+  },
+  {
+    id: 'laura',
+    name: 'Laura Ledezma',
+    roleShort: {
+      es: 'Diseño, Marca y Campañas',
+      en: 'Design, Brand & Campaigns',
+    },
+    digits: '59173422625',
+    display: '+591 73422625',
+  },
+  {
+    id: 'ivan',
+    name: 'Ivan Mancilla',
+    roleShort: {
+      es: 'Indexación Google, Métricas y Educación',
+      en: 'Google Indexing, Metrics & Training',
+    },
+    digits: '59172878330',
+    display: '+591 72878330',
+  },
+];
+
 export const WITT_BRAND_CONFIG = {
   brand: 'witt',
   expansion: 'Whatever It Takes',
-  whatsappNumber: '59177123456',
-  email: 'info@witt.bo',
-  foundersEmail: 'fundadores@witt.bo',
+  domain: 'wittdev.com',
+  siteUrl: (import.meta.env.VITE_SITE_URL || 'https://wittdev.com').trim().replace(/\/+$/, ''),
+  whatsappNumber: '59176114288',
+  whatsappDisplay: '+591 76114288',
+  email: 'info@wittdev.com',
+  foundersEmail: 'fundadores@wittdev.com',
+  contactEndpoint: import.meta.env.VITE_CONTACT_FORM_ENDPOINT?.trim() || '',
+  social: {
+    instagram: cleanOptionalUrl(import.meta.env.VITE_INSTAGRAM_URL),
+    linkedin: cleanOptionalUrl(import.meta.env.VITE_LINKEDIN_URL),
+    facebook: cleanOptionalUrl(import.meta.env.VITE_FACEBOOK_URL),
+  },
   location: {
     es: 'Latinoamérica · Atención digital global',
     en: 'Latin America · Global digital studio',
@@ -33,8 +91,12 @@ export const WITT_BRAND_CONFIG = {
   },
 };
 
-export function buildWhatsAppUrl(message: string): string {
-  return `https://wa.me/${WITT_BRAND_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+export function buildWhatsAppUrl(
+  message: string,
+  phoneDigits: string = WITT_BRAND_CONFIG.whatsappNumber
+): string {
+  const sanitized = phoneDigits.replace(/\D/g, '') || WITT_BRAND_CONFIG.whatsappNumber;
+  return `https://wa.me/${sanitized}?text=${encodeURIComponent(message)}`;
 }
 
 export const FOUNDERS_BY_LANG: Record<Lang, FounderMember[]> = {
@@ -42,84 +104,108 @@ export const FOUNDERS_BY_LANG: Record<Lang, FounderMember[]> = {
     {
       id: 'laura',
       name: 'Laura Ledezma',
+      fullName: 'Laura Ledezma',
       role: 'COFUNDADORA · DISEÑO, MARCA Y CAMPAÑAS',
       specialty: 'Identidad visual, rediseño web y adquisición pagada',
       bio: 'Traduce la personalidad de cada negocio en experiencias claras, interfaces confiables y campañas publicitarias enfocadas en resultados reales.',
       image: wittAsset('images/witt/team/laura-ledezma.webp?v=20261205'),
       pillars: ['Diseño y Marca', 'Catálogos y Web', 'Campañas Ads'],
-      email: 'laura@witt.bo',
+      email: 'laura@wittdev.com',
+      whatsappDigits: '59173422625',
+      whatsappDisplay: '+591 73422625',
     },
     {
       id: 'majo',
       name: 'Majo Iriarte',
+      fullName: 'Majo Iriarte',
       role: 'COFUNDADORA · IMPLEMENTACIÓN, CAPACITACIÓN Y SOPORTE',
       specialty: 'Acompañamiento, gestión web y transferencia de conocimiento',
       bio: 'Asegura que cada herramienta implementada funcione en la operación diaria y capacita al equipo cliente para usarla con total autonomía.',
       image: wittAsset('images/witt/team/majo-iriarte.webp'),
       pillars: ['Capacitación', 'Soporte Web', 'Operación Diaria'],
-      email: 'majo@witt.bo',
+      email: 'majo@wittdev.com',
+      whatsappDigits: '59176114288',
+      whatsappDisplay: '+591 76114288',
     },
     {
       id: 'ricardo',
       name: 'Ricardo Rivero',
+      fullName: 'Ricardo Rivero',
       role: 'COFUNDADOR · DESARROLLO WEB, SAAS Y AUTOMATIZACIÓN',
       specialty: 'Software modular, reservas, citas y flujos automatizados',
       bio: 'Construye sistemas web, herramientas de agendamiento, plataformas SaaS e integraciones que reducen tareas manuales y ordenan procesos.',
       image: wittAsset('images/witt/team/ricardo-rivero.webp'),
       pillars: ['Desarrollo Web', 'Reservas y SaaS', 'Automatización'],
-      email: 'ricardo@witt.bo',
+      email: 'ricardo@wittdev.com',
+      whatsappDigits: '59177126257',
+      whatsappDisplay: '+591 77126257',
     },
     {
       id: 'ivan',
       name: 'Teacher Ivan',
+      fullName: 'Ivan Mancilla',
       role: 'COFUNDADOR · INDEXACIÓN, MÉTRICAS Y EDUCACIÓN DIGITAL',
       specialty: 'SEO técnico en Google, analítica y guías de aprendizaje',
       bio: 'Conecta indexación en Google, medición limpia de métricas y formación práctica para que cada negocio entienda y aproveche su ecosistema digital.',
       image: wittAsset('images/witt/team/teacher-ivan.webp?v=20261205'),
       pillars: ['Indexación Google', 'Métricas', 'Guías y Enseñanza'],
-      email: 'ivan@witt.bo',
+      email: 'ivan@wittdev.com',
+      whatsappDigits: '59172878330',
+      whatsappDisplay: '+591 72878330',
     },
   ],
   en: [
     {
       id: 'laura',
       name: 'Laura Ledezma',
+      fullName: 'Laura Ledezma',
       role: 'CO-FOUNDER · DESIGN, BRAND & CAMPAIGNS',
       specialty: 'Visual identity, brand redesign & paid acquisition',
       bio: 'Turns each business identity into clear interfaces, cohesive digital design systems, and accountable advertising campaigns.',
       image: wittAsset('images/witt/team/laura-ledezma.webp?v=20261205'),
       pillars: ['Brand Redesign', 'Web & Catalogs', 'Ad Campaigns'],
-      email: 'laura@witt.bo',
+      email: 'laura@wittdev.com',
+      whatsappDigits: '59173422625',
+      whatsappDisplay: '+591 73422625',
     },
     {
       id: 'majo',
       name: 'Majo Iriarte',
+      fullName: 'Majo Iriarte',
       role: 'CO-FOUNDER · IMPLEMENTATION, TRAINING & SUPPORT',
       specialty: 'Client onboarding, web service management & enablement',
       bio: 'Ensures every deployed tool fits daily operations smoothly and trains your team so they manage their digital stack with confidence.',
       image: wittAsset('images/witt/team/majo-iriarte.webp'),
       pillars: ['Team Training', 'Web Support', 'Daily Operations'],
-      email: 'majo@witt.bo',
+      email: 'majo@wittdev.com',
+      whatsappDigits: '59176114288',
+      whatsappDisplay: '+591 76114288',
     },
     {
       id: 'ricardo',
       name: 'Ricardo Rivero',
+      fullName: 'Ricardo Rivero',
       role: 'CO-FOUNDER · WEB ENGINEERING, SAAS & AUTOMATION',
       specialty: 'Custom web tools, booking engines & workflow automation',
       bio: 'Engineers web platforms, reservation and appointment systems, B2B SaaS products, and automations that cut repetitive manual work.',
       image: wittAsset('images/witt/team/ricardo-rivero.webp'),
       pillars: ['Web & SaaS', 'Booking Systems', 'Automation'],
-      email: 'ricardo@witt.bo',
+      email: 'ricardo@wittdev.com',
+      whatsappDigits: '59177126257',
+      whatsappDisplay: '+591 77126257',
     },
     {
       id: 'ivan',
       name: 'Teacher Ivan',
+      fullName: 'Ivan Mancilla',
       role: 'CO-FOUNDER · GOOGLE INDEXING, METRICS & ENABLEMENT',
       specialty: 'Technical SEO, telemetry dashboards & practical guides',
       bio: 'Connects Google indexing, reliable event metrics, and clear training materials so clients understand and grow their digital tools.',
       image: wittAsset('images/witt/team/teacher-ivan.webp?v=20261205'),
       pillars: ['Google Indexing', 'Metrics Tracking', 'Knowledge Transfer'],
-      email: 'ivan@witt.bo',
+      email: 'ivan@wittdev.com',
+      whatsappDigits: '59172878330',
+      whatsappDisplay: '+591 72878330',
     },
   ],
 };

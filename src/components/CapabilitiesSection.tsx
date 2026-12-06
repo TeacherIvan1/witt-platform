@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import { buildWhatsAppUrl, CAPABILITIES_BY_LANG } from '../data/wittBrandData';
+import { trackEvent } from '../lib/analytics';
 import { Magnetic, WITT_EASE, WITT_SPRING } from '../lib/motion';
 import type { CapabilityTag, Lang, ServiceId } from '../types/wittBrand';
 
@@ -143,6 +144,13 @@ export function CapabilitiesSection({ lang, onOpenTalkWithService }: Capabilitie
                 href={waDirectUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackEvent('whatsapp_click', {
+                    contact: 'Majo Iriarte',
+                    source: 'capabilities_card',
+                    capability: activeCap.label,
+                  })
+                }
                 data-cursor="pointer"
                 className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#B7F000] text-[#111318] text-xs font-bold uppercase tracking-wider border border-[#111318] hover:brightness-95 transition-all"
               >

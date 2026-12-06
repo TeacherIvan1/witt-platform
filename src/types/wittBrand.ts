@@ -27,12 +27,26 @@ export type SectorId =
 export interface FounderMember {
   id: string;
   name: string;
+  fullName: string;
   role: string;
   specialty: string;
   bio: string;
   image: string;
   pillars: string[];
   email: string;
+  whatsappDigits: string;
+  whatsappDisplay: string;
+}
+
+export interface WhatsAppContact {
+  id: 'majo' | 'ricardo' | 'laura' | 'ivan';
+  name: string;
+  roleShort: {
+    es: string;
+    en: string;
+  };
+  digits: string;
+  display: string;
 }
 
 export interface WorkDimension {

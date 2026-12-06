@@ -2,12 +2,13 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Mail, MessageCircle, X } from 'lucide-react';
 import { buildWhatsAppUrl, FOUNDERS_BY_LANG } from '../data/wittBrandData';
+import { trackEvent } from '../lib/analytics';
 import { WITT_EASE, WITT_SPRING } from '../lib/motion';
 import type { FounderMember, Lang } from '../types/wittBrand';
 
 interface WittTeamSectionProps {
   lang: Lang;
-  onSelectFounderTalk?: (founderName: string) => void;
+  onSelectFounderTalk?: (founderName: string, founderId?: string) => void;
 }
 
 /**
@@ -162,7 +163,7 @@ export function WittTeamSection({ lang, onSelectFounderTalk }: WittTeamSectionPr
                 {onSelectFounderTalk && (
                   <button
                     type="button"
-                    onClick={() => onSelectFounderTalk(founder.name)}
+                    onClick={() => onSelectFounderTalk(founder.name, founder.id)}
                     data-cursor="pointer"
                     title={
                       lang === 'es'
@@ -259,31 +260,43 @@ export function WittTeamSection({ lang, onSelectFounderTalk }: WittTeamSectionPr
                   </div>
 
                   <div className="pt-4 border-t border-[#DCE0E7] space-y-3">
-                    <a
-                      href={`mailto:${modalFounder.email}`}
-                      className="inline-flex items-center gap-2 text-sm font-bold text-[#343A46] hover:text-[#111318] hover:underline"
-                    >
-                      <Mail className="w-4 h-4" />
-                      <span>{modalFounder.email}</span>
-                    </a>
+                    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-bold text-[#343A46]">
+                      <a
+                        href={`mailto:${modalFounder.email}`}
+                        className="inline-flex items-center gap-2 hover:text-[#111318] hover:underline"
+                      >
+                        <Mail className="w-4 h-4" />
+                        <span>{modalFounder.email}</span>
+                      </a>
+                      <span className="text-xs font-extrabold tabular-nums text-[#69707E]">
+                        {modalFounder.whatsappDisplay}
+                      </span>
+                    </div>
 
                     <div className="flex flex-wrap gap-3">
                       <a
                         href={buildWhatsAppUrl(
                           lang === 'es'
-                            ? `Hola ${modalFounder.name} y equipo witt, me gustaría conversar sobre un proyecto digital.`
-                            : `Hi ${modalFounder.name} & witt team, I'd like to discuss a digital project.`
+                            ? `Hola ${modalFounder.fullName} y equipo witt, me gustaría conversar sobre un proyecto digital.`
+                            : `Hi ${modalFounder.fullName} & witt team, I'd like to discuss a digital project.`,
+                          modalFounder.whatsappDigits
                         )}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={() =>
+                          trackEvent('whatsapp_click', {
+                            contact: modalFounder.fullName,
+                            source: 'founder_bio_modal',
+                          })
+                        }
                         data-cursor="pointer"
                         className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#B7F000] text-[#111318] text-xs sm:text-sm font-extrabold border border-[#111318] shadow-ink hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all"
                       >
                         <MessageCircle className="w-4 h-4" />
                         <span>
                           {lang === 'es'
-                            ? `Escribir a ${modalFounder.name.split(' ')[0]} por WhatsApp`
-                            : `WhatsApp ${modalFounder.name.split(' ')[0]}`}
+                            ? `WhatsApp ${modalFounder.name.split(' ')[0]} · ${modalFounder.whatsappDisplay}`
+                            : `WhatsApp ${modalFounder.name.split(' ')[0]} · ${modalFounder.whatsappDisplay}`}
                         </span>
                       </a>
 
@@ -291,9 +304,10 @@ export function WittTeamSection({ lang, onSelectFounderTalk }: WittTeamSectionPr
                         <button
                           type="button"
                           onClick={() => {
-                            const founderName = modalFounder.name;
+                            const founderName = modalFounder.fullName;
+                            const founderId = modalFounder.id;
                             setSelectedFounder(null);
-                            onSelectFounderTalk(founderName);
+                            onSelectFounderTalk(founderName, founderId);
                           }}
                           data-cursor="pointer"
                           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#343A46] text-[#F5F6FA] text-xs sm:text-sm font-bold hover:bg-[#111318] transition-colors"

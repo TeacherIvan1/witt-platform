@@ -1,7 +1,12 @@
 import { useRef } from 'react';
 import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { ArrowUpRight, MessageCircle } from 'lucide-react';
-import { buildWhatsAppUrl, WITT_BRAND_CONFIG } from '../data/wittBrandData';
+import {
+  buildWhatsAppUrl,
+  WITT_BRAND_CONFIG,
+  WITT_WHATSAPP_CONTACTS,
+} from '../data/wittBrandData';
+import { trackEvent } from '../lib/analytics';
 import { Magnetic } from '../lib/motion';
 import type { Lang, PageRoute } from '../types/wittBrand';
 import { WittIsotipo, WittWordmark } from './WittLogo';
@@ -14,7 +19,7 @@ interface WittFooterProps {
 
 /**
  * Animation #11: Rising Giant Wordmark Closing Footer (01:25–01:30, 01:55–02:02, 02:50–02:55).
- * Bold closing band + directional hover arrows + scroll-linked rising oversized witt wordmark.
+ * Bold closing band + 4 real founder WhatsApp channels + verified social links + rising oversized witt wordmark.
  */
 export function WittFooter({ lang, onOpenTalk, onNavigate }: WittFooterProps) {
   const footerRef = useRef<HTMLElement>(null);
@@ -33,9 +38,15 @@ export function WittFooter({ lang, onOpenTalk, onNavigate }: WittFooterProps) {
   const hours = WITT_BRAND_CONFIG.hours[lang];
   const waUrl = buildWhatsAppUrl(
     lang === 'es'
-      ? 'Hola witt, quiero conversar sobre cómo digitalizar o automatizar mi negocio.'
-      : 'Hi witt, I would like to discuss digital tools or automation for my business.'
+      ? 'Hola witt, vi wittdev.com y quiero conversar sobre cómo digitalizar o automatizar mi negocio.'
+      : 'Hi witt, I visited wittdev.com and would like to discuss digital tools or automation for my business.'
   );
+
+  const verifiedSocials = [
+    { label: 'Instagram', url: WITT_BRAND_CONFIG.social.instagram },
+    { label: 'LinkedIn', url: WITT_BRAND_CONFIG.social.linkedin },
+    { label: 'Facebook', url: WITT_BRAND_CONFIG.social.facebook },
+  ].filter((item): item is { label: string; url: string } => Boolean(item.url));
 
   const handleRouteClick = (next: PageRoute, e: React.MouseEvent) => {
     e.preventDefault();
@@ -67,7 +78,7 @@ export function WittFooter({ lang, onOpenTalk, onNavigate }: WittFooterProps) {
             <div className="flex items-center gap-3">
               <WittIsotipo variant="framed-graphite" size={40} />
               <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#B7F000]">
-                Whatever It Takes
+                Whatever It Takes · wittdev.com
               </span>
             </div>
 
@@ -97,6 +108,12 @@ export function WittFooter({ lang, onOpenTalk, onNavigate }: WittFooterProps) {
                   href={waUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent('whatsapp_click', {
+                      contact: 'Majo Iriarte',
+                      source: 'footer_primary',
+                    })
+                  }
                   data-cursor="pointer"
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#B7F000] text-[#111318] text-sm font-bold hover:brightness-95 transition-all"
                 >
@@ -136,7 +153,7 @@ export function WittFooter({ lang, onOpenTalk, onNavigate }: WittFooterProps) {
           </div>
 
           {/* Center Navigation */}
-          <div className="md:col-span-4 md:col-start-7 flex flex-col justify-between gap-8">
+          <div className="md:col-span-3 md:col-start-6 flex flex-col justify-between gap-8">
             <div className="space-y-2.5">
               <div className="text-xs font-bold uppercase tracking-wider text-[#B7F000]">
                 {lang === 'es' ? 'Páginas' : 'Main Menu'}
@@ -186,55 +203,58 @@ export function WittFooter({ lang, onOpenTalk, onNavigate }: WittFooterProps) {
             </div>
           </div>
 
-          {/* Far-Right Channels & Schedule */}
-          <div className="md:col-span-2 flex flex-col justify-between gap-8">
+          {/* Far-Right Direct Founder WhatsApp Channels & Verified Socials */}
+          <div className="md:col-span-4 flex flex-col justify-between gap-8">
             <div className="space-y-2.5">
               <div className="text-xs font-bold uppercase tracking-wider text-[#B7F000]">
-                {lang === 'es' ? 'Canales' : 'Channels'}
+                {lang === 'es' ? 'WhatsApp Directo' : 'Direct WhatsApp'}
               </div>
-              <ul className="space-y-2 text-lg font-bold text-[#F5F6FA]">
-                <li>
-                  <a
-                    href={waUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-1.5 hover:text-[#B7F000] transition-colors"
-                  >
-                    <span>WhatsApp</span>
-                    <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </a>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={onOpenTalk}
-                    className="group inline-flex items-center gap-1.5 hover:text-[#B7F000] transition-colors"
-                  >
-                    <span>Instagram</span>
-                    <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={onOpenTalk}
-                    className="group inline-flex items-center gap-1.5 hover:text-[#B7F000] transition-colors"
-                  >
-                    <span>Facebook</span>
-                    <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={onOpenTalk}
-                    className="group inline-flex items-center gap-1.5 hover:text-[#B7F000] transition-colors"
-                  >
-                    <span>LinkedIn</span>
-                    <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </button>
-                </li>
+              <ul className="space-y-2 text-sm sm:text-base font-bold text-[#F5F6FA]">
+                {WITT_WHATSAPP_CONTACTS.map((contact) => (
+                  <li key={contact.id}>
+                    <a
+                      href={buildWhatsAppUrl(
+                        lang === 'es'
+                          ? `Hola ${contact.name.split(' ')[0]}, vi wittdev.com y quiero conversar sobre una solución digital.`
+                          : `Hi ${contact.name.split(' ')[0]}, I visited wittdev.com and would like to inquire about a digital solution.`,
+                        contact.digits
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() =>
+                        trackEvent('whatsapp_click', {
+                          contact: contact.name,
+                          source: 'footer_directory',
+                        })
+                      }
+                      className="group inline-flex items-center justify-between w-full max-w-[300px] hover:text-[#B7F000] transition-colors"
+                    >
+                      <span>{contact.name}</span>
+                      <span className="inline-flex items-center gap-1 text-xs sm:text-sm text-[#C9CDD5] group-hover:text-[#B7F000] tabular-nums">
+                        {contact.display}
+                        <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </span>
+                    </a>
+                  </li>
+                ))}
               </ul>
+
+              {verifiedSocials.length > 0 && (
+                <div className="pt-3 flex flex-wrap gap-3 text-sm font-bold">
+                  {verifiedSocials.map((soc) => (
+                    <a
+                      key={soc.label}
+                      href={soc.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 hover:text-[#B7F000] transition-colors"
+                    >
+                      <span>{soc.label}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  ))}
+                </div>
+              )}
             </div>
 
             <div className="text-sm font-medium text-[#F5F6FA]/90 leading-snug">

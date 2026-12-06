@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { ArrowDownRight, MessageCircle } from 'lucide-react';
 import { buildWhatsAppUrl } from '../data/wittBrandData';
+import { trackEvent } from '../lib/analytics';
 import type { Lang } from '../types/wittBrand';
 
 interface WittHeroProps {
@@ -230,6 +231,12 @@ export function WittHero({ lang, onOpenTalk }: WittHeroProps) {
                 href={waUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackEvent('whatsapp_click', {
+                    contact: 'Majo Iriarte',
+                    source: 'about_hero',
+                  })
+                }
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#B7F000] text-[#111318] text-sm font-bold border border-[#111318] shadow-ink hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all"
               >
                 <MessageCircle className="w-4 h-4 stroke-[2.2]" />

@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDownRight, MessageCircle } from 'lucide-react';
 import { buildWhatsAppUrl } from '../data/wittBrandData';
+import { trackEvent } from '../lib/analytics';
 import { Magnetic, WITT_EASE, WITT_SPRING } from '../lib/motion';
 import type { Lang, PageRoute } from '../types/wittBrand';
 
@@ -332,6 +333,12 @@ export function HomeHeroSection({ lang, onOpenTalk, onNavigate }: HomeHeroSectio
                   href={waUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent('whatsapp_click', {
+                      contact: 'Majo Iriarte',
+                      source: 'home_hero',
+                    })
+                  }
                   data-cursor="pointer"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#B7F000] text-[#111318] text-sm font-bold border border-[#111318] shadow-ink hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all"
                 >

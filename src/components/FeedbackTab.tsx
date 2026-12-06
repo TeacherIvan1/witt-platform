@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { MessageSquare, Send, X, Check, ArrowUpRight } from 'lucide-react';
 import { WittIsotipo } from './WittLogo';
-import { buildWhatsAppUrl } from '../data/wittBrandData';
+import { buildWhatsAppUrl, WITT_BRAND_CONFIG } from '../data/wittBrandData';
+import { trackEvent } from '../lib/analytics';
 import { WITT_EASE } from '../lib/motion';
 import type { Lang } from '../types/wittBrand';
 
@@ -10,10 +11,18 @@ export function FeedbackTab({ lang }: { lang: Lang }) {
   const [open, setOpen] = useState(false);
   const [rating, setRating] = useState<number | null>(5);
   const [note, setNote] = useState('');
+  const [honeypot, setHoneypot] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (honeypot.trim().length > 0) {
+      setSubmitted(true);
+      return;
+    }
+    if (note.trim().length < 4) return;
+
+    trackEvent('feedback_note_submit', { rating: rating ?? 0 });
     setSubmitted(true);
     window.setTimeout(() => {
       setOpen(false);
@@ -21,13 +30,13 @@ export function FeedbackTab({ lang }: { lang: Lang }) {
         setSubmitted(false);
         setNote('');
       }, 300);
-    }, 1400);
+    }, 1600);
   };
 
   const quickWaUrl = buildWhatsAppUrl(
     lang === 'es'
-      ? 'Hola witt, vi su sitio web y quiero consultar sobre una solución digital para mi negocio.'
-      : 'Hi witt, I visited your website and would like to ask about a digital solution for our business.'
+      ? `Hola Majo y equipo witt, vi wittdev.com y quiero consultar sobre una solución digital.${note.trim() ? ` Comentario: ${note.trim()}` : ''}`
+      : `Hi Majo & witt team, I visited wittdev.com and would like to inquire about a digital solution.${note.trim() ? ` Note: ${note.trim()}` : ''}`
   );
 
   return (
@@ -79,17 +88,17 @@ export function FeedbackTab({ lang }: { lang: Lang }) {
             </div>
 
             {submitted ? (
-              <div className="py-6 text-center space-y-2">
+              <div className="py-5 text-center space-y-2.5">
                 <div className="w-10 h-10 rounded-full bg-[#B7F000] text-[#111318] mx-auto flex items-center justify-center">
                   <Check className="w-5 h-5 stroke-[2.5]" />
                 </div>
                 <p className="font-bold text-sm text-[#111318]">
-                  {lang === 'es' ? '¡Gracias por tu mensaje!' : 'Received — thank you!'}
+                  {lang === 'es' ? '¡Gracias por tu comentario!' : 'Received — thank you!'}
                 </p>
                 <p className="text-xs text-[#69707E]">
                   {lang === 'es'
-                    ? 'El equipo fundador de witt lee cada comentario directamente.'
-                    : 'The witt founders read every note directly.'}
+                    ? `También puedes enviarlo directo por WhatsApp (${WITT_BRAND_CONFIG.whatsappDisplay}).`
+                    : `You can also send it directly on WhatsApp (${WITT_BRAND_CONFIG.whatsappDisplay}).`}
                 </p>
               </div>
             ) : (
@@ -98,6 +107,12 @@ export function FeedbackTab({ lang }: { lang: Lang }) {
                   href={quickWaUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent('whatsapp_click', {
+                      contact: 'Majo Iriarte',
+                      source: 'feedback_tab',
+                    })
+                  }
                   className="w-full inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-[#B7F000] text-[#111318] text-xs font-bold hover:brightness-95 transition-all"
                 >
                   <span>
@@ -107,6 +122,16 @@ export function FeedbackTab({ lang }: { lang: Lang }) {
                 </a>
 
                 <form onSubmit={handleSubmit} className="space-y-3 pt-2 border-t border-[#DCE0E7]">
+                  <input
+                    type="text"
+                    name="website_url"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    className="sr-only"
+                  />
                   <div className="flex gap-1.5">
                     {[1, 2, 3, 4, 5].map((num) => (
                       <button
@@ -128,6 +153,7 @@ export function FeedbackTab({ lang }: { lang: Lang }) {
                     onChange={(e) => setNote(e.target.value)}
                     rows={3}
                     required
+                    minLength={4}
                     placeholder={
                       lang === 'es'
                         ? 'Cuéntanos qué solución digital necesita tu negocio...'
