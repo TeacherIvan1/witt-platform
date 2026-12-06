@@ -23,6 +23,21 @@ const ROUTE_META: Record<Lang, Record<PageRoute, RouteMeta>> = {
       description:
         'Conoce al equipo fundador de witt (Majo Iriarte, Ricardo Rivero, Laura Ledezma e Ivan Mancilla), nuestros principios y metodología práctica para tu negocio.',
     },
+    privacy: {
+      title: 'Política de Privacidad | witt',
+      description:
+        'Política de Privacidad sobre recopilación de datos en formularios, consentimiento para cesión de leads, medidas de seguridad y ejercicio de derechos ARCO.',
+    },
+    cookies: {
+      title: 'Política de Cookies | witt',
+      description:
+        'Información sobre cookies técnicas, analíticas y publicitarias empleadas en la plataforma y cómo gestionar o bloquear cookies desde tu navegador.',
+    },
+    terms: {
+      title: 'Términos y Condiciones | witt',
+      description:
+        'Términos y Condiciones de uso de la plataforma comparativa y de referencia de soluciones de software, divulgación de afiliados y jurisdicción aplicable.',
+    },
   },
   en: {
     home: {
@@ -39,6 +54,21 @@ const ROUTE_META: Record<Lang, Record<PageRoute, RouteMeta>> = {
       title: 'About Us & Founders | witt — Whatever It Takes',
       description:
         'Meet the four witt co-founders (Majo Iriarte, Ricardo Rivero, Laura Ledezma, and Ivan Mancilla), our operating rules, and how we empower client teams.',
+    },
+    privacy: {
+      title: 'Privacy Policy | witt',
+      description:
+        'Privacy Policy detailing form data collection, prior consent for lead sharing, security safeguards, retention periods, and ARCO rights.',
+    },
+    cookies: {
+      title: 'Cookie Policy | witt',
+      description:
+        'Details on essential, analytics, and advertising cookies used on this platform and browser settings to manage or block cookies.',
+    },
+    terms: {
+      title: 'Terms & Conditions | witt',
+      description:
+        'Terms of use governing informational software referrals, third-party vendor disclaimers, affiliate disclosure, and governing jurisdiction.',
     },
   },
 };

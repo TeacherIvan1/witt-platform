@@ -8,7 +8,7 @@ import {
   WITT_WHATSAPP_CONTACTS,
 } from '../data/wittBrandData';
 import { trackEvent } from '../lib/analytics';
-import type { Lang, ServiceId, WhatsAppContact } from '../types/wittBrand';
+import type { Lang, PageRoute, ServiceId, WhatsAppContact } from '../types/wittBrand';
 import { WittIsotipo, WittWordmark } from './WittLogo';
 
 interface ContactAndWhatsAppModalProps {
@@ -18,6 +18,7 @@ interface ContactAndWhatsAppModalProps {
   initialContext?: string;
   initialFounderId?: string;
   onClose: () => void;
+  onNavigate: (next: PageRoute) => void;
 }
 
 const SERVICE_OPTIONS: { id: ServiceId; es: string; en: string }[] = [
@@ -41,6 +42,7 @@ export function ContactAndWhatsAppModal({
   initialContext,
   initialFounderId,
   onClose,
+  onNavigate,
 }: ContactAndWhatsAppModalProps) {
   const [selectedServices, setSelectedServices] = useState<ServiceId[]>(
     initialService ? [initialService] : ['web-dev']
@@ -48,8 +50,10 @@ export function ContactAndWhatsAppModal({
   const [selectedContactId, setSelectedContactId] = useState<WhatsAppContact['id']>('majo');
   const [name, setName] = useState('');
   const [business, setBusiness] = useState('');
+  const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
+  const [privacyAccepted, setPrivacyAccepted] = useState(false);
   const [honeypot, setHoneypot] = useState('');
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [errorMsg, setErrorMsg] = useState<string>('');
@@ -176,6 +180,16 @@ export function ContactAndWhatsAppModal({
       return;
     }
 
+    if (!privacyAccepted) {
+      setStatus('error');
+      setErrorMsg(
+        lang === 'es'
+          ? 'Debes leer y aceptar la Política de Privacidad antes de enviar tu solicitud.'
+          : 'Please accept the Privacy Policy before submitting your inquiry.'
+      );
+      return;
+    }
+
     setStatus('submitting');
     try {
       if (WITT_BRAND_CONFIG.contactEndpoint) {
@@ -188,10 +202,12 @@ export function ContactAndWhatsAppModal({
           body: JSON.stringify({
             name: name.trim(),
             business: business.trim(),
+            phone: phone.trim(),
             email: email.trim(),
             services: selectedNames,
             preferredContact: activeContact.name,
             message: message.trim(),
+            privacyAccepted: true,
             source: WITT_BRAND_CONFIG.siteUrl,
           }),
         });
@@ -221,8 +237,10 @@ export function ContactAndWhatsAppModal({
     setErrorMsg('');
     setName('');
     setBusiness('');
+    setPhone('');
     setEmail('');
     setMessage('');
+    setPrivacyAccepted(false);
     setHoneypot('');
     onClose();
   };
@@ -472,7 +490,7 @@ export function ContactAndWhatsAppModal({
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                       <div>
                         <label className="block text-[11px] font-bold uppercase text-[#69707E] mb-1">
                           {lang === 'es' ? 'Tu nombre' : 'Name'}
@@ -488,13 +506,25 @@ export function ContactAndWhatsAppModal({
                       </div>
                       <div>
                         <label className="block text-[11px] font-bold uppercase text-[#69707E] mb-1">
-                          {lang === 'es' ? 'Negocio / Rubro' : 'Business'}
+                          {lang === 'es' ? 'Empresa / Negocio' : 'Company / Business'}
                         </label>
                         <input
                           type="text"
                           value={business}
                           onChange={(e) => setBusiness(e.target.value)}
                           placeholder={lang === 'es' ? 'Café / Clínica / SaaS' : 'Cafe / Clinic / SaaS'}
+                          className="w-full rounded-xl border border-[#DCE0E7] bg-[#F5F6FA] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#343A46]"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-bold uppercase text-[#69707E] mb-1">
+                          {lang === 'es' ? 'Teléfono / WhatsApp' : 'Phone / WhatsApp'}
+                        </label>
+                        <input
+                          type="tel"
+                          value={phone}
+                          onChange={(e) => setPhone(e.target.value)}
+                          placeholder="+591 7XXXXXXX"
                           className="w-full rounded-xl border border-[#DCE0E7] bg-[#F5F6FA] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#343A46]"
                         />
                       </div>
@@ -533,6 +563,55 @@ export function ContactAndWhatsAppModal({
                       />
                     </div>
 
+                    {/* Mandatory Privacy Consent Checkbox */}
+                    <label className="flex items-start gap-2.5 rounded-xl bg-[#F5F6FA] border border-[#DCE0E7] p-3 cursor-pointer select-none">
+                      <input
+                        type="checkbox"
+                        name="privacy_consent"
+                        required
+                        checked={privacyAccepted}
+                        onChange={(e) => setPrivacyAccepted(e.target.checked)}
+                        className="mt-0.5 w-4 h-4 accent-[#343A46] rounded border-[#343A46] shrink-0"
+                      />
+                      <span className="text-xs text-[#343A46] leading-snug">
+                        {lang === 'es' ? (
+                          <>
+                            He leído y acepto la{' '}
+                            <a
+                              href="#/politica-de-privacidad"
+                              onClick={(e) => {
+                                e.preventDefault();
+                                resetAndClose();
+                                onNavigate('privacy');
+                              }}
+                              className="font-bold text-[#111318] underline underline-offset-2 hover:text-[#343A46]"
+                            >
+                              Política de Privacidad
+                            </a>{' '}
+                            y autorizo el tratamiento de mis datos para recibir información o ser
+                            contactado respecto a soluciones de software.
+                          </>
+                        ) : (
+                          <>
+                            I have read and accept the{' '}
+                            <a
+                              href="#/politica-de-privacidad"
+                              onClick={(e) => {
+                                e.preventDefault();
+                                resetAndClose();
+                                onNavigate('privacy');
+                              }}
+                              className="font-bold text-[#111318] underline underline-offset-2 hover:text-[#343A46]"
+                            >
+                              Privacy Policy
+                            </a>{' '}
+                            and authorize the processing of my data to receive information or be
+                            contacted regarding software solutions.
+                          </>
+                        )}
+                      </span>
+                    </label>
+
                     {status === 'error' && errorMsg && (
                       <div
                         role="alert"
@@ -566,8 +645,8 @@ export function ContactAndWhatsAppModal({
 
                       <button
                         type="submit"
-                        disabled={status === 'submitting'}
-                        className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#343A46] text-[#F5F6FA] text-sm font-bold hover:bg-[#111318] transition-colors disabled:opacity-60"
+                        disabled={status === 'submitting' || !privacyAccepted}
+                        className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#343A46] text-[#F5F6FA] text-sm font-bold hover:bg-[#111318] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                       >
                         {status === 'submitting' ? (
                           <Loader2 className="w-4 h-4 text-[#B7F000] animate-spin" />

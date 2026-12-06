@@ -1,6 +1,16 @@
 export type Lang = 'es' | 'en';
 
-export type PageRoute = 'home' | 'work' | 'about';
+export type LegalPageId = 'privacy' | 'cookies' | 'terms';
+
+export type PageRoute = 'home' | 'work' | 'about' | LegalPageId;
+
+export interface CookieConsentPreferences {
+  version: 1;
+  essential: true;
+  analytics: boolean;
+  marketing: boolean;
+  updatedAt: string;
+}
 
 export type ServiceId =
   | 'web-dev'

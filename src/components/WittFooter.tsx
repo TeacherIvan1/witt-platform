@@ -15,13 +15,19 @@ interface WittFooterProps {
   lang: Lang;
   onOpenTalk: () => void;
   onNavigate: (next: PageRoute) => void;
+  onOpenCookieSettings: () => void;
 }
 
 /**
  * Animation #11: Rising Giant Wordmark Closing Footer (01:25–01:30, 01:55–02:02, 02:50–02:55).
- * Bold closing band + 4 real founder WhatsApp channels + verified social links + rising oversized witt wordmark.
+ * Bold closing band + 4 real founder WhatsApp channels + legal links + rising oversized witt wordmark.
  */
-export function WittFooter({ lang, onOpenTalk, onNavigate }: WittFooterProps) {
+export function WittFooter({
+  lang,
+  onOpenTalk,
+  onNavigate,
+  onOpenCookieSettings,
+}: WittFooterProps) {
   const footerRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: footerRef,
@@ -265,6 +271,46 @@ export function WittFooter({ lang, onOpenTalk, onNavigate }: WittFooterProps) {
               </span>
             </div>
           </div>
+        </div>
+
+        {/* Organized Accessible Legal Bar */}
+        <div className="py-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs sm:text-sm">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <span className="font-extrabold uppercase tracking-[0.14em] text-[#B7F000]">
+              Legal
+            </span>
+            <nav aria-label={lang === 'es' ? 'Enlaces legales' : 'Legal links'} className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <a
+                href="#/politica-de-privacidad"
+                onClick={(e) => handleRouteClick('privacy', e)}
+                className="font-semibold text-[#C9CDD5] hover:text-[#B7F000] transition-colors"
+              >
+                {lang === 'es' ? 'Política de Privacidad' : 'Privacy Policy'}
+              </a>
+              <a
+                href="#/politica-de-cookies"
+                onClick={(e) => handleRouteClick('cookies', e)}
+                className="font-semibold text-[#C9CDD5] hover:text-[#B7F000] transition-colors"
+              >
+                {lang === 'es' ? 'Política de Cookies' : 'Cookie Policy'}
+              </a>
+              <a
+                href="#/terminos-y-condiciones"
+                onClick={(e) => handleRouteClick('terms', e)}
+                className="font-semibold text-[#C9CDD5] hover:text-[#B7F000] transition-colors"
+              >
+                {lang === 'es' ? 'Términos y Condiciones' : 'Terms & Conditions'}
+              </a>
+            </nav>
+          </div>
+
+          <button
+            type="button"
+            onClick={onOpenCookieSettings}
+            className="self-start sm:self-auto px-3.5 py-1.5 rounded-full border border-white/20 text-xs font-bold text-[#F5F6FA] hover:border-[#B7F000] hover:text-[#B7F000] transition-colors"
+          >
+            {lang === 'es' ? 'Preferencias de cookies' : 'Cookie preferences'}
+          </button>
         </div>
 
         {/* Monumental Rising Full-Width Official Vector Wordmark ("witt.") */}

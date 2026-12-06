@@ -5,12 +5,18 @@ import { WittIsotipo } from './WittLogo';
 import { buildWhatsAppUrl, WITT_BRAND_CONFIG } from '../data/wittBrandData';
 import { trackEvent } from '../lib/analytics';
 import { WITT_EASE } from '../lib/motion';
-import type { Lang } from '../types/wittBrand';
+import type { Lang, PageRoute } from '../types/wittBrand';
 
-export function FeedbackTab({ lang }: { lang: Lang }) {
+interface FeedbackTabProps {
+  lang: Lang;
+  onNavigate: (next: PageRoute) => void;
+}
+
+export function FeedbackTab({ lang, onNavigate }: FeedbackTabProps) {
   const [open, setOpen] = useState(false);
   const [rating, setRating] = useState<number | null>(5);
   const [note, setNote] = useState('');
+  const [privacyAccepted, setPrivacyAccepted] = useState(false);
   const [honeypot, setHoneypot] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
@@ -20,7 +26,7 @@ export function FeedbackTab({ lang }: { lang: Lang }) {
       setSubmitted(true);
       return;
     }
-    if (note.trim().length < 4) return;
+    if (!privacyAccepted || note.trim().length < 4) return;
 
     trackEvent('feedback_note_submit', { rating: rating ?? 0 });
     setSubmitted(true);
@@ -29,6 +35,7 @@ export function FeedbackTab({ lang }: { lang: Lang }) {
       window.setTimeout(() => {
         setSubmitted(false);
         setNote('');
+        setPrivacyAccepted(false);
       }, 300);
     }, 1600);
   };
@@ -161,9 +168,58 @@ export function FeedbackTab({ lang }: { lang: Lang }) {
                     }
                     className="w-full rounded-xl border border-[#DCE0E7] bg-[#F5F6FA] px-3 py-2 text-xs text-[#111318] placeholder:text-[#69707E] focus:outline-none focus:border-[#343A46]"
                   />
+
+                  <label className="flex items-start gap-2 text-[11px] text-[#343A46] leading-tight cursor-pointer select-none">
+                    <input
+                      type="checkbox"
+                      name="feedback_privacy_consent"
+                      required
+                      checked={privacyAccepted}
+                      onChange={(e) => setPrivacyAccepted(e.target.checked)}
+                      className="mt-0.5 w-3.5 h-3.5 accent-[#343A46] rounded border-[#343A46] shrink-0"
+                    />
+                    <span>
+                      {lang === 'es' ? (
+                        <>
+                          He leído y acepto la{' '}
+                          <a
+                            href="#/politica-de-privacidad"
+                            onClick={(e) => {
+                              e.preventDefault();
+                              setOpen(false);
+                              onNavigate('privacy');
+                            }}
+                            className="font-bold text-[#111318] underline"
+                          >
+                            Política de Privacidad
+                          </a>{' '}
+                          y autorizo el tratamiento de mis datos para recibir información o ser
+                          contactado respecto a soluciones de software.
+                        </>
+                      ) : (
+                        <>
+                          I have read and accept the{' '}
+                          <a
+                            href="#/politica-de-privacidad"
+                            onClick={(e) => {
+                              e.preventDefault();
+                              setOpen(false);
+                              onNavigate('privacy');
+                            }}
+                            className="font-bold text-[#111318] underline"
+                          >
+                            Privacy Policy
+                          </a>{' '}
+                          and authorize data processing to be contacted about software solutions.
+                        </>
+                      )}
+                    </span>
+                  </label>
+
                   <button
                     type="submit"
-                    className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-full bg-[#111318] text-[#F5F6FA] text-xs font-semibold hover:bg-[#343A46] transition-colors"
+                    disabled={!privacyAccepted}
+                    className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-full bg-[#111318] text-[#F5F6FA] text-xs font-semibold hover:bg-[#343A46] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <span>{lang === 'es' ? 'Enviar comentario' : 'Send note'}</span>
                     <Send className="w-3.5 h-3.5" />

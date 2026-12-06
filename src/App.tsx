@@ -19,18 +19,64 @@ import { WittTeamSection } from './components/WittTeamSection';
 import { BehindTheWorkSection } from './components/BehindTheWorkSection';
 import { WittPrinciplesSection } from './components/WittPrinciplesSection';
 import { CapabilitiesSection } from './components/CapabilitiesSection';
+import { LegalPage } from './components/LegalPage';
+import { CookieConsentBanner } from './components/CookieConsentBanner';
 import { ContactAndWhatsAppModal } from './components/ContactAndWhatsAppModal';
 import { WittFooter } from './components/WittFooter';
 import { initAnalytics, trackPageView } from './lib/analytics';
 import { WITT_EASE } from './lib/motion';
 import { useRouteSeo } from './lib/seo';
-import type { Lang, PageRoute, ServiceId } from './types/wittBrand';
+import type { CookieConsentPreferences, Lang, PageRoute, ServiceId } from './types/wittBrand';
 
 function parseHashRoute(hash: string): PageRoute {
   const clean = hash.replace(/^#\/?/, '').toLowerCase();
   if (clean === 'work' || clean.startsWith('work/')) return 'work';
   if (clean === 'about' || clean.startsWith('about/')) return 'about';
+  if (clean === 'politica-de-privacidad') return 'privacy';
+  if (clean === 'politica-de-cookies') return 'cookies';
+  if (clean === 'terminos-y-condiciones') return 'terms';
+
+  if (typeof window !== 'undefined') {
+    const pathname = window.location.pathname.toLowerCase();
+    if (pathname.endsWith('/politica-de-privacidad')) return 'privacy';
+    if (pathname.endsWith('/politica-de-cookies')) return 'cookies';
+    if (pathname.endsWith('/terminos-y-condiciones')) return 'terms';
+  }
   return 'home';
+}
+
+function getHashForRoute(next: PageRoute): string {
+  switch (next) {
+    case 'home':
+      return '#/';
+    case 'work':
+      return '#/work';
+    case 'about':
+      return '#/about';
+    case 'privacy':
+      return '#/politica-de-privacidad';
+    case 'cookies':
+      return '#/politica-de-cookies';
+    case 'terms':
+      return '#/terminos-y-condiciones';
+  }
+}
+
+function getPathForRoute(route: PageRoute): string {
+  switch (route) {
+    case 'home':
+      return '/';
+    case 'work':
+      return '/work';
+    case 'about':
+      return '/about';
+    case 'privacy':
+      return '/politica-de-privacidad';
+    case 'cookies':
+      return '/politica-de-cookies';
+    case 'terms':
+      return '/terminos-y-condiciones';
+  }
 }
 
 function getInitialPreloaderState(): boolean {
@@ -49,6 +95,7 @@ export default function App() {
   const [talkService, setTalkService] = useState<ServiceId | undefined>(undefined);
   const [talkContext, setTalkContext] = useState<string | undefined>(undefined);
   const [talkFounderId, setTalkFounderId] = useState<string | undefined>(undefined);
+  const [cookieSettingsOpen, setCookieSettingsOpen] = useState(false);
 
   const seoMeta = useRouteSeo(route, lang);
 
@@ -57,9 +104,18 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const path = route === 'home' ? '/' : `/${route}`;
-    trackPageView(path, seoMeta.title);
+    trackPageView(getPathForRoute(route), seoMeta.title);
   }, [route, seoMeta.title]);
+
+  const handleConsentSaved = useCallback(
+    (prefs: CookieConsentPreferences) => {
+      if (prefs.analytics) {
+        initAnalytics();
+        trackPageView(getPathForRoute(route), seoMeta.title);
+      }
+    },
+    [route, seoMeta.title]
+  );
 
   useEffect(() => {
     const syncFromHash = () => {
@@ -70,7 +126,7 @@ export default function App() {
   }, []);
 
   const handleNavigate = useCallback((next: PageRoute) => {
-    const targetHash = next === 'home' ? '#/' : `#/${next}`;
+    const targetHash = getHashForRoute(next);
     if (window.location.hash !== targetHash) {
       window.location.hash = targetHash;
     }
@@ -116,7 +172,7 @@ export default function App() {
           onOpenTalk={() => handleOpenTalk()}
         />
 
-        <FeedbackTab lang={lang} />
+        <FeedbackTab lang={lang} onNavigate={handleNavigate} />
 
         <main>
           <AnimatePresence mode="wait">
@@ -209,10 +265,39 @@ export default function App() {
                 <ChatFaqSection lang={lang} onOpenTalk={() => handleOpenTalk()} />
               </motion.div>
             )}
+
+            {(route === 'privacy' || route === 'cookies' || route === 'terms') && (
+              <motion.div
+                key={`route-legal-${route}`}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.25, ease: WITT_EASE }}
+              >
+                <LegalPage
+                  page={route}
+                  onNavigate={handleNavigate}
+                  onOpenCookieSettings={() => setCookieSettingsOpen(true)}
+                />
+              </motion.div>
+            )}
           </AnimatePresence>
         </main>
 
-        <WittFooter lang={lang} onOpenTalk={() => handleOpenTalk()} onNavigate={handleNavigate} />
+        <WittFooter
+          lang={lang}
+          onOpenTalk={() => handleOpenTalk()}
+          onNavigate={handleNavigate}
+          onOpenCookieSettings={() => setCookieSettingsOpen(true)}
+        />
+
+        <CookieConsentBanner
+          lang={lang}
+          forceOpenSettings={cookieSettingsOpen}
+          onCloseSettings={() => setCookieSettingsOpen(false)}
+          onNavigate={handleNavigate}
+          onConsentSaved={handleConsentSaved}
+        />
 
         <ContactAndWhatsAppModal
           open={talkOpen}
@@ -221,6 +306,7 @@ export default function App() {
           initialContext={talkContext}
           initialFounderId={talkFounderId}
           onClose={handleCloseTalk}
+          onNavigate={handleNavigate}
         />
       </div>
     </MotionConfig>
