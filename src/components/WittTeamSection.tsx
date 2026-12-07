@@ -43,7 +43,7 @@ export function WittTeamSection({ lang, onSelectFounderTalk }: WittTeamSectionPr
     <section
       id="el-equipo"
       data-cursor-theme="dark"
-      className="relative bg-[#343A46] text-[#F5F6FA] py-20 sm:py-28 lg:py-32 overflow-hidden"
+      className="relative bg-[#343A46] text-[#F5F6FA] py-12 sm:py-24 lg:py-28 overflow-hidden"
     >
       {/* Dynamic Digital diagonal dark contrast panel */}
       <div
@@ -58,7 +58,7 @@ export function WittTeamSection({ lang, onSelectFounderTalk }: WittTeamSectionPr
 
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 relative z-10">
         {/* Header matching two26.studio/about */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 items-start gap-4 mb-12 sm:mb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-start gap-3 sm:gap-4 mb-7 sm:mb-14">
           <div className="lg:col-span-3 flex items-center gap-3">
             <span className="witt-kicker-bar" />
             <span className="text-xs sm:text-sm font-extrabold uppercase tracking-[0.16em] text-[#B7F000]">
@@ -73,7 +73,7 @@ export function WittTeamSection({ lang, onSelectFounderTalk }: WittTeamSectionPr
             transition={{ duration: 0.6, ease: WITT_EASE }}
             className="lg:col-span-6 text-left lg:text-center"
           >
-            <h2 className="font-display-witt font-extrabold uppercase text-[#F5F6FA] text-5xl sm:text-7xl lg:text-[82px] leading-[0.9] tracking-[-0.03em]">
+            <h2 className="font-display-witt font-extrabold uppercase text-[#F5F6FA] text-3xl sm:text-6xl lg:text-[82px] leading-[0.92] tracking-[-0.03em]">
               {lang === 'es' ? (
                 <>
                   BÁSICAMENTE
@@ -97,15 +97,15 @@ export function WittTeamSection({ lang, onSelectFounderTalk }: WittTeamSectionPr
           </div>
         </div>
 
-        {/* 4 Portraits (aspect-[4/5], object-cover object-top so heads/caps/eyes never crop) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-5">
+        {/* 2x2 Compact Mobile Portrait Grid -> 4-col Desktop (aspect-[4/5], object-cover object-top) */}
+        <div data-team-grid="responsive" className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6 lg:gap-5">
           {founders.map((founder, idx) => (
             <motion.article
               key={founder.id}
-              initial={{ opacity: 0, y: 26 }}
+              initial={{ opacity: 0, y: 22 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.55, delay: idx * 0.08, ease: WITT_EASE }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.5, delay: idx * 0.06, ease: WITT_EASE }}
               className="group flex flex-col"
             >
               <button
@@ -115,17 +115,17 @@ export function WittTeamSection({ lang, onSelectFounderTalk }: WittTeamSectionPr
                 data-cursor-label={lang === 'es' ? 'Ver bio ↗' : 'View bio ↗'}
                 data-founder-card={founder.id}
                 aria-label={`${founder.name} — ${lang === 'es' ? 'Abrir biografía' : 'Open bio'}`}
-                className="relative aspect-[4/5] w-full rounded-[22px] overflow-hidden bg-[#F5F6FA] border-2 border-[#111318] shadow-editorial-dark p-1.5 text-left transition-transform duration-300 group-hover:-translate-y-2 focus:outline-none focus:ring-2 focus:ring-[#B7F000]"
+                className="relative aspect-[4/5] w-full rounded-[16px] sm:rounded-[22px] overflow-hidden bg-[#F5F6FA] border-2 border-[#111318] shadow-editorial-dark p-1 sm:p-1.5 text-left transition-transform duration-300 group-hover:-translate-y-2 focus:outline-none focus:ring-2 focus:ring-[#B7F000]"
               >
-                <div className="relative w-full h-full rounded-[15px] overflow-hidden bg-[#ECEAE7]">
+                <div className="relative w-full h-full rounded-[12px] sm:rounded-[15px] overflow-hidden bg-[#ECEAE7]">
                   <img
                     src={founder.image}
                     alt={`${founder.name} — ${founder.role}`}
                     className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
                   />
 
-                  {/* Quick Hover Scrim */}
-                  <div className="absolute inset-x-0 bottom-0 p-3.5 bg-gradient-to-t from-[#111318]/95 via-[#111318]/80 to-transparent text-[#F5F6FA] opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  {/* Quick Hover Scrim on sm+ */}
+                  <div className="hidden sm:block absolute inset-x-0 bottom-0 p-3.5 bg-gradient-to-t from-[#111318]/95 via-[#111318]/80 to-transparent text-[#F5F6FA] opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                     <p className="text-xs leading-snug text-[#F5F6FA]/95 mb-2.5 line-clamp-3">
                       {founder.bio}
                     </p>
@@ -143,9 +143,9 @@ export function WittTeamSection({ lang, onSelectFounderTalk }: WittTeamSectionPr
                 </div>
               </button>
 
-              <div className="mt-4 flex items-start justify-between gap-2">
-                <div>
-                  <h3 className="font-display-witt text-2xl sm:text-[26px] font-extrabold text-[#F5F6FA] tracking-tight leading-tight">
+              <div className="mt-2.5 sm:mt-4 flex items-start justify-between gap-1.5 sm:gap-2">
+                <div className="min-w-0">
+                  <h3 className="font-display-witt text-base sm:text-2xl lg:text-[26px] font-extrabold text-[#F5F6FA] tracking-tight leading-tight truncate">
                     <button
                       type="button"
                       onClick={() => setSelectedFounder(founder)}
@@ -154,10 +154,12 @@ export function WittTeamSection({ lang, onSelectFounderTalk }: WittTeamSectionPr
                       {founder.name}
                     </button>
                   </h3>
-                  <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.07em] text-[#B7F000]">
+                  <p className="mt-0.5 sm:mt-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.06em] text-[#B7F000] line-clamp-2">
                     {founder.role}
                   </p>
-                  <p className="mt-1 text-xs font-medium text-[#C9CDD5]">{founder.specialty}</p>
+                  <p className="hidden sm:block mt-1 text-xs font-medium text-[#C9CDD5]">
+                    {founder.specialty}
+                  </p>
                 </div>
 
                 {onSelectFounderTalk && (
@@ -170,9 +172,9 @@ export function WittTeamSection({ lang, onSelectFounderTalk }: WittTeamSectionPr
                         ? `Conversar con ${founder.name}`
                         : `Chat with ${founder.name}`
                     }
-                    className="mt-1 w-8 h-8 rounded-full bg-[#111318] border border-[#B7F000]/60 text-[#B7F000] flex items-center justify-center hover:bg-[#B7F000] hover:text-[#111318] transition-colors shrink-0"
+                    className="mt-0.5 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#111318] border border-[#B7F000]/60 text-[#B7F000] flex items-center justify-center hover:bg-[#B7F000] hover:text-[#111318] transition-colors shrink-0"
                   >
-                    <ArrowUpRight className="w-4 h-4" />
+                    <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   </button>
                 )}
               </div>

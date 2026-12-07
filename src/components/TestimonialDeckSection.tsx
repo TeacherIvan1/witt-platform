@@ -38,7 +38,7 @@ export function TestimonialDeckSection({ lang }: { lang: Lang }) {
   return (
     <section
       data-cursor-theme="dark"
-      className="relative bg-[#343A46] text-[#F5F6FA] py-20 sm:py-28 lg:py-32 overflow-hidden"
+      className="relative bg-[#343A46] text-[#F5F6FA] py-12 sm:py-24 lg:py-28 overflow-hidden"
     >
       {/* Dynamic Digital diagonal Acid Green & Black wedges */}
       <div
@@ -51,9 +51,9 @@ export function TestimonialDeckSection({ lang }: { lang: Lang }) {
         className="pointer-events-none absolute left-0 bottom-0 w-44 h-3 bg-[#B7F000]"
       />
 
-      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-12 items-center">
         {/* Left Copy + Controls */}
-        <div className="lg:col-span-5 space-y-6">
+        <div className="lg:col-span-5 space-y-4 sm:space-y-6">
           <div className="flex items-center gap-3">
             <span className="witt-kicker-bar" />
             <span className="text-xs sm:text-sm font-extrabold uppercase tracking-[0.16em] text-[#B7F000]">
@@ -61,7 +61,7 @@ export function TestimonialDeckSection({ lang }: { lang: Lang }) {
             </span>
           </div>
 
-          <h2 className="font-display-witt font-extrabold uppercase text-[#FFFFFF] text-4xl sm:text-6xl leading-[0.95] tracking-[-0.03em]">
+          <h2 className="font-display-witt font-extrabold uppercase text-[#FFFFFF] text-3xl sm:text-5xl lg:text-6xl leading-[0.95] tracking-[-0.03em]">
             {lang === 'es' ? (
               <>
                 LO QUE PASA
@@ -114,7 +114,7 @@ export function TestimonialDeckSection({ lang }: { lang: Lang }) {
 
         {/* Right Fanned 3D Stacked Card Deck */}
         <div className="lg:col-span-7 flex justify-center lg:justify-end">
-          <div className="relative w-full max-w-[540px] h-[360px] sm:h-[380px] select-none">
+          <div className="relative w-full max-w-[540px] h-[310px] sm:h-[375px] select-none">
             {[...ordered].reverse().map(({ card, offset }) => {
               const isFront = offset === 0;
               const rotateRest =
@@ -159,7 +159,7 @@ export function TestimonialDeckSection({ lang }: { lang: Lang }) {
                   data-cursor={isFront ? 'next' : undefined}
                   data-cursor-label={lang === 'es' ? 'Siguiente ↻' : 'Next ↻'}
                   data-cursor-theme="light"
-                  className={`absolute inset-0 rounded-[28px] bg-[#FFFFFF] text-[#111318] border-2 border-[#111318] shadow-editorial-dark p-6 sm:p-9 flex flex-col justify-between ${
+                  className={`absolute inset-0 rounded-[24px] sm:rounded-[28px] bg-[#FFFFFF] text-[#111318] border-2 border-[#111318] shadow-editorial-dark p-5 sm:p-9 flex flex-col justify-between ${
                     isFront ? 'cursor-grab active:cursor-grabbing' : 'pointer-events-none'
                   }`}
                 >
@@ -171,7 +171,7 @@ export function TestimonialDeckSection({ lang }: { lang: Lang }) {
                       <Quote className="w-6 h-6 text-[#343A46]/35 shrink-0" />
                     </div>
 
-                    <p className="font-display-witt text-lg sm:text-2xl font-extrabold text-[#111318] leading-[1.28] tracking-[-0.015em]">
+                    <p className="font-display-witt text-base sm:text-2xl font-extrabold text-[#111318] leading-[1.28] tracking-[-0.015em]">
                       “{card.quote}”
                     </p>
                   </div>

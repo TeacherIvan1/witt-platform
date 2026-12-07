@@ -63,7 +63,7 @@ export function WittFooter({
     <footer
       ref={footerRef}
       data-cursor-theme="dark"
-      className="relative bg-[#111318] text-[#F5F6FA] pt-16 sm:pt-24 pb-8 overflow-hidden"
+      className="relative bg-[#111318] text-[#F5F6FA] pt-10 sm:pt-20 pb-6 sm:pb-8 overflow-hidden"
     >
       {/* Dynamic Digital diagonal Graphite panel + Acid Green lower wedge */}
       <div
@@ -78,17 +78,17 @@ export function WittFooter({
       />
 
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 sm:pb-16">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-7 sm:gap-10 pb-8 sm:pb-14">
           {/* Left Hook & Primary WhatsApp / Modal CTAs */}
-          <div className="md:col-span-5 space-y-6">
+          <div className="md:col-span-5 space-y-4 sm:space-y-6">
             <div className="flex items-center gap-3">
-              <WittIsotipo variant="framed-graphite" size={40} />
-              <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#B7F000]">
+              <WittIsotipo variant="framed-graphite" size={34} />
+              <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-[#B7F000]">
                 Whatever It Takes · wittdev.com
               </span>
             </div>
 
-            <h2 className="font-display-witt text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-[#FFFFFF] leading-[1.02] tracking-[-0.03em]">
+            <h2 className="font-display-witt text-3xl sm:text-5xl lg:text-[54px] font-extrabold text-[#FFFFFF] leading-[1.02] tracking-[-0.03em]">
               {lang === 'es' ? (
                 <>
                   Bueno, ya fue
@@ -158,117 +158,120 @@ export function WittFooter({
             </div>
           </div>
 
-          {/* Center Navigation */}
-          <div className="md:col-span-3 md:col-start-6 flex flex-col justify-between gap-8">
-            <div className="space-y-2.5">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#B7F000]">
-                {lang === 'es' ? 'Páginas' : 'Main Menu'}
-              </div>
-              <div className="flex flex-col items-start gap-2 text-lg font-bold text-[#F5F6FA]">
-                <a
-                  href="#/"
-                  onClick={(e) => handleRouteClick('home', e)}
-                  className="group inline-flex items-center gap-1.5 hover:text-[#B7F000] transition-colors"
-                >
-                  <span>{lang === 'es' ? 'Inicio' : 'Home'}</span>
-                  <ArrowUpRight className="w-4 h-4 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-[#B7F000]" />
-                </a>
-                <a
-                  href="#/work"
-                  onClick={(e) => handleRouteClick('work', e)}
-                  className="group inline-flex items-center gap-1.5 hover:text-[#B7F000] transition-colors"
-                >
-                  <span>{lang === 'es' ? 'Proyectos y Soluciones' : 'Work & Solutions'}</span>
-                  <ArrowUpRight className="w-4 h-4 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-[#B7F000]" />
-                </a>
-                <a
-                  href="#/about"
-                  onClick={(e) => handleRouteClick('about', e)}
-                  className="group inline-flex items-center gap-1.5 hover:text-[#B7F000] transition-colors"
-                >
-                  <span>{lang === 'es' ? 'Sobre witt y el Equipo' : 'About us & Team'}</span>
-                  <ArrowUpRight className="w-4 h-4 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-[#B7F000]" />
-                </a>
-              </div>
-            </div>
-
-            <div className="text-sm sm:text-base font-medium text-[#C9CDD5] leading-snug">
-              {lang === 'es' ? (
-                <>
-                  Soluciones digitales prácticas,
-                  <br />
-                  con la capacitación necesaria para aprovecharlas.
-                </>
-              ) : (
-                <>
-                  Practical digital solutions,
-                  <br />
-                  with the training needed to own them.
-                </>
-              )}
-            </div>
-          </div>
-
-          {/* Far-Right Direct Founder WhatsApp Channels & Verified Socials */}
-          <div className="md:col-span-4 flex flex-col justify-between gap-8">
-            <div className="space-y-2.5">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#B7F000]">
-                {lang === 'es' ? 'WhatsApp Directo' : 'Direct WhatsApp'}
-              </div>
-              <ul className="space-y-2 text-sm sm:text-base font-bold text-[#F5F6FA]">
-                {WITT_WHATSAPP_CONTACTS.map((contact) => (
-                  <li key={contact.id}>
-                    <a
-                      href={buildWhatsAppUrl(
-                        lang === 'es'
-                          ? `Hola ${contact.name.split(' ')[0]}, vi wittdev.com y quiero conversar sobre una solución digital.`
-                          : `Hi ${contact.name.split(' ')[0]}, I visited wittdev.com and would like to inquire about a digital solution.`,
-                        contact.digits
-                      )}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() =>
-                        trackEvent('whatsapp_click', {
-                          contact: contact.name,
-                          source: 'footer_directory',
-                        })
-                      }
-                      className="group inline-flex items-center justify-between w-full max-w-[300px] hover:text-[#B7F000] transition-colors"
-                    >
-                      <span>{contact.name}</span>
-                      <span className="inline-flex items-center gap-1 text-xs sm:text-sm text-[#C9CDD5] group-hover:text-[#B7F000] tabular-nums">
-                        {contact.display}
-                        <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                      </span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-
-              {verifiedSocials.length > 0 && (
-                <div className="pt-3 flex flex-wrap gap-3 text-sm font-bold">
-                  {verifiedSocials.map((soc) => (
-                    <a
-                      key={soc.label}
-                      href={soc.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 hover:text-[#B7F000] transition-colors"
-                    >
-                      <span>{soc.label}</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </a>
-                  ))}
+          {/* Compact 2-Column Wrapper on Mobile -> preserved 12-Col spans on Desktop */}
+          <div className="grid grid-cols-2 gap-5 md:contents">
+            {/* Center Navigation */}
+            <div className="md:col-span-3 md:col-start-6 flex flex-col justify-between gap-5 sm:gap-8">
+              <div className="space-y-2">
+                <div className="text-xs font-bold uppercase tracking-wider text-[#B7F000]">
+                  {lang === 'es' ? 'Páginas' : 'Main Menu'}
                 </div>
-              )}
+                <div className="flex flex-col items-start gap-2 text-sm sm:text-lg font-bold text-[#F5F6FA]">
+                  <a
+                    href="#/"
+                    onClick={(e) => handleRouteClick('home', e)}
+                    className="group inline-flex items-center gap-1.5 hover:text-[#B7F000] transition-colors"
+                  >
+                    <span>{lang === 'es' ? 'Inicio' : 'Home'}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-[#B7F000]" />
+                  </a>
+                  <a
+                    href="#/work"
+                    onClick={(e) => handleRouteClick('work', e)}
+                    className="group inline-flex items-center gap-1.5 hover:text-[#B7F000] transition-colors"
+                  >
+                    <span>{lang === 'es' ? 'Soluciones y Pilares' : 'Solutions & Pillars'}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-[#B7F000]" />
+                  </a>
+                  <a
+                    href="#/about"
+                    onClick={(e) => handleRouteClick('about', e)}
+                    className="group inline-flex items-center gap-1.5 hover:text-[#B7F000] transition-colors"
+                  >
+                    <span>{lang === 'es' ? 'Sobre witt y el Equipo' : 'About us & Team'}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-[#B7F000]" />
+                  </a>
+                </div>
+              </div>
+
+              <div className="hidden sm:block text-sm sm:text-base font-medium text-[#C9CDD5] leading-snug">
+                {lang === 'es' ? (
+                  <>
+                    Soluciones digitales prácticas,
+                    <br />
+                    con la capacitación necesaria para aprovecharlas.
+                  </>
+                ) : (
+                  <>
+                    Practical digital solutions,
+                    <br />
+                    with the training needed to own them.
+                  </>
+                )}
+              </div>
             </div>
 
-            <div className="text-sm font-medium text-[#F5F6FA]/90 leading-snug">
-              {WITT_BRAND_CONFIG.location[lang]}
-              <br />
-              <span className="text-xs text-[#B7F000] tabular-nums">
-                {hours.label} · {hours.value}
-              </span>
+            {/* Far-Right Direct Founder WhatsApp Channels & Verified Socials */}
+            <div className="md:col-span-4 flex flex-col justify-between gap-5 sm:gap-8">
+              <div className="space-y-2">
+                <div className="text-xs font-bold uppercase tracking-wider text-[#B7F000]">
+                  {lang === 'es' ? 'WhatsApp Directo' : 'Direct WhatsApp'}
+                </div>
+                <ul className="space-y-2 text-xs sm:text-base font-bold text-[#F5F6FA]">
+                  {WITT_WHATSAPP_CONTACTS.map((contact) => (
+                    <li key={contact.id}>
+                      <a
+                        href={buildWhatsAppUrl(
+                          lang === 'es'
+                            ? `Hola ${contact.name.split(' ')[0]}, vi wittdev.com y quiero conversar sobre una solución digital.`
+                            : `Hi ${contact.name.split(' ')[0]}, I visited wittdev.com and would like to inquire about a digital solution.`,
+                          contact.digits
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() =>
+                          trackEvent('whatsapp_click', {
+                            contact: contact.name,
+                            source: 'footer_directory',
+                          })
+                        }
+                        className="group flex flex-col sm:flex-row sm:items-center sm:justify-between w-full max-w-[300px] hover:text-[#B7F000] transition-colors"
+                      >
+                        <span>{contact.name}</span>
+                        <span className="inline-flex items-center gap-1 text-[11px] sm:text-sm text-[#C9CDD5] group-hover:text-[#B7F000] tabular-nums">
+                          {contact.display}
+                          <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+
+                {verifiedSocials.length > 0 && (
+                  <div className="pt-3 flex flex-wrap gap-3 text-sm font-bold">
+                    {verifiedSocials.map((soc) => (
+                      <a
+                        key={soc.label}
+                        href={soc.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 hover:text-[#B7F000] transition-colors"
+                      >
+                        <span>{soc.label}</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div className="text-xs sm:text-sm font-medium text-[#F5F6FA]/90 leading-snug">
+                {WITT_BRAND_CONFIG.location[lang]}
+                <br />
+                <span className="text-[11px] sm:text-xs text-[#B7F000] tabular-nums">
+                  {hours.label} · {hours.value}
+                </span>
+              </div>
             </div>
           </div>
         </div>
@@ -314,9 +317,9 @@ export function WittFooter({
         </div>
 
         {/* Monumental Rising Full-Width Official Vector Wordmark ("witt.") */}
-        <div className="pt-4 border-t border-white/10 overflow-hidden">
+        <div className="pt-3 sm:pt-4 border-t border-white/10 overflow-hidden">
           <motion.div style={{ y: wordmarkY, scale: wordmarkScale }} className="will-change-transform">
-            <WittWordmark variant="dark" className="w-full max-w-[1180px] h-auto mx-auto" />
+            <WittWordmark variant="dark" className="w-full max-w-[260px] sm:max-w-[1180px] h-auto mx-auto" />
           </motion.div>
         </div>
       </div>

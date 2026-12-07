@@ -19,7 +19,7 @@ export function WittPrinciplesSection({ lang }: { lang: Lang }) {
   return (
     <section
       data-cursor-theme="light"
-      className="py-16 sm:py-24 bg-[#FFFFFF] border-y border-[#DCE0E7]"
+      className="py-12 sm:py-24 bg-[#FFFFFF] border-y border-[#DCE0E7]"
     >
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-8 sm:mb-12">

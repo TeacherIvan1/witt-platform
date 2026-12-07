@@ -56,7 +56,7 @@ export function FeedbackTab({ lang, onNavigate }: FeedbackTabProps) {
         data-cursor-theme="dark"
         data-cursor="pointer"
         aria-label={lang === 'es' ? 'Abrir panel rápido' : 'Open quick panel'}
-        className="fixed right-0 top-1/2 -translate-y-1/2 z-30 flex flex-col items-center justify-center gap-2 bg-[#111318] text-[#F5F6FA] hover:bg-[#343A46] transition-colors py-3.5 px-2.5 rounded-l-xl border border-r-0 border-[#343A46] shadow-lg"
+        className="fixed right-0 bottom-20 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 z-30 flex flex-col items-center justify-center gap-1.5 sm:gap-2 bg-[#111318] text-[#F5F6FA] hover:bg-[#343A46] transition-colors py-2.5 sm:py-3.5 px-2 sm:px-2.5 rounded-l-xl border border-r-0 border-[#343A46] shadow-lg"
       >
         <WittIsotipo variant="framed-graphite" size={22} />
         <span

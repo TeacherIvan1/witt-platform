@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import {
+  AnimatePresence,
   motion,
   useMotionValueEvent,
   useReducedMotion,
@@ -9,6 +10,7 @@ import {
 import {
   ArrowUpRight,
   BarChart3,
+  ChevronDown,
   Globe,
   GraduationCap,
   Layers,
@@ -30,7 +32,7 @@ const WINDING_PATH_D =
   'M 150 30 C 260 110, 40 210, 150 300 C 260 390, 40 490, 150 580 C 260 670, 40 770, 150 860 C 260 950, 40 1050, 150 1140 C 260 1230, 40 1330, 150 1420';
 
 function ServicePillarIcon({ name }: { name: ServiceJourneyIcon }) {
-  const cls = 'w-5 h-5 text-[#111318] stroke-[2.2]';
+  const cls = 'w-4 h-4 md:w-5 md:h-5 text-[#111318] stroke-[2.2]';
   switch (name) {
     case 'saas':
       return <Layers className={cls} />;
@@ -52,15 +54,16 @@ function ServicePillarIcon({ name }: { name: ServiceJourneyIcon }) {
 }
 
 /**
- * Animation #8: Scroll-Drawn Winding SVG Services Journey (00:47–00:59).
- * Continuous winding SVG stroke (pathLength scrubbed to scroll) with a live leading marker
- * anchoring all 8 WItt pillars along alternating speech-bubble cards.
+ * Animation #8: 8 Pillars of Execution.
+ * Desktop (md+): continuous scroll-drawn winding SVG stroke with live marker & alternating speech-bubble cards.
+ * Mobile (< md): condensed expandable interactive accordion preserving 100% of copy & CTAs in tight height.
  */
 export function ServicesJourneySection({ lang, onOpenTalkWithService }: ServicesJourneySectionProps) {
   const journeyRef = useRef<HTMLElement>(null);
   const pathRef = useRef<SVGPathElement>(null);
   const reduced = useReducedMotion();
   const [markerPos, setMarkerPos] = useState({ x: 150, y: 30 });
+  const [openMobileId, setOpenMobileId] = useState<string>('srv-saas');
 
   const { scrollYProgress } = useScroll({
     target: journeyRef,
@@ -95,13 +98,14 @@ export function ServicesJourneySection({ lang, onOpenTalkWithService }: Services
 
   return (
     <section
+      id="pilares"
       ref={journeyRef}
       data-cursor-theme="light"
-      className="py-20 sm:py-28 lg:py-32 bg-[#FFFFFF] border-t border-[#DCE0E7]"
+      className="py-12 sm:py-24 lg:py-28 bg-[#FFFFFF] border-t border-[#DCE0E7]"
     >
       <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10">
         {/* Section Heading */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 items-start gap-4 mb-14 sm:mb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-start gap-3 sm:gap-4 mb-8 sm:mb-16 lg:mb-20">
           <div className="lg:col-span-3 flex items-center gap-3">
             <span className="witt-kicker-bar" />
             <span className="text-xs sm:text-sm font-extrabold uppercase tracking-[0.16em] text-[#343A46]">
@@ -114,9 +118,9 @@ export function ServicesJourneySection({ lang, onOpenTalkWithService }: Services
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.6, ease: WITT_EASE }}
-            className="lg:col-span-6 text-left lg:text-center space-y-3"
+            className="lg:col-span-6 text-left lg:text-center space-y-2 sm:space-y-3"
           >
-            <h2 className="font-display-witt font-extrabold uppercase text-[#111318] text-4xl sm:text-6xl lg:text-[72px] leading-[0.96] tracking-[-0.03em]">
+            <h2 className="font-display-witt font-extrabold uppercase text-[#111318] text-3xl sm:text-6xl lg:text-[72px] leading-[0.96] tracking-[-0.03em]">
               {lang === 'es' ? (
                 <>
                   8 PILARES DE
@@ -131,7 +135,7 @@ export function ServicesJourneySection({ lang, onOpenTalkWithService }: Services
                 </>
               )}
             </h2>
-            <p className="text-sm sm:text-base text-[#525866] max-w-[540px] mx-auto">
+            <p className="text-xs sm:text-base text-[#525866] max-w-[540px] mx-auto">
               {lang === 'es'
                 ? 'Del software SaaS y la web diaria hasta la indexación en Google, métricas, pauta y capacitación.'
                 : 'From modular SaaS and managed web systems to Google indexing, metrics telemetry, paid ads, and training.'}
@@ -145,8 +149,95 @@ export function ServicesJourneySection({ lang, onOpenTalkWithService }: Services
           </div>
         </div>
 
-        {/* Desktop Winding SVG Path + Alternating Speech-Bubble Cards */}
-        <div className="relative">
+        {/* MOBILE (< md): Compact Interactive Accordion (cuts mobile height ~65%) */}
+        <div className="md:hidden space-y-2.5">
+          {pillars.map((pillar) => {
+            const isOpen = openMobileId === pillar.id;
+            return (
+              <div
+                key={pillar.id}
+                data-mobile-pillar={pillar.index}
+                className={`rounded-2xl border transition-colors ${
+                  isOpen
+                    ? 'bg-[#FFFFFF] border-[#111318] shadow-sm'
+                    : 'bg-[#F5F6FA] border-[#DCE0E7]'
+                }`}
+              >
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  onClick={() => setOpenMobileId(isOpen ? '' : pillar.id)}
+                  className="w-full min-h-[54px] px-3.5 py-3 flex items-center justify-between gap-3 text-left"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span className="w-9 h-9 rounded-xl bg-[#B7F000] border border-[#111318] flex items-center justify-center shrink-0">
+                      <ServicePillarIcon name={pillar.iconName} />
+                    </span>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1.5">
+                        <span className="text-[10px] font-extrabold text-[#69707E] tabular-nums">
+                          {pillar.index}
+                        </span>
+                        <h3 className="font-display-witt text-sm font-extrabold text-[#111318] truncate">
+                          {pillar.title}
+                        </h3>
+                      </div>
+                      <p className="text-[11px] font-medium text-[#69707E] truncate">
+                        {pillar.subtitle}
+                      </p>
+                    </div>
+                  </div>
+                  <ChevronDown
+                    className={`w-4 h-4 shrink-0 text-[#343A46] transition-transform duration-200 ${
+                      isOpen ? 'rotate-180 text-[#111318]' : ''
+                    }`}
+                  />
+                </button>
+
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.25, ease: WITT_EASE }}
+                      className="overflow-hidden"
+                    >
+                      <div className="px-3.5 pb-4 pt-1 space-y-3 border-t border-[#DCE0E7]/80">
+                        <p className="text-xs text-[#343A46] leading-relaxed">
+                          {pillar.description}
+                        </p>
+                        <div className="flex items-center justify-between gap-2 pt-1">
+                          <span className="text-[11px] font-bold text-[#69707E]">
+                            {pillar.deliverable}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              onOpenTalkWithService(
+                                pillar.serviceId,
+                                lang === 'es'
+                                  ? `Consulta sobre pilar ${pillar.index}: ${pillar.title}.`
+                                  : `Inquiry for pillar ${pillar.index}: ${pillar.title}.`
+                              )
+                            }
+                            className="inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-[#343A46] text-[#F5F6FA] text-[11px] font-bold shrink-0 min-h-[36px]"
+                          >
+                            <span>{lang === 'es' ? 'Consultar' : 'Scope'}</span>
+                            <ArrowUpRight className="w-3.5 h-3.5 text-[#B7F000]" />
+                          </button>
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* DESKTOP/TABLET (md+): Scroll-Drawn Winding SVG Path + Speech-Bubble Milestones */}
+        <div className="hidden md:block relative">
           {/* Central Continuous Winding SVG Line (Desktop lg+) */}
           <div className="hidden lg:block pointer-events-none absolute left-1/2 -translate-x-1/2 top-4 bottom-4 w-[300px] z-0">
             <svg
@@ -156,7 +247,6 @@ export function ServicesJourneySection({ lang, onOpenTalkWithService }: Services
               className="w-full h-full"
               preserveAspectRatio="none"
             >
-              {/* Subtle guide track */}
               <path
                 d={WINDING_PATH_D}
                 stroke="#DCE0E7"
@@ -164,7 +254,6 @@ export function ServicesJourneySection({ lang, onOpenTalkWithService }: Services
                 strokeLinecap="round"
                 strokeDasharray="10 14"
               />
-              {/* Scroll-drawn Graphite stroke */}
               <motion.path
                 ref={pathRef}
                 d={WINDING_PATH_D}
@@ -173,7 +262,6 @@ export function ServicesJourneySection({ lang, onOpenTalkWithService }: Services
                 strokeLinecap="round"
                 style={reduced ? undefined : { pathLength: smoothProgress }}
               />
-              {/* Inner Acid Green kinetic core */}
               <motion.path
                 d={WINDING_PATH_D}
                 stroke="#B7F000"
@@ -181,7 +269,6 @@ export function ServicesJourneySection({ lang, onOpenTalkWithService }: Services
                 strokeLinecap="round"
                 style={reduced ? undefined : { pathLength: smoothProgress }}
               />
-              {/* Live Leading Marker Dot */}
               <g transform={`translate(${markerPos.x}, ${markerPos.y})`}>
                 <circle r="14" fill="#B7F000" fillOpacity="0.35" />
                 <circle r="8" fill="#B7F000" stroke="#111318" strokeWidth="3" />
@@ -189,27 +276,12 @@ export function ServicesJourneySection({ lang, onOpenTalkWithService }: Services
             </svg>
           </div>
 
-          {/* Mobile left progress spine */}
-          <div className="lg:hidden pointer-events-none absolute left-5 top-0 bottom-0 w-1 bg-[#DCE0E7] rounded-full overflow-hidden">
-            <motion.div
-              style={reduced ? undefined : { scaleY: smoothProgress }}
-              className="w-full h-full bg-[#B7F000] origin-top"
-            />
-          </div>
-
-          <div className="relative z-10 space-y-6 sm:space-y-8 lg:space-y-6">
+          <div className="relative z-10 space-y-6">
             {pillars.map((pillar, idx) => {
               const isLeft = idx % 2 === 0;
               return (
-                <div
-                  key={pillar.id}
-                  className="grid grid-cols-1 lg:grid-cols-12 items-center gap-4 pl-10 lg:pl-0"
-                >
-                  <div
-                    className={`lg:col-span-5 ${
-                      isLeft ? 'lg:col-start-1' : 'lg:col-start-8'
-                    }`}
-                  >
+                <div key={pillar.id} className="grid grid-cols-1 lg:grid-cols-12 items-center gap-4">
+                  <div className={`lg:col-span-5 ${isLeft ? 'lg:col-start-1' : 'lg:col-start-8'}`}>
                     <motion.button
                       type="button"
                       onClick={() =>
@@ -236,13 +308,10 @@ export function ServicesJourneySection({ lang, onOpenTalkWithService }: Services
                       transition={{ duration: 0.5, ease: WITT_EASE }}
                       className="group relative w-full text-left rounded-[24px] bg-[#F5F6FA] hover:bg-[#FFFFFF] border border-[#DCE0E7] hover:border-[#111318] p-6 sm:p-7 shadow-editorial transition-colors"
                     >
-                      {/* Speech-bubble pointer triangle toward center stroke */}
                       <span
                         aria-hidden="true"
                         className={`hidden lg:block absolute top-1/2 -translate-y-1/2 w-4 h-4 bg-[#F5F6FA] group-hover:bg-[#FFFFFF] border-[#DCE0E7] group-hover:border-[#111318] rotate-45 transition-colors ${
-                          isLeft
-                            ? '-right-2 border-t border-r'
-                            : '-left-2 border-b border-l'
+                          isLeft ? '-right-2 border-t border-r' : '-left-2 border-b border-l'
                         }`}
                       />
 

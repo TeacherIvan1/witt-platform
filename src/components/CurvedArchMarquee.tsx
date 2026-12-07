@@ -43,13 +43,13 @@ export function CurvedArchMarquee({ lang }: { lang: Lang }) {
           ? 'Principios de ejecución witt Whatever It Takes'
           : 'witt Whatever It Takes capabilities banner'
       }
-      className="relative w-full bg-[#F5F6FA] py-3 sm:py-6 overflow-hidden select-none"
+      className="relative w-full bg-[#F5F6FA] py-1.5 sm:py-5 overflow-hidden select-none"
     >
       <svg
         viewBox="0 0 1440 210"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="w-full h-[96px] sm:h-[145px] lg:h-[175px] block overflow-visible"
+        className="w-full h-[64px] sm:h-[135px] lg:h-[168px] block overflow-visible"
         preserveAspectRatio="none"
       >
         <defs>

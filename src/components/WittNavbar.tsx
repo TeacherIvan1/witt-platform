@@ -32,12 +32,12 @@ export function WittNavbar({
     lang === 'es'
       ? [
           { id: 'home', href: '#/', label: 'Inicio' },
-          { id: 'work', href: '#/work', label: 'Proyectos' },
+          { id: 'work', href: '#/work', label: 'Soluciones' },
           { id: 'about', href: '#/about', label: 'Nosotros' },
         ]
       : [
           { id: 'home', href: '#/', label: 'Home' },
-          { id: 'work', href: '#/work', label: 'Work' },
+          { id: 'work', href: '#/work', label: 'Solutions' },
           { id: 'about', href: '#/about', label: 'About us' },
         ];
 
@@ -50,8 +50,8 @@ export function WittNavbar({
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 pointer-events-none px-4 sm:px-7 pt-4 sm:pt-5">
-      <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-2 sm:gap-3">
+    <header className="fixed top-0 left-0 right-0 z-40 pointer-events-none px-3 sm:px-7 pt-3 sm:pt-5">
+      <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-1.5 sm:gap-3">
         {/* Left Navigation Pills */}
         <nav
           aria-label={lang === 'es' ? 'Navegación principal' : 'Primary navigation'}
@@ -107,26 +107,26 @@ export function WittNavbar({
             data-cursor="pointer"
             data-cursor-theme="light"
             aria-label="witt — Inicio"
-            className="pointer-events-auto inline-flex items-center px-4 py-2 rounded-full bg-[#F5F6FA]/95 backdrop-blur-md border border-[#DCE0E7] shadow-sm hover:border-[#343A46] hover:bg-white transition-all duration-200"
+            className="pointer-events-auto inline-flex items-center px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-[#F5F6FA]/95 backdrop-blur-md border border-[#DCE0E7] shadow-sm hover:border-[#343A46] hover:bg-white transition-all duration-200"
           >
-            <WittWordmark variant="primary" className="h-5 sm:h-6 w-auto" />
+            <WittWordmark variant="primary" className="h-4 sm:h-6 w-auto" />
           </a>
         </Magnetic>
 
         {/* Right Controls: ES/EN Switch + Hours + Magnetic Hablemos Pill */}
         <div
           data-cursor-theme="light"
-          className="pointer-events-auto flex items-center gap-2.5 sm:gap-3"
+          className="pointer-events-auto flex items-center gap-1.5 sm:gap-3"
         >
           <div
             role="group"
             aria-label="Language"
-            className="hidden sm:inline-flex items-center rounded-full bg-white/95 border border-[#DCE0E7] p-0.5 text-xs font-semibold shadow-sm"
+            className="inline-flex items-center rounded-full bg-white/95 border border-[#DCE0E7] p-0.5 text-[11px] sm:text-xs font-semibold shadow-sm"
           >
             <button
               type="button"
               onClick={() => onToggleLang('es')}
-              className={`px-2.5 py-1 rounded-full transition-colors ${
+              className={`px-2 sm:px-2.5 py-1 rounded-full transition-colors ${
                 lang === 'es'
                   ? 'bg-[#343A46] text-[#F5F6FA]'
                   : 'text-[#69707E] hover:text-[#343A46]'
@@ -137,7 +137,7 @@ export function WittNavbar({
             <button
               type="button"
               onClick={() => onToggleLang('en')}
-              className={`px-2.5 py-1 rounded-full transition-colors ${
+              className={`px-2 sm:px-2.5 py-1 rounded-full transition-colors ${
                 lang === 'en'
                   ? 'bg-[#343A46] text-[#F5F6FA]'
                   : 'text-[#69707E] hover:text-[#343A46]'

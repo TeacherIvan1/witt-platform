@@ -888,6 +888,7 @@ export const MANIFESTO_TOKENS_BY_LANG: Record<Lang, ManifestoPhrase[]> = {
   ],
 };
 
+// Archived showcase catalog structure — kept modular and ready for verified real client case studies.
 export const SHOWCASE_PROJECTS_BY_LANG: Record<Lang, ShowcaseProject[]> = {
   es: [
     {

@@ -25,18 +25,18 @@ export function ChatFaqSection({ lang, onOpenTalk }: ChatFaqSectionProps) {
     <section
       id="faq"
       data-cursor-theme="light"
-      className="py-20 sm:py-28 bg-[#F5F6FA] border-t border-[#DCE0E7]"
+      className="py-12 sm:py-24 lg:py-28 bg-[#F5F6FA] border-t border-[#DCE0E7]"
     >
       <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-14 items-start">
           {/* Sticky Left Column */}
-          <div className="lg:col-span-5 lg:sticky lg:top-28 self-start space-y-6">
+          <div className="lg:col-span-5 lg:sticky lg:top-28 self-start space-y-4 sm:space-y-6">
             <div className="flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.16em] text-[#343A46]">
               <span className="witt-kicker-bar" />
               <span>{lang === 'es' ? 'PREGUNTAS FRECUENTES' : 'THINGS YOU MIGHT ASK'}</span>
             </div>
 
-            <h2 className="font-display-witt font-extrabold uppercase text-[#111318] text-4xl sm:text-5xl lg:text-[54px] leading-[0.95] tracking-[-0.03em]">
+            <h2 className="font-display-witt font-extrabold uppercase text-[#111318] text-3xl sm:text-5xl lg:text-[54px] leading-[0.96] tracking-[-0.03em]">
               {lang === 'es' ? (
                 <>
                   RESPUESTAS
@@ -62,8 +62,8 @@ export function ChatFaqSection({ lang, onOpenTalk }: ChatFaqSectionProps) {
                 : 'How we scope builds, what live team training includes, and how we launch step by step.'}
             </p>
 
-            {/* Subtly Animated Sticky WItt Brand Chat Illustration */}
-            <div className="rounded-3xl bg-[#FFFFFF] border border-[#DCE0E7] p-5 shadow-editorial max-w-[380px]">
+            {/* Subtly Animated Sticky WItt Brand Chat Illustration (shown on sm+ to keep mobile tight) */}
+            <div className="hidden sm:block rounded-3xl bg-[#FFFFFF] border border-[#DCE0E7] p-5 shadow-editorial max-w-[380px]">
               <svg
                 viewBox="0 0 320 170"
                 fill="none"
@@ -129,7 +129,7 @@ export function ChatFaqSection({ lang, onOpenTalk }: ChatFaqSectionProps) {
           </div>
 
           {/* Right Column: Chat-Bubble FAQ Cards */}
-          <div className="lg:col-span-7 space-y-4">
+          <div className="lg:col-span-7 space-y-2.5 sm:space-y-4">
             {faqs.map((faq) => {
               const isOpen = openFaqId === faq.id;
               return (
@@ -146,9 +146,9 @@ export function ChatFaqSection({ lang, onOpenTalk }: ChatFaqSectionProps) {
                     onClick={() => setOpenFaqId(isOpen ? '' : faq.id)}
                     aria-expanded={isOpen}
                     data-cursor="pointer"
-                    className="w-full px-5 sm:px-7 py-5 flex items-center justify-between gap-4 text-left"
+                    className="w-full px-4 sm:px-7 py-3.5 sm:py-5 flex items-center justify-between gap-3 sm:gap-4 text-left"
                   >
-                    <span className="font-display-witt font-extrabold text-base sm:text-lg text-[#111318]">
+                    <span className="font-display-witt font-extrabold text-sm sm:text-lg text-[#111318]">
                       {faq.question}
                     </span>
                     <span
@@ -171,15 +171,15 @@ export function ChatFaqSection({ lang, onOpenTalk }: ChatFaqSectionProps) {
                         transition={{ duration: 0.3, ease: WITT_EASE }}
                         className="overflow-hidden"
                       >
-                        <div className="px-5 sm:px-7 pb-6 pt-1 flex items-end gap-3">
-                          <div className="shrink-0 w-9 h-9 rounded-full bg-[#B7F000] border-2 border-[#111318] flex items-center justify-center shadow-sm">
-                            <WittIsotipo variant="graphite" size={20} />
+                        <div className="px-4 sm:px-7 pb-4 sm:pb-6 pt-1 flex items-end gap-2.5 sm:gap-3">
+                          <div className="shrink-0 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#B7F000] border-2 border-[#111318] flex items-center justify-center shadow-sm">
+                            <WittIsotipo variant="graphite" size={18} />
                           </div>
                           <motion.div
                             initial={{ y: 8, scale: 0.97 }}
                             animate={{ y: 0, scale: 1 }}
                             transition={WITT_SPRING}
-                            className="relative rounded-2xl rounded-bl-sm bg-[#343A46] text-[#F5F6FA] px-5 py-4 text-sm sm:text-[15px] leading-relaxed shadow-sm"
+                            className="relative rounded-2xl rounded-bl-sm bg-[#343A46] text-[#F5F6FA] px-4 py-3 sm:px-5 sm:py-4 text-xs sm:text-[15px] leading-relaxed shadow-sm"
                           >
                             {faq.answer}
                           </motion.div>

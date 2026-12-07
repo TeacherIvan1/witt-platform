@@ -20,7 +20,7 @@ export function WittHero({ lang, onOpenTalk }: WittHeroProps) {
     <section
       id="inicio"
       data-cursor-theme="light"
-      className="relative pt-28 sm:pt-32 lg:pt-36 pb-14 sm:pb-20 overflow-hidden bg-[#F5F6FA]"
+      className="relative pt-24 pb-10 sm:pt-32 lg:pt-36 sm:pb-20 overflow-hidden bg-[#F5F6FA]"
     >
       {/* Dynamic Digital diagonal architectural accent & sweeping Graphite ribbon echoing two26 rhythm */}
       <div

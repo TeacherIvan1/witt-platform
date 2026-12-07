@@ -7,8 +7,6 @@ import { FeedbackTab } from './components/FeedbackTab';
 import { HomeHeroSection } from './components/HomeHeroSection';
 import { CurvedArchMarquee } from './components/CurvedArchMarquee';
 import { ManifestoScrubSection } from './components/ManifestoScrubSection';
-import { PortfolioMarqueeStrip } from './components/PortfolioMarqueeStrip';
-import { ProjectGridSection } from './components/ProjectGridSection';
 import { ServicesJourneySection } from './components/ServicesJourneySection';
 import { TestimonialDeckSection } from './components/TestimonialDeckSection';
 import { ChatFaqSection } from './components/ChatFaqSection';
@@ -191,14 +189,6 @@ export default function App() {
                 />
                 <CurvedArchMarquee lang={lang} />
                 <ManifestoScrubSection lang={lang} />
-                <PortfolioMarqueeStrip lang={lang} onNavigate={handleNavigate} />
-                <ProjectGridSection
-                  lang={lang}
-                  onNavigate={handleNavigate}
-                  onOpenTalkWithService={(service, context) =>
-                    handleOpenTalk({ service, context })
-                  }
-                />
                 <ServicesJourneySection
                   lang={lang}
                   onOpenTalkWithService={(service, context) =>

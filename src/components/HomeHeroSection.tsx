@@ -34,11 +34,20 @@ export function HomeHeroSection({ lang, onOpenTalk, onNavigate }: HomeHeroSectio
       : 'Hi witt, I would like to discuss B2B SaaS, web engineering, or automation for our business.'
   );
 
+  const handleExploreSolutions = () => {
+    const el = document.getElementById('pilares');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      onNavigate('work');
+    }
+  };
+
   return (
     <section
       ref={heroRef}
       data-cursor-theme="light"
-      className="relative pt-28 sm:pt-32 lg:pt-36 pb-14 sm:pb-20 overflow-hidden bg-[#F5F6FA]"
+      className="relative pt-24 pb-8 sm:pt-32 lg:pt-36 sm:pb-16 lg:pb-20 overflow-hidden bg-[#F5F6FA]"
     >
       {/* Dynamic Digital diagonal architectural backdrop wedge */}
       <motion.div
@@ -80,14 +89,14 @@ export function HomeHeroSection({ lang, onOpenTalk, onNavigate }: HomeHeroSectio
 
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 relative z-10">
         {/* Masked Monumental Two-Line Display Headline + Floating Tilted Badges */}
-        <div className="relative pt-3 sm:pt-6">
+        <div className="relative pt-1 sm:pt-6">
           <div className="flex justify-start lg:justify-end relative">
-            <div className="overflow-hidden pb-2">
+            <div className="overflow-hidden pb-1 sm:pb-2">
               <motion.h1
                 initial={{ y: '108%' }}
                 animate={{ y: '0%' }}
                 transition={{ duration: 0.72, ease: WITT_EASE }}
-                className="font-display-witt font-extrabold uppercase text-[#343A46] text-[10.4vw] sm:text-[8.6vw] lg:text-[7.1vw] leading-[0.98] tracking-[-0.035em] select-none"
+                className="font-display-witt font-extrabold uppercase text-[#343A46] text-[clamp(2.2rem,9.4vw,3.2rem)] sm:text-[8.6vw] lg:text-[7.1vw] leading-[0.98] tracking-[-0.035em] select-none"
               >
                 WHATEVER IT TAKES.
               </motion.h1>
@@ -111,25 +120,25 @@ export function HomeHeroSection({ lang, onOpenTalk, onNavigate }: HomeHeroSectio
             </motion.div>
           </div>
 
-          <div className="relative mt-2 sm:mt-3">
+          <div className="relative mt-1.5 sm:mt-3">
             <div className="overflow-hidden pb-2 pr-2">
               <motion.div
                 initial={{ y: '108%' }}
                 animate={{ y: '0%' }}
                 transition={{ duration: 0.75, delay: 0.1, ease: WITT_EASE }}
-                className="font-display-witt font-extrabold uppercase text-[#111318] text-[10.4vw] sm:text-[8.6vw] lg:text-[7.1vw] leading-[1.03] tracking-[-0.035em] select-none"
+                className="font-display-witt font-extrabold uppercase text-[#111318] text-[clamp(2.2rem,9.4vw,3.2rem)] sm:text-[8.6vw] lg:text-[7.1vw] leading-[1.03] tracking-[-0.035em] select-none"
               >
                 {lang === 'es' ? (
                   <>
                     INGENIO QUE{' '}
-                    <span className="inline-block bg-[#B7F000] text-[#111318] px-3 sm:px-5 py-0.5 rounded-xl border border-[#111318] shadow-ink">
+                    <span className="inline-block bg-[#B7F000] text-[#111318] px-2.5 sm:px-5 py-0.5 rounded-xl border border-[#111318] shadow-ink">
                       ESCALA
                     </span>
                   </>
                 ) : (
                   <>
                     TECH BUILT TO{' '}
-                    <span className="inline-block bg-[#B7F000] text-[#111318] px-3 sm:px-5 py-0.5 rounded-xl border border-[#111318] shadow-ink">
+                    <span className="inline-block bg-[#B7F000] text-[#111318] px-2.5 sm:px-5 py-0.5 rounded-xl border border-[#111318] shadow-ink">
                       DELIVER
                     </span>
                   </>
@@ -140,16 +149,16 @@ export function HomeHeroSection({ lang, onOpenTalk, onNavigate }: HomeHeroSectio
             {/* Badge 2: Graphite floating tilted pill */}
             <motion.div
               style={{ y: badge2Y }}
-              className="mt-4 sm:mt-0 sm:inline-block sm:absolute sm:left-[2%] sm:-bottom-6 z-20"
+              className="mt-3 sm:mt-0 sm:inline-block sm:absolute sm:left-[2%] sm:-bottom-6 z-20"
             >
               <motion.span
                 initial={{ opacity: 0, scale: 0.75, rotate: 6 }}
-                animate={{ opacity: 1, scale: 1, rotate: -3.5 }}
+                animate={{ opacity: 1, scale: 1, rotate: -3 }}
                 whileHover={{ scale: 1.06, rotate: 0 }}
                 transition={{ delay: 0.36, ...WITT_SPRING }}
-                className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#343A46] text-[#F5F6FA] text-xs sm:text-sm font-semibold tracking-tight shadow-md border border-[#111318]"
+                className="inline-flex items-center gap-2 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full bg-[#343A46] text-[#F5F6FA] text-[11px] sm:text-sm font-semibold tracking-tight shadow-md border border-[#111318]"
               >
-                <span className="w-2.5 h-3.5 bg-[#B7F000] inline-block -skew-x-[25deg]" />
+                <span className="w-2 h-3 sm:w-2.5 sm:h-3.5 bg-[#B7F000] inline-block -skew-x-[25deg]" />
                 <span>
                   {lang === 'es'
                     ? 'Desarrollar · Implementar · Capacitar'
@@ -165,7 +174,7 @@ export function HomeHeroSection({ lang, onOpenTalk, onNavigate }: HomeHeroSectio
             >
               <motion.button
                 type="button"
-                onClick={() => onNavigate('work')}
+                onClick={handleExploreSolutions}
                 data-cursor="pointer"
                 initial={{ opacity: 0, scale: 0.75, rotate: -6 }}
                 animate={{ opacity: 1, scale: 1, rotate: 4 }}
@@ -173,26 +182,26 @@ export function HomeHeroSection({ lang, onOpenTalk, onNavigate }: HomeHeroSectio
                 transition={{ delay: 0.44, ...WITT_SPRING }}
                 className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#FFFFFF] text-[#111318] border border-[#DCE0E7] text-xs font-bold shadow-editorial hover:border-[#111318]"
               >
-                <span>{lang === 'es' ? 'Ver soluciones ↗' : 'Explore work ↗'}</span>
+                <span>{lang === 'es' ? 'Ver soluciones ↗' : 'Explore solutions ↗'}</span>
               </motion.button>
             </motion.div>
           </div>
         </div>
 
-        {/* Lower Split: Multi-Layer Parallax Illustration & WItt Direct Execution Copy */}
-        <div className="mt-14 sm:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
+        {/* Lower Split: Compact mobile illustration + fold-visible CTAs */}
+        <div className="mt-6 sm:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-end">
           <motion.div
             style={{ y: illustrationY }}
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.2, ease: WITT_EASE }}
-            className="lg:col-span-6 relative z-10"
+            transition={{ duration: 0.6, delay: 0.18, ease: WITT_EASE }}
+            className="lg:col-span-6 relative z-10 order-2 lg:order-1"
           >
             <svg
               viewBox="0 0 640 380"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
-              className="w-full max-w-[580px] h-auto"
+              className="w-full max-w-[240px] sm:max-w-[520px] mx-auto lg:mx-0 h-auto"
               role="img"
               aria-label={
                 lang === 'es'
@@ -300,12 +309,12 @@ export function HomeHeroSection({ lang, onOpenTalk, onNavigate }: HomeHeroSectio
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.25, ease: WITT_EASE }}
-            className="lg:col-span-6 space-y-6 pb-4 relative z-20 bg-[#F5F6FA]/95 backdrop-blur-[2px] rounded-2xl p-2"
+            transition={{ duration: 0.55, delay: 0.2, ease: WITT_EASE }}
+            className="lg:col-span-6 space-y-4 sm:space-y-6 pb-2 sm:pb-4 relative z-20 bg-[#F5F6FA]/95 backdrop-blur-[2px] rounded-2xl p-1 sm:p-2 order-1 lg:order-2"
           >
-            <p className="text-[#343A46] text-xl sm:text-2xl lg:text-[25px] font-medium leading-[1.38] tracking-[-0.015em]">
+            <p className="text-[#343A46] text-base sm:text-2xl lg:text-[25px] font-medium leading-[1.4] tracking-[-0.015em]">
               {lang === 'es' ? (
                 <>
                   <strong className="font-extrabold text-[#111318]">
@@ -327,7 +336,7 @@ export function HomeHeroSection({ lang, onOpenTalk, onNavigate }: HomeHeroSectio
               )}
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
               <Magnetic strength={6}>
                 <a
                   href={waUrl}
@@ -340,7 +349,7 @@ export function HomeHeroSection({ lang, onOpenTalk, onNavigate }: HomeHeroSectio
                     })
                   }
                   data-cursor="pointer"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#B7F000] text-[#111318] text-sm font-bold border border-[#111318] shadow-ink hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all"
+                  className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-[#B7F000] text-[#111318] text-xs sm:text-sm font-bold border border-[#111318] shadow-ink hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all min-h-[44px]"
                 >
                   <MessageCircle className="w-4 h-4 stroke-[2.2]" />
                   <span>{lang === 'es' ? 'Conversar por WhatsApp' : 'Chat on WhatsApp'}</span>
@@ -352,7 +361,7 @@ export function HomeHeroSection({ lang, onOpenTalk, onNavigate }: HomeHeroSectio
                   type="button"
                   onClick={onOpenTalk}
                   data-cursor="pointer"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#343A46] text-[#F5F6FA] text-sm font-semibold hover:bg-[#111318] transition-colors"
+                  className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-full bg-[#343A46] text-[#F5F6FA] text-xs sm:text-sm font-semibold hover:bg-[#111318] transition-colors min-h-[44px]"
                 >
                   <span>{lang === 'es' ? 'Solicitar diagnóstico' : 'Request Consultation'}</span>
                   <ArrowDownRight className="w-4 h-4 text-[#B7F000]" />

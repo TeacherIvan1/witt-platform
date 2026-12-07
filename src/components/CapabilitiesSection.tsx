@@ -33,7 +33,7 @@ export function CapabilitiesSection({ lang, onOpenTalkWithService }: Capabilitie
     <section
       id="capacidades"
       data-cursor-theme="light"
-      className="py-20 sm:py-28 bg-[#F5F6FA]"
+      className="py-12 sm:py-24 lg:py-28 bg-[#F5F6FA]"
     >
       <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-start gap-4 mb-12 sm:mb-16">
