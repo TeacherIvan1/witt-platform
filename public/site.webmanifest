@@ -1,7 +1,7 @@
 {
   "name": "witt — Whatever It Takes",
   "short_name": "witt",
-  "description": "Software SaaS B2B, desarrollo web, catálogos QR, reservas, automatización, SEO en Google y capacitación práctica para negocios.",
+  "description": "Desarrollo web, sistemas a medida, catálogos QR, reservas, automatización, visibilidad en Google y capacitación práctica para negocios.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#F5F6FA",

@@ -1,17 +1,16 @@
 import { useState } from 'react';
 import { motion, useReducedMotion, type PanInfo } from 'framer-motion';
-import { ArrowLeft, ArrowRight, Quote } from 'lucide-react';
-import { TESTIMONIAL_DECK_BY_LANG } from '../data/wittBrandData';
+import { ArrowLeft, ArrowRight, Lightbulb } from 'lucide-react';
+import { USE_CASES_BY_LANG } from '../data/wittBrandData';
 import { WITT_SPRING } from '../lib/motion';
 import type { Lang } from '../types/wittBrand';
 
 /**
- * Animation #9: Interactive Stacked 3D Testimonial / Client-Outcome Card Deck (01:00–01:05).
- * Full-bleed dark contrast band with fanned crisp White cards. Clicking or dragging the front card
- * tosses/rotates it out with spring physics while the next card scales smoothly into focus.
+ * Etapa 05: Soluciones en Acción — Interactive Stacked 3D Use-Case Card Deck (01 / 07).
+ * Framed strictly as practical problem-and-solution spotlights without fake client quotes.
  */
 export function TestimonialDeckSection({ lang }: { lang: Lang }) {
-  const cards = TESTIMONIAL_DECK_BY_LANG[lang];
+  const cards = USE_CASES_BY_LANG[lang];
   const [frontIndex, setFrontIndex] = useState(0);
   const [exitDirection, setExitDirection] = useState<1 | -1>(1);
   const reduced = useReducedMotion();
@@ -29,7 +28,6 @@ export function TestimonialDeckSection({ lang }: { lang: Lang }) {
     }
   };
 
-  // Ordered slice starting from current front card so cards stack in loop
   const ordered = cards.map((_, offset) => ({
     card: cards[(frontIndex + offset) % cards.length],
     offset,
@@ -51,47 +49,55 @@ export function TestimonialDeckSection({ lang }: { lang: Lang }) {
         className="pointer-events-none absolute left-0 bottom-0 w-44 h-3 bg-[#B7F000]"
       />
 
-      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-12 items-center">
+      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center">
         {/* Left Copy + Controls */}
         <div className="lg:col-span-5 space-y-4 sm:space-y-6">
           <div className="flex items-center gap-3">
             <span className="witt-kicker-bar" />
             <span className="text-xs sm:text-sm font-extrabold uppercase tracking-[0.16em] text-[#B7F000]">
-              {lang === 'es' ? 'IMPACTO OPERATIVO' : 'CLIENT OUTCOMES'}
+              {lang === 'es' ? 'SOLUCIONES EN ACCIÓN' : 'SOLUTIONS IN ACTION'}
             </span>
           </div>
 
           <h2 className="font-display-witt font-extrabold uppercase text-[#FFFFFF] text-3xl sm:text-5xl lg:text-6xl leading-[0.95] tracking-[-0.03em]">
             {lang === 'es' ? (
               <>
-                LO QUE PASA
+                PROBLEMAS
                 <br />
-                CUANDO SE
+                REALES.
                 <br />
-                <span className="text-[#B7F000]">IMPLEMENTA BIEN</span>
+                <span className="text-[#B7F000]">
+                  SOLUCIONES
+                  <br />
+                  PRÁCTICAS.
+                </span>
               </>
             ) : (
               <>
-                BUILT TO RUN
+                REAL
                 <br />
-                EVERY SINGLE
+                PROBLEMS.
                 <br />
-                <span className="text-[#B7F000]">WORKING DAY</span>
+                <span className="text-[#B7F000]">
+                  PRACTICAL
+                  <br />
+                  SOLUTIONS.
+                </span>
               </>
             )}
           </h2>
 
           <p className="text-sm sm:text-base text-[#C9CDD5] leading-relaxed max-w-[440px]">
             {lang === 'es'
-              ? 'Haz clic o arrastra la tarjeta superior para recorrer escenarios reales por sector.'
-              : 'Click or drag the front card to cycle through sector workflow spotlights.'}
+              ? 'Conoce diferentes formas de aplicar la tecnología a los desafíos cotidianos de tu negocio.'
+              : 'Discover practical ways to apply technology to your business’s everyday challenges.'}
           </p>
 
           <div className="flex items-center gap-4 pt-2">
             <button
               type="button"
               onClick={() => stepNext(-1)}
-              aria-label={lang === 'es' ? 'Tarjeta anterior' : 'Previous card'}
+              aria-label={lang === 'es' ? 'Caso anterior' : 'Previous use case'}
               data-cursor="pointer"
               className="w-11 h-11 rounded-full bg-[#111318] border border-white/25 text-[#F5F6FA] flex items-center justify-center hover:bg-[#B7F000] hover:text-[#111318] hover:border-[#B7F000] transition-colors"
             >
@@ -100,7 +106,7 @@ export function TestimonialDeckSection({ lang }: { lang: Lang }) {
             <button
               type="button"
               onClick={() => stepNext(1)}
-              aria-label={lang === 'es' ? 'Siguiente tarjeta' : 'Next card'}
+              aria-label={lang === 'es' ? 'Siguiente caso' : 'Next use case'}
               data-cursor="pointer"
               className="w-11 h-11 rounded-full bg-[#B7F000] text-[#111318] border border-[#111318] flex items-center justify-center hover:brightness-95 transition-all"
             >
@@ -112,24 +118,24 @@ export function TestimonialDeckSection({ lang }: { lang: Lang }) {
           </div>
         </div>
 
-        {/* Right Fanned 3D Stacked Card Deck */}
+        {/* Right Fanned 3D Stacked Use-Case Card Deck */}
         <div className="lg:col-span-7 flex justify-center lg:justify-end">
-          <div className="relative w-full max-w-[540px] h-[310px] sm:h-[375px] select-none">
+          <div className="relative w-full max-w-[560px] h-[395px] sm:h-[430px] select-none">
             {[...ordered].reverse().map(({ card, offset }) => {
               const isFront = offset === 0;
               const rotateRest =
                 offset === 0
                   ? 0
                   : offset === 1
-                    ? 3.8
+                    ? 3.2
                     : offset === 2
-                      ? -4.2
+                      ? -3.6
                       : offset === 3
-                        ? 6.5
-                        : -6.5;
-              const translateY = offset * 10;
-              const translateX = offset * (offset % 2 === 0 ? -8 : 8);
-              const scale = Math.max(0.84, 1 - offset * 0.048);
+                        ? 5.5
+                        : -5.5;
+              const translateY = offset * 9;
+              const translateX = offset * (offset % 2 === 0 ? -7 : 7);
+              const scale = Math.max(0.84, 1 - offset * 0.045);
               const zIndex = cards.length - offset;
 
               return (
@@ -159,33 +165,49 @@ export function TestimonialDeckSection({ lang }: { lang: Lang }) {
                   data-cursor={isFront ? 'next' : undefined}
                   data-cursor-label={lang === 'es' ? 'Siguiente ↻' : 'Next ↻'}
                   data-cursor-theme="light"
-                  className={`absolute inset-0 rounded-[24px] sm:rounded-[28px] bg-[#FFFFFF] text-[#111318] border-2 border-[#111318] shadow-editorial-dark p-5 sm:p-9 flex flex-col justify-between ${
+                  className={`absolute inset-0 rounded-[24px] sm:rounded-[28px] bg-[#FFFFFF] text-[#111318] border-2 border-[#111318] shadow-editorial-dark p-5 sm:p-8 flex flex-col justify-between ${
                     isFront ? 'cursor-grab active:cursor-grabbing' : 'pointer-events-none'
                   }`}
                 >
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between gap-3">
+                  <div className="space-y-3 sm:space-y-4">
+                    <div className="flex items-start justify-between gap-3">
                       <span className="px-3 py-1 rounded-md bg-[#B7F000] text-[#111318] text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider border border-[#111318]">
                         {card.sector}
                       </span>
-                      <Quote className="w-6 h-6 text-[#343A46]/35 shrink-0" />
+                      <span className="w-8 h-8 rounded-full bg-[#F5F6FA] border border-[#DCE0E7] flex items-center justify-center shrink-0">
+                        <Lightbulb className="w-4 h-4 text-[#343A46]" />
+                      </span>
                     </div>
 
-                    <p className="font-display-witt text-base sm:text-2xl font-extrabold text-[#111318] leading-[1.28] tracking-[-0.015em]">
-                      “{card.quote}”
+                    <h3 className="font-display-witt text-lg sm:text-2xl font-extrabold text-[#111318] leading-[1.2] tracking-[-0.02em]">
+                      {card.headline}
+                    </h3>
+
+                    <p className="text-xs sm:text-[15px] text-[#343A46]/90 leading-relaxed">
+                      {card.description}
                     </p>
                   </div>
 
-                  <div className="pt-4 border-t border-[#DCE0E7] flex flex-wrap items-center justify-between gap-3">
+                  <div className="pt-3.5 sm:pt-4 border-t border-[#DCE0E7] space-y-2.5">
                     <div>
-                      <div className="text-sm font-extrabold text-[#111318]">{card.author}</div>
-                      <div className="text-xs font-medium text-[#69707E]">
-                        {card.role} · {card.context}
+                      <div className="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-[#111318]">
+                        {card.improvementLabel}
                       </div>
+                      <p className="text-xs sm:text-[13px] text-[#525866] leading-snug mt-0.5">
+                        {card.improvementText}
+                      </p>
                     </div>
-                    <span className="px-3 py-1 rounded-full bg-[#343A46] text-[#F5F6FA] text-[11px] font-bold">
-                      {card.outcomeTag}
-                    </span>
+
+                    <div className="flex flex-wrap gap-1.5 sm:gap-2">
+                      {card.tools.map((tool) => (
+                        <span
+                          key={tool}
+                          className="px-2.5 sm:px-3 py-1 rounded-full bg-[#343A46] text-[#F5F6FA] text-[11px] font-bold"
+                        >
+                          {tool}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </motion.div>
               );

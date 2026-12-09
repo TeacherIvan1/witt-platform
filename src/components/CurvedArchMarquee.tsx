@@ -20,8 +20,8 @@ export function CurvedArchMarquee({ lang }: { lang: Lang }) {
 
   const statement =
     lang === 'es'
-      ? 'WHATEVER IT TAKES  ✦  SOFTWARE SAAS  ✦  AUTOMATIZACIÓN  ✦  DISEÑO DE MARCA  ✦  INDEXACIÓN GOOGLE  ✦  MÉTRICAS  ✦  CAPACITACIÓN  ✦  '
-      : 'WHATEVER IT TAKES  ✦  B2B SAAS  ✦  AUTOMATION  ✦  BRAND REDESIGN  ✦  GOOGLE INDEXING  ✦  METRICS TRACKING  ✦  TEAM TRAINING  ✦  ';
+      ? 'MÁS VISIBILIDAD  ✦  AHORRO DE TIEMPO  ✦  WHATEVER IT TAKES  ✦  MENOS TAREAS MANUALES  ✦  AUTONOMÍA DIGITAL  ✦  MEJOR ORGANIZACIÓN  ✦  NUEVAS OPORTUNIDADES  ✦  '
+      : 'MORE VISIBILITY  ✦  TIME SAVINGS  ✦  WHATEVER IT TAKES  ✦  FEWER MANUAL TASKS  ✦  DIGITAL AUTONOMY  ✦  BETTER ORGANIZATION  ✦  NEW OPPORTUNITIES  ✦  ';
 
   const repeatedText = `${statement}${statement}${statement}`;
 

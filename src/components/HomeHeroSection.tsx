@@ -24,14 +24,13 @@ export function HomeHeroSection({ lang, onOpenTalk, onNavigate }: HomeHeroSectio
 
   const vectorY = useTransform(scrollYProgress, [0, 1], [0, -70]);
   const illustrationY = useTransform(scrollYProgress, [0, 1], [0, 48]);
-  const badge1Y = useTransform(scrollYProgress, [0, 1], [0, -54]);
-  const badge2Y = useTransform(scrollYProgress, [0, 1], [0, 38]);
-  const badge3Y = useTransform(scrollYProgress, [0, 1], [0, -34]);
+  const badge1Y = useTransform(scrollYProgress, [0, 1], [0, 38]);
+  const badge2Y = useTransform(scrollYProgress, [0, 1], [0, -34]);
 
   const waUrl = buildWhatsAppUrl(
     lang === 'es'
-      ? 'Hola witt, quiero conversar sobre software SaaS, web o automatización para mi negocio.'
-      : 'Hi witt, I would like to discuss B2B SaaS, web engineering, or automation for our business.'
+      ? 'Hola witt, quiero conversar sobre una solución digital para mi negocio.'
+      : 'Hi witt, I would like to discuss a digital solution for my business.'
   );
 
   const handleExploreSolutions = () => {
@@ -88,68 +87,47 @@ export function HomeHeroSection({ lang, onOpenTalk, onNavigate }: HomeHeroSectio
       </motion.svg>
 
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 relative z-10">
-        {/* Masked Monumental Two-Line Display Headline + Floating Tilted Badges */}
-        <div className="relative pt-1 sm:pt-6">
-          <div className="flex justify-start lg:justify-end relative">
-            <div className="overflow-hidden pb-1 sm:pb-2">
-              <motion.h1
-                initial={{ y: '108%' }}
-                animate={{ y: '0%' }}
-                transition={{ duration: 0.72, ease: WITT_EASE }}
-                className="font-display-witt font-extrabold uppercase text-[#343A46] text-[clamp(2.2rem,9.4vw,3.2rem)] sm:text-[8.6vw] lg:text-[7.1vw] leading-[0.98] tracking-[-0.035em] select-none"
-              >
-                WHATEVER IT TAKES.
-              </motion.h1>
-            </div>
-
-            {/* Badge 1: Tilted Acid Green badge */}
-            <motion.div
-              style={{ y: badge1Y }}
-              className="hidden sm:block absolute right-[2%] lg:right-[6%] -top-7 z-30"
+        {/* Centered Stacked Monumental Headline matching audit_p4 + Floating Plain-Language Badges */}
+        <div className="relative pt-1 sm:pt-4 text-center">
+          <div className="overflow-hidden pb-1">
+            <motion.h1
+              initial={{ y: '108%' }}
+              animate={{ y: '0%' }}
+              transition={{ duration: 0.72, ease: WITT_EASE }}
+              className="font-display-witt font-extrabold uppercase text-[#343A46] text-[clamp(2.1rem,9vw,3.1rem)] sm:text-[7.2vw] lg:text-[6.2vw] leading-[0.98] tracking-[-0.035em] select-none"
             >
-              <motion.span
-                initial={{ opacity: 0, scale: 0.7, rotate: -10 }}
-                animate={{ opacity: 1, scale: 1, rotate: -4 }}
-                whileHover={{ scale: 1.06, rotate: 2 }}
-                transition={{ delay: 0.28, ...WITT_SPRING }}
-                className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#B7F000] text-[#111318] border border-[#111318] text-xs lg:text-sm font-extrabold tracking-tight shadow-ink cursor-default"
-              >
-                <span className="w-2 h-2 rounded-full bg-[#111318]" />
-                {lang === 'es' ? 'SaaS · web · automatización' : 'SaaS · web · automation'}
-              </motion.span>
-            </motion.div>
+              WHATEVER IT TAKES.
+            </motion.h1>
           </div>
 
-          <div className="relative mt-1.5 sm:mt-3">
-            <div className="overflow-hidden pb-2 pr-2">
+          <div className="relative mt-1 sm:mt-2">
+            <div className="overflow-hidden pb-2">
               <motion.div
                 initial={{ y: '108%' }}
                 animate={{ y: '0%' }}
-                transition={{ duration: 0.75, delay: 0.1, ease: WITT_EASE }}
-                className="font-display-witt font-extrabold uppercase text-[#111318] text-[clamp(2.2rem,9.4vw,3.2rem)] sm:text-[8.6vw] lg:text-[7.1vw] leading-[1.03] tracking-[-0.035em] select-none"
+                transition={{ duration: 0.75, delay: 0.08, ease: WITT_EASE }}
+                className="font-display-witt font-extrabold uppercase text-[#111318] text-[clamp(2.1rem,9vw,3.1rem)] sm:text-[7.2vw] lg:text-[6.2vw] leading-[1.03] tracking-[-0.035em] select-none"
               >
-                {lang === 'es' ? (
-                  <>
-                    INGENIO QUE{' '}
-                    <span className="inline-block bg-[#B7F000] text-[#111318] px-2.5 sm:px-5 py-0.5 rounded-xl border border-[#111318] shadow-ink">
-                      ESCALA
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    TECH BUILT TO{' '}
-                    <span className="inline-block bg-[#B7F000] text-[#111318] px-2.5 sm:px-5 py-0.5 rounded-xl border border-[#111318] shadow-ink">
-                      DELIVER
-                    </span>
-                  </>
-                )}
+                {lang === 'es' ? 'TECNOLOGÍA QUE' : 'TECHNOLOGY THAT'}
               </motion.div>
             </div>
 
-            {/* Badge 2: Graphite floating tilted pill */}
+            <div className="overflow-hidden pb-2">
+              <motion.div
+                initial={{ y: '108%' }}
+                animate={{ y: '0%' }}
+                transition={{ duration: 0.78, delay: 0.14, ease: WITT_EASE }}
+              >
+                <span className="inline-block font-display-witt font-extrabold uppercase text-[#111318] text-[clamp(2.1rem,9vw,3.1rem)] sm:text-[7.2vw] lg:text-[6.2vw] leading-[1.0] tracking-[-0.035em] bg-[#B7F000] px-4 sm:px-7 py-1 rounded-xl border-2 border-[#111318] shadow-ink select-none">
+                  {lang === 'es' ? 'RESUELVE' : 'SOLVES'}
+                </span>
+              </motion.div>
+            </div>
+
+            {/* Badge 1: Graphite floating tilted pill */}
             <motion.div
-              style={{ y: badge2Y }}
-              className="mt-3 sm:mt-0 sm:inline-block sm:absolute sm:left-[2%] sm:-bottom-6 z-20"
+              style={{ y: badge1Y }}
+              className="mt-3 sm:mt-0 sm:inline-block sm:absolute sm:left-[4%] sm:-bottom-5 z-20"
             >
               <motion.span
                 initial={{ opacity: 0, scale: 0.75, rotate: 6 }}
@@ -167,10 +145,10 @@ export function HomeHeroSection({ lang, onOpenTalk, onNavigate }: HomeHeroSectio
               </motion.span>
             </motion.div>
 
-            {/* Badge 3: Crisp White micro pill right-bottom */}
+            {/* Badge 2: Crisp White micro pill right-bottom */}
             <motion.div
-              style={{ y: badge3Y }}
-              className="hidden md:block absolute right-[12%] -bottom-6 z-20"
+              style={{ y: badge2Y }}
+              className="hidden md:block absolute right-[6%] -bottom-5 z-20"
             >
               <motion.button
                 type="button"
@@ -205,8 +183,8 @@ export function HomeHeroSection({ lang, onOpenTalk, onNavigate }: HomeHeroSectio
               role="img"
               aria-label={
                 lang === 'es'
-                  ? 'Ilustración editorial del equipo witt construyendo productos SaaS y sistemas web'
-                  : 'Editorial illustration of the witt team engineering SaaS products and web systems'
+                  ? 'Ilustración editorial del equipo witt construyendo herramientas digitales prácticas'
+                  : 'Editorial illustration of the witt team building practical digital tools'
               }
             >
               {/* Dynamic Digital Acid Green geometric spark shapes */}
@@ -317,21 +295,17 @@ export function HomeHeroSection({ lang, onOpenTalk, onNavigate }: HomeHeroSectio
             <p className="text-[#343A46] text-base sm:text-2xl lg:text-[25px] font-medium leading-[1.4] tracking-[-0.015em]">
               {lang === 'es' ? (
                 <>
+                  Mejora tu presencia digital, organiza tu negocio y reduce las tareas repetitivas con herramientas diseñadas para ti.{' '}
                   <strong className="font-extrabold text-[#111318]">
-                    Hacemos que la tecnología trabaje para tu negocio.
-                  </strong>{' '}
-                  Construimos productos SaaS B2B, sitios y catálogos rápidos, automatización,
-                  indexación en Google, métricas y campañas—y capacitamos a tu equipo para que lo
-                  opere con autonomía real.
+                    Nosotros las desarrollamos, implementamos y te enseñamos a utilizarlas.
+                  </strong>
                 </>
               ) : (
                 <>
+                  Improve your digital presence, organize your business, and reduce repetitive tasks with tools designed for you.{' '}
                   <strong className="font-extrabold text-[#111318]">
-                    We make technology work for your business.
-                  </strong>{' '}
-                  We ship modular B2B SaaS products, high-speed websites, workflow automations,
-                  Google indexing, metrics, and campaigns—plus hands-on training so your team owns
-                  every tool.
+                    We build them, implement them, and teach you how to use them.
+                  </strong>
                 </>
               )}
             </p>

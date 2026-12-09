@@ -41,6 +41,10 @@ export interface FounderMember {
   role: string;
   specialty: string;
   bio: string;
+  professionalProfile: string;
+  contribution: string;
+  workPhilosophy: string;
+  linkedinUrl?: string;
   image: string;
   pillars: string[];
   email: string;
@@ -142,14 +146,14 @@ export interface ServicePillarItem {
   iconName: ServiceJourneyIcon;
 }
 
-export interface TestimonialCardItem {
+export interface UseCaseCardItem {
   id: string;
   sector: string;
-  quote: string;
-  outcomeTag: string;
-  author: string;
-  role: string;
-  context: string;
+  headline: string;
+  description: string;
+  improvementLabel: string;
+  improvementText: string;
+  tools: string[];
 }
 
 export interface ManifestoPhrase {

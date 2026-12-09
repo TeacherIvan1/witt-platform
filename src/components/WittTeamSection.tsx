@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Mail, MessageCircle, X } from 'lucide-react';
+import { ArrowUpRight, Linkedin, Mail, MessageCircle, X } from 'lucide-react';
 import { buildWhatsAppUrl, FOUNDERS_BY_LANG } from '../data/wittBrandData';
 import { trackEvent } from '../lib/analytics';
 import { WITT_EASE, WITT_SPRING } from '../lib/motion';
@@ -12,9 +12,9 @@ interface WittTeamSectionProps {
 }
 
 /**
- * Animation #14: Team Section + Clickable Spring Bio Modals (02:17–02:30).
- * Full-bleed dark contrast band showcasing the 4 founders (`Laura Ledezma`, `Majo Iriarte`,
- * `Ricardo Rivero`, `Teacher Ivan`). Clicking any card opens a centered spring-animated Bio Modal.
+ * Etapa 06: Team Section + Structured Spring Bio Modals.
+ * Showcases the 4 founders (`Laura Ledezma`, `Majo Iriarte`, `Ricardo Rivero`, `Teacher Ivan`)
+ * with existing portraits untouched and structured expanded bios on click.
  */
 export function WittTeamSection({ lang, onSelectFounderTalk }: WittTeamSectionProps) {
   const [selectedFounder, setSelectedFounder] = useState<FounderMember | null>(null);
@@ -57,7 +57,7 @@ export function WittTeamSection({ lang, onSelectFounderTalk }: WittTeamSectionPr
       />
 
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 relative z-10">
-        {/* Header matching two26.studio/about */}
+        {/* Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 items-start gap-3 sm:gap-4 mb-7 sm:mb-14">
           <div className="lg:col-span-3 flex items-center gap-3">
             <span className="witt-kicker-bar" />
@@ -73,18 +73,18 @@ export function WittTeamSection({ lang, onSelectFounderTalk }: WittTeamSectionPr
             transition={{ duration: 0.6, ease: WITT_EASE }}
             className="lg:col-span-6 text-left lg:text-center"
           >
-            <h2 className="font-display-witt font-extrabold uppercase text-[#F5F6FA] text-3xl sm:text-6xl lg:text-[82px] leading-[0.92] tracking-[-0.03em]">
+            <h2 className="font-display-witt font-extrabold uppercase text-[#F5F6FA] text-3xl sm:text-5xl lg:text-[64px] leading-[0.95] tracking-[-0.03em]">
               {lang === 'es' ? (
                 <>
-                  BÁSICAMENTE
+                  CUATRO PERSPECTIVAS.
                   <br />
-                  SOMOS TODOS
+                  UN MISMO PROPÓSITO.
                 </>
               ) : (
                 <>
-                  THIS IS PRETTY
+                  FOUR PERSPECTIVES.
                   <br />
-                  MUCH EVERYONE
+                  ONE SHARED PURPOSE.
                 </>
               )}
             </h2>
@@ -92,12 +92,12 @@ export function WittTeamSection({ lang, onSelectFounderTalk }: WittTeamSectionPr
 
           <div className="lg:col-span-3 hidden lg:flex justify-end">
             <span className="px-4 py-1.5 rounded-full bg-[#111318] text-[#B7F000] border border-[#B7F000]/45 text-xs font-bold uppercase tracking-wider">
-              {lang === 'es' ? 'Haz clic para ver bio · 4 Fundadores' : 'Click card for bio · 4 Founders'}
+              {lang === 'es' ? '4 FUNDADORES · CONÓCENOS' : '4 FOUNDERS · MEET US'}
             </span>
           </div>
         </div>
 
-        {/* 2x2 Compact Mobile Portrait Grid -> 4-col Desktop (aspect-[4/5], object-cover object-top) */}
+        {/* 2x2 Compact Mobile Portrait Grid -> 4-col Desktop (existing portraits untouched) */}
         <div data-team-grid="responsive" className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6 lg:gap-5">
           {founders.map((founder, idx) => (
             <motion.article
@@ -124,7 +124,6 @@ export function WittTeamSection({ lang, onSelectFounderTalk }: WittTeamSectionPr
                     className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
                   />
 
-                  {/* Quick Hover Scrim on sm+ */}
                   <div className="hidden sm:block absolute inset-x-0 bottom-0 p-3.5 bg-gradient-to-t from-[#111318]/95 via-[#111318]/80 to-transparent text-[#F5F6FA] opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                     <p className="text-xs leading-snug text-[#F5F6FA]/95 mb-2.5 line-clamp-3">
                       {founder.bio}
@@ -157,7 +156,7 @@ export function WittTeamSection({ lang, onSelectFounderTalk }: WittTeamSectionPr
                   <p className="mt-0.5 sm:mt-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.06em] text-[#B7F000] line-clamp-2">
                     {founder.role}
                   </p>
-                  <p className="hidden sm:block mt-1 text-xs font-medium text-[#C9CDD5]">
+                  <p className="hidden sm:block mt-1.5 text-xs font-medium text-[#C9CDD5] leading-relaxed">
                     {founder.specialty}
                   </p>
                 </div>
@@ -183,7 +182,7 @@ export function WittTeamSection({ lang, onSelectFounderTalk }: WittTeamSectionPr
         </div>
       </div>
 
-      {/* Centered Spring-Animated Founder Bio Modal (Animation #14) */}
+      {/* Centered Spring-Animated Structured Founder Bio Modal */}
       <AnimatePresence>
         {modalFounder && (
           <motion.div
@@ -198,7 +197,7 @@ export function WittTeamSection({ lang, onSelectFounderTalk }: WittTeamSectionPr
             }}
             role="dialog"
             aria-modal="true"
-            aria-label={modalFounder.name}
+            aria-label={modalFounder.fullName}
             className="fixed inset-0 z-[95] bg-[#111318]/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
           >
             <motion.div
@@ -207,7 +206,7 @@ export function WittTeamSection({ lang, onSelectFounderTalk }: WittTeamSectionPr
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.94, y: 12 }}
               transition={WITT_SPRING}
-              className="relative w-full max-w-[860px] rounded-[28px] bg-[#F5F6FA] text-[#111318] border-2 border-[#111318] shadow-editorial-dark overflow-hidden"
+              className="relative w-full max-w-[900px] rounded-[28px] bg-[#F5F6FA] text-[#111318] border-2 border-[#111318] shadow-editorial-dark overflow-hidden my-auto"
             >
               <button
                 type="button"
@@ -220,62 +219,100 @@ export function WittTeamSection({ lang, onSelectFounderTalk }: WittTeamSectionPr
               </button>
 
               <div className="grid grid-cols-1 md:grid-cols-12">
-                {/* Left Portrait Frame (4:5 preserved with object-cover object-top) */}
-                <div className="md:col-span-5 bg-[#343A46] p-4 sm:p-5 flex items-center justify-center relative">
-                  <div className="relative aspect-[4/5] w-full max-w-[320px] rounded-2xl overflow-hidden border-2 border-[#B7F000] bg-[#ECEAE7] shadow-lg">
+                {/* Left Portrait Frame */}
+                <div className="md:col-span-4 bg-[#343A46] p-4 sm:p-5 flex items-center justify-center relative">
+                  <div className="relative aspect-[4/5] w-full max-w-[260px] md:max-w-none rounded-2xl overflow-hidden border-2 border-[#B7F000] bg-[#ECEAE7] shadow-lg">
                     <img
                       src={modalFounder.image}
-                      alt={modalFounder.name}
+                      alt={modalFounder.fullName}
                       className="w-full h-full object-cover object-top"
                     />
                   </div>
                 </div>
 
-                {/* Right Founder Bio Details */}
-                <div className="md:col-span-7 p-6 sm:p-9 flex flex-col justify-between gap-6">
-                  <div className="space-y-4 pr-8">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#343A46] text-[#B7F000] text-[11px] font-extrabold uppercase tracking-[0.12em]">
-                      <span className="w-2 h-2 rounded-full bg-[#B7F000]" />
-                      <span>{modalFounder.role}</span>
+                {/* Right Structured Founder Bio (Etapa 06) */}
+                <div className="md:col-span-8 p-6 sm:p-8 flex flex-col justify-between gap-5">
+                  <div className="space-y-4 pr-6">
+                    <div>
+                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#343A46] text-[#B7F000] text-[11px] font-extrabold uppercase tracking-[0.1em]">
+                        <span className="w-2 h-2 rounded-full bg-[#B7F000]" />
+                        <span>{modalFounder.role}</span>
+                      </div>
+
+                      <h3 className="mt-2.5 font-display-witt text-3xl sm:text-4xl font-extrabold uppercase text-[#111318] leading-none">
+                        {modalFounder.fullName}
+                      </h3>
                     </div>
 
-                    <h3 className="font-display-witt text-3xl sm:text-4xl font-extrabold uppercase text-[#111318] leading-none">
-                      {modalFounder.name}
-                    </h3>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+                      <div className="rounded-2xl bg-[#FFFFFF] border border-[#DCE0E7] p-4 space-y-1">
+                        <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#343A46]">
+                          {lang === 'es' ? 'Perfil profesional' : 'Professional profile'}
+                        </div>
+                        <p className="text-xs sm:text-sm text-[#343A46]/90 leading-relaxed">
+                          {modalFounder.professionalProfile}
+                        </p>
+                      </div>
 
-                    <p className="text-sm font-bold text-[#343A46]">{modalFounder.specialty}</p>
+                      <div className="rounded-2xl bg-[#FFFFFF] border border-[#DCE0E7] p-4 space-y-1">
+                        <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#343A46]">
+                          {lang === 'es' ? 'Mi aporte a WITT' : 'My contribution to WITT'}
+                        </div>
+                        <p className="text-xs sm:text-sm text-[#343A46]/90 leading-relaxed">
+                          {modalFounder.contribution}
+                        </p>
+                      </div>
+                    </div>
 
-                    <p className="text-sm sm:text-base text-[#343A46]/90 leading-relaxed">
-                      {modalFounder.bio}
-                    </p>
+                    <div className="space-y-1.5">
+                      <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#343A46]">
+                        {lang === 'es' ? 'Áreas de especialización' : 'Areas of expertise'}
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        {modalFounder.pillars.map((pillar) => (
+                          <span
+                            key={pillar}
+                            className="px-3 py-1 rounded-md bg-[#B7F000] text-[#111318] border border-[#111318] text-xs font-extrabold uppercase"
+                          >
+                            {pillar}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
 
-                    <div className="flex flex-wrap gap-2 pt-1">
-                      {modalFounder.pillars.map((pillar) => (
-                        <span
-                          key={pillar}
-                          className="px-3 py-1 rounded-md bg-[#B7F000] text-[#111318] border border-[#111318] text-xs font-extrabold uppercase"
-                        >
-                          {pillar}
-                        </span>
-                      ))}
+                    <div className="rounded-2xl bg-[#343A46] text-[#F5F6FA] p-4 space-y-1">
+                      <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#B7F000]">
+                        {lang === 'es' ? 'Mi forma de trabajar' : 'How I work'}
+                      </div>
+                      <p className="text-xs sm:text-sm text-[#F5F6FA]/95 italic leading-relaxed">
+                        {modalFounder.workPhilosophy}
+                      </p>
                     </div>
                   </div>
 
-                  <div className="pt-4 border-t border-[#DCE0E7] space-y-3">
-                    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-bold text-[#343A46]">
+                  <div className="pt-4 border-t border-[#DCE0E7] flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm font-bold text-[#343A46]">
                       <a
                         href={`mailto:${modalFounder.email}`}
-                        className="inline-flex items-center gap-2 hover:text-[#111318] hover:underline"
+                        className="inline-flex items-center gap-1.5 hover:text-[#111318] hover:underline"
                       >
                         <Mail className="w-4 h-4" />
                         <span>{modalFounder.email}</span>
                       </a>
-                      <span className="text-xs font-extrabold tabular-nums text-[#69707E]">
-                        {modalFounder.whatsappDisplay}
-                      </span>
+                      {modalFounder.linkedinUrl && (
+                        <a
+                          href={modalFounder.linkedinUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 hover:text-[#111318] hover:underline"
+                        >
+                          <Linkedin className="w-4 h-4" />
+                          <span>LinkedIn</span>
+                        </a>
+                      )}
                     </div>
 
-                    <div className="flex flex-wrap gap-3">
+                    <div className="flex flex-wrap gap-2.5">
                       <a
                         href={buildWhatsAppUrl(
                           lang === 'es'
@@ -292,14 +329,10 @@ export function WittTeamSection({ lang, onSelectFounderTalk }: WittTeamSectionPr
                           })
                         }
                         data-cursor="pointer"
-                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#B7F000] text-[#111318] text-xs sm:text-sm font-extrabold border border-[#111318] shadow-ink hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all"
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#B7F000] text-[#111318] text-xs font-extrabold border border-[#111318] shadow-ink hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none transition-all"
                       >
-                        <MessageCircle className="w-4 h-4" />
-                        <span>
-                          {lang === 'es'
-                            ? `WhatsApp ${modalFounder.name.split(' ')[0]} · ${modalFounder.whatsappDisplay}`
-                            : `WhatsApp ${modalFounder.name.split(' ')[0]} · ${modalFounder.whatsappDisplay}`}
-                        </span>
+                        <MessageCircle className="w-3.5 h-3.5" />
+                        <span>{modalFounder.whatsappDisplay}</span>
                       </a>
 
                       {onSelectFounderTalk && (
@@ -312,10 +345,10 @@ export function WittTeamSection({ lang, onSelectFounderTalk }: WittTeamSectionPr
                             onSelectFounderTalk(founderName, founderId);
                           }}
                           data-cursor="pointer"
-                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#343A46] text-[#F5F6FA] text-xs sm:text-sm font-bold hover:bg-[#111318] transition-colors"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#111318] text-[#F5F6FA] text-xs font-bold hover:bg-[#343A46] transition-colors"
                         >
-                          <span>{lang === 'es' ? 'Agendar breve llamada' : 'Schedule brief'}</span>
-                          <ArrowUpRight className="w-4 h-4 text-[#B7F000]" />
+                          <span>{lang === 'es' ? 'Enviar consulta' : 'Send inquiry'}</span>
+                          <ArrowUpRight className="w-3.5 h-3.5 text-[#B7F000]" />
                         </button>
                       )}
                     </div>

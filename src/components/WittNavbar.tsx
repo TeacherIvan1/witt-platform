@@ -2,51 +2,60 @@ import { useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import type { Lang, PageRoute } from '../types/wittBrand';
-import { WITT_BRAND_CONFIG } from '../data/wittBrandData';
 import { WITT_EASE, Magnetic } from '../lib/motion';
 import { WittWordmark } from './WittLogo';
 
 interface WittNavbarProps {
   route: PageRoute;
   onNavigate: (next: PageRoute) => void;
+  onNavigateFaq: () => void;
   lang: Lang;
   onToggleLang: (next: Lang) => void;
   onOpenTalk: () => void;
 }
 
 /**
- * Animation #2: Magnetic Top Navbar & Pill Transitions.
- * Clean route pills (Home / Work / About us), centered clickable witt. wordmark,
- * ES/EN switch, schedule indicator, and arrow-sliding Hablemos pill CTA.
+ * Unified Top Navigation: Inicio · Soluciones · Nosotros · FAQ, centered witt. wordmark,
+ * ES/EN switcher, and magnetic Hablemos CTA (business hours relocated to Footer per Etapa 01).
  */
 export function WittNavbar({
   route,
   onNavigate,
+  onNavigateFaq,
   lang,
   onToggleLang,
   onOpenTalk,
 }: WittNavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const navItems: { id: PageRoute; href: string; label: string }[] =
+  const navItems: {
+    id: PageRoute | 'faq';
+    href: string;
+    label: string;
+    mobileLabel?: string;
+  }[] =
     lang === 'es'
       ? [
           { id: 'home', href: '#/', label: 'Inicio' },
           { id: 'work', href: '#/work', label: 'Soluciones' },
           { id: 'about', href: '#/about', label: 'Nosotros' },
+          { id: 'faq', href: '#faq', label: 'FAQ', mobileLabel: 'Preguntas frecuentes' },
         ]
       : [
           { id: 'home', href: '#/', label: 'Home' },
           { id: 'work', href: '#/work', label: 'Solutions' },
           { id: 'about', href: '#/about', label: 'About us' },
+          { id: 'faq', href: '#faq', label: 'FAQ', mobileLabel: 'FAQ' },
         ];
 
-  const hours = WITT_BRAND_CONFIG.hours[lang];
-
-  const handleNavClick = (id: PageRoute, e: React.MouseEvent) => {
+  const handleNavClick = (id: PageRoute | 'faq', e: React.MouseEvent) => {
     e.preventDefault();
-    onNavigate(id);
     setMobileOpen(false);
+    if (id === 'faq') {
+      onNavigateFaq();
+      return;
+    }
+    onNavigate(id);
   };
 
   return (
@@ -59,7 +68,7 @@ export function WittNavbar({
           className="pointer-events-auto hidden md:flex items-center gap-1.5"
         >
           {navItems.map((item) => {
-            const active = route === item.id;
+            const active = item.id !== 'faq' && route === item.id;
             return (
               <Magnetic key={item.id} strength={5}>
                 <a
@@ -113,7 +122,7 @@ export function WittNavbar({
           </a>
         </Magnetic>
 
-        {/* Right Controls: ES/EN Switch + Hours + Magnetic Hablemos Pill */}
+        {/* Right Controls: ES/EN Switch + Magnetic Hablemos Pill */}
         <div
           data-cursor-theme="light"
           className="pointer-events-auto flex items-center gap-1.5 sm:gap-3"
@@ -147,11 +156,6 @@ export function WittNavbar({
             </button>
           </div>
 
-          <div className="hidden lg:flex flex-col text-right text-[12px] leading-tight font-semibold text-[#343A46] bg-[#F5F6FA]/95 backdrop-blur-md px-3 py-1.5 rounded-xl border border-[#DCE0E7]">
-            <span>{hours.label}</span>
-            <span className="tabular-nums text-[#69707E]">{hours.value}</span>
-          </div>
-
           <Magnetic strength={6}>
             <button
               type="button"
@@ -180,7 +184,7 @@ export function WittNavbar({
             className="pointer-events-auto md:hidden mt-3 bg-white border border-[#DCE0E7] rounded-2xl p-4 shadow-editorial space-y-2"
           >
             {navItems.map((item) => {
-              const active = route === item.id;
+              const active = item.id !== 'faq' && route === item.id;
               return (
                 <a
                   key={item.id}
@@ -192,15 +196,13 @@ export function WittNavbar({
                       : 'text-[#343A46] bg-[#F5F6FA] hover:bg-[#B7F000] hover:text-[#111318]'
                   }`}
                 >
-                  <span>{item.label}</span>
+                  <span>{item.mobileLabel ?? item.label}</span>
                   {active && <span className="w-2 h-2 rounded-full bg-[#B7F000]" />}
                 </a>
               );
             })}
             <div className="pt-2 border-t border-[#DCE0E7] flex items-center justify-between text-xs text-[#69707E] px-1">
-              <span>
-                {hours.label} · {hours.value}
-              </span>
+              <span>{lang === 'es' ? 'Idioma' : 'Language'}</span>
               <div className="inline-flex rounded-full border border-[#DCE0E7] p-0.5">
                 <button
                   type="button"

@@ -1,11 +1,15 @@
 import { useRef } from 'react';
 import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
-import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import {
-  buildWhatsAppUrl,
-  WITT_BRAND_CONFIG,
-  WITT_WHATSAPP_CONTACTS,
-} from '../data/wittBrandData';
+  ArrowUpRight,
+  Facebook,
+  Github,
+  Instagram,
+  Linkedin,
+  Mail,
+  MessageCircle,
+} from 'lucide-react';
+import { buildWhatsAppUrl, WITT_BRAND_CONFIG } from '../data/wittBrandData';
 import { trackEvent } from '../lib/analytics';
 import { Magnetic } from '../lib/motion';
 import type { Lang, PageRoute } from '../types/wittBrand';
@@ -15,17 +19,23 @@ interface WittFooterProps {
   lang: Lang;
   onOpenTalk: () => void;
   onNavigate: (next: PageRoute) => void;
+  onNavigateFaq: () => void;
   onOpenCookieSettings: () => void;
 }
 
 /**
- * Animation #11: Rising Giant Wordmark Closing Footer (01:25–01:30, 01:55–02:02, 02:50–02:55).
- * Bold closing band + 4 real founder WhatsApp channels + legal links + rising oversized witt wordmark.
+ * Etapa 08: Commercial Conversion Footer.
+ * - Headline: "HAGAMOS QUE LA TECNOLOGÍA TRABAJE PARA TU NEGOCIO."
+ * - Differentiated dual CTAs: "Hablemos por WhatsApp" (direct corporate WA) vs "Enviar correo" (inquiry modal)
+ * - Centralized corporate WhatsApp Business + info@wittdev.com (Alternativa B)
+ * - Unified navigation "EXPLORA WITT" matching top navbar + FAQ
+ * - Optional social links ("SÍGUENOS": Instagram, Facebook, LinkedIn, GitHub) + business hours + legal bar
  */
 export function WittFooter({
   lang,
   onOpenTalk,
   onNavigate,
+  onNavigateFaq,
   onOpenCookieSettings,
 }: WittFooterProps) {
   const footerRef = useRef<HTMLElement>(null);
@@ -42,17 +52,18 @@ export function WittFooter({
   const wordmarkScale = useTransform(smoothProgress, [0.15, 0.95], [0.95, 1]);
 
   const hours = WITT_BRAND_CONFIG.hours[lang];
-  const waUrl = buildWhatsAppUrl(
+  const corporateWaUrl = buildWhatsAppUrl(
     lang === 'es'
-      ? 'Hola witt, vi wittdev.com y quiero conversar sobre cómo digitalizar o automatizar mi negocio.'
-      : 'Hi witt, I visited wittdev.com and would like to discuss digital tools or automation for my business.'
+      ? 'Hola equipo witt, quiero conversar sobre una solución digital para mi negocio.'
+      : 'Hi witt team, I would like to discuss a digital solution for my business.'
   );
 
   const verifiedSocials = [
-    { label: 'Instagram', url: WITT_BRAND_CONFIG.social.instagram },
-    { label: 'LinkedIn', url: WITT_BRAND_CONFIG.social.linkedin },
-    { label: 'Facebook', url: WITT_BRAND_CONFIG.social.facebook },
-  ].filter((item): item is { label: string; url: string } => Boolean(item.url));
+    { label: 'Instagram', url: WITT_BRAND_CONFIG.social.instagram, Icon: Instagram },
+    { label: 'Facebook', url: WITT_BRAND_CONFIG.social.facebook, Icon: Facebook },
+    { label: 'LinkedIn', url: WITT_BRAND_CONFIG.social.linkedin, Icon: Linkedin },
+    { label: 'GitHub', url: WITT_BRAND_CONFIG.social.github, Icon: Github },
+  ].filter((item): item is { label: string; url: string; Icon: typeof Instagram } => Boolean(item.url));
 
   const handleRouteClick = (next: PageRoute, e: React.MouseEvent) => {
     e.preventDefault();
@@ -78,8 +89,8 @@ export function WittFooter({
       />
 
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-7 sm:gap-10 pb-8 sm:pb-14">
-          {/* Left Hook & Primary WhatsApp / Modal CTAs */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10 pb-8 sm:pb-14">
+          {/* Left Commercial Hook & Differentiated Dual Buttons */}
           <div className="md:col-span-5 space-y-4 sm:space-y-6">
             <div className="flex items-center gap-3">
               <WittIsotipo variant="framed-graphite" size={34} />
@@ -88,43 +99,44 @@ export function WittFooter({
               </span>
             </div>
 
-            <h2 className="font-display-witt text-3xl sm:text-5xl lg:text-[54px] font-extrabold text-[#FFFFFF] leading-[1.02] tracking-[-0.03em]">
+            <h2 className="font-display-witt text-3xl sm:text-5xl lg:text-[48px] font-extrabold uppercase text-[#FFFFFF] leading-[1.02] tracking-[-0.03em]">
               {lang === 'es' ? (
                 <>
-                  Bueno, ya fue
+                  HAGAMOS QUE LA
                   <br />
-                  suficiente
+                  TECNOLOGÍA TRABAJE
                   <br />
-                  sitio web
+                  <span className="text-[#B7F000]">PARA TU NEGOCIO.</span>
                 </>
               ) : (
                 <>
-                  Okay, that&apos;s
+                  LET&apos;S MAKE
                   <br />
-                  enough
+                  TECHNOLOGY WORK
                   <br />
-                  website
+                  <span className="text-[#B7F000]">FOR YOUR BUSINESS.</span>
                 </>
               )}
             </h2>
 
+            {/* Two Distinct Conversion Actions */}
             <div className="flex flex-wrap gap-3">
               <Magnetic strength={6}>
                 <a
-                  href={waUrl}
+                  href={corporateWaUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() =>
                     trackEvent('whatsapp_click', {
-                      contact: 'Majo Iriarte',
+                      contact: 'WITT Business',
                       source: 'footer_primary',
                     })
                   }
                   data-cursor="pointer"
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#B7F000] text-[#111318] text-sm font-bold hover:brightness-95 transition-all"
                 >
-                  <MessageCircle className="w-4 h-4" />
-                  <span>WhatsApp</span>
+                  <MessageCircle className="w-4 h-4 stroke-[2.2]" />
+                  <span>{lang === 'es' ? 'Hablemos por WhatsApp' : 'Chat on WhatsApp'}</span>
                 </a>
               </Magnetic>
 
@@ -133,145 +145,159 @@ export function WittFooter({
                   type="button"
                   onClick={onOpenTalk}
                   data-cursor="pointer"
-                  className="group inline-flex items-center gap-2.5 pl-5 pr-1.5 py-1.5 rounded-full bg-[#343A46] text-[#F5F6FA] text-sm font-semibold border border-white/15 hover:bg-white hover:text-[#111318] transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#343A46] text-[#F5F6FA] text-sm font-semibold border border-white/15 hover:bg-white hover:text-[#111318] transition-colors"
                 >
-                  <span>{lang === 'es' ? 'Hablemos' : "Let's Talk"}</span>
-                  <span className="relative overflow-hidden w-8 h-8 rounded-full bg-[#B7F000] text-[#111318] flex items-center justify-center">
-                    <ArrowUpRight className="w-4 h-4 stroke-[2.5] transition-transform duration-300 group-hover:translate-x-4 group-hover:-translate-y-4" />
-                    <ArrowUpRight className="w-4 h-4 stroke-[2.5] absolute -translate-x-4 translate-y-4 transition-transform duration-300 group-hover:translate-x-0 group-hover:translate-y-0" />
-                  </span>
+                  <Mail className="w-4 h-4 text-[#B7F000]" />
+                  <span>{lang === 'es' ? 'Enviar correo' : 'Send an email'}</span>
                 </button>
               </Magnetic>
             </div>
 
-            <div className="pt-3 space-y-1">
-              <div className="text-xs uppercase tracking-wider text-[#C9CDD5]">
-                {lang === 'es' ? 'Escríbenos' : 'Email us'}
+            <p className="text-xs text-[#A7ADB8] pt-1">© 2026 witt — Whatever It Takes</p>
+          </div>
+
+          {/* Center Navigation: EXPLORA WITT (exact parity with navbar + FAQ) */}
+          <div className="md:col-span-3 md:col-start-6 flex flex-col justify-between gap-5 sm:gap-8">
+            <div className="space-y-3">
+              <div className="text-xs font-extrabold uppercase tracking-wider text-[#B7F000]">
+                {lang === 'es' ? 'EXPLORA WITT' : 'EXPLORE WITT'}
               </div>
-              <a
-                href={`mailto:${WITT_BRAND_CONFIG.email}`}
-                className="text-base sm:text-lg font-bold text-[#FFFFFF] hover:text-[#B7F000] transition-colors block"
-              >
-                {WITT_BRAND_CONFIG.email}
-              </a>
-              <p className="text-xs text-[#A7ADB8] pt-1">© 2026 witt — Whatever It Takes</p>
+              <div className="flex flex-col items-start gap-2.5 text-sm sm:text-base font-bold text-[#F5F6FA]">
+                <a
+                  href="#/"
+                  onClick={(e) => handleRouteClick('home', e)}
+                  className="group inline-flex items-center justify-between w-full max-w-[230px] hover:text-[#B7F000] transition-colors"
+                >
+                  <span>{lang === 'es' ? 'Inicio' : 'Home'}</span>
+                  <ArrowUpRight className="w-4 h-4 text-[#B7F000] opacity-75 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </a>
+                <a
+                  href="#/work"
+                  onClick={(e) => handleRouteClick('work', e)}
+                  className="group inline-flex items-center justify-between w-full max-w-[230px] hover:text-[#B7F000] transition-colors"
+                >
+                  <span>{lang === 'es' ? 'Soluciones' : 'Solutions'}</span>
+                  <ArrowUpRight className="w-4 h-4 text-[#B7F000] opacity-75 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </a>
+                <a
+                  href="#/about"
+                  onClick={(e) => handleRouteClick('about', e)}
+                  className="group inline-flex items-center justify-between w-full max-w-[230px] hover:text-[#B7F000] transition-colors"
+                >
+                  <span>{lang === 'es' ? 'Nosotros' : 'About us'}</span>
+                  <ArrowUpRight className="w-4 h-4 text-[#B7F000] opacity-75 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </a>
+                <a
+                  href="#faq"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigateFaq();
+                  }}
+                  className="group inline-flex items-center justify-between w-full max-w-[230px] hover:text-[#B7F000] transition-colors"
+                >
+                  <span>{lang === 'es' ? 'Preguntas frecuentes' : 'FAQ'}</span>
+                  <ArrowUpRight className="w-4 h-4 text-[#B7F000] opacity-75 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </a>
+              </div>
+            </div>
+
+            <div className="hidden sm:block text-sm font-medium text-[#C9CDD5] leading-snug">
+              {lang === 'es' ? (
+                <>
+                  Soluciones digitales prácticas,
+                  <br />
+                  con la capacitación necesaria para aprovecharlas.
+                </>
+              ) : (
+                <>
+                  Practical digital solutions,
+                  <br />
+                  with the training needed to own them.
+                </>
+              )}
             </div>
           </div>
 
-          {/* Compact 2-Column Wrapper on Mobile -> preserved 12-Col spans on Desktop */}
-          <div className="grid grid-cols-2 gap-5 md:contents">
-            {/* Center Navigation */}
-            <div className="md:col-span-3 md:col-start-6 flex flex-col justify-between gap-5 sm:gap-8">
-              <div className="space-y-2">
-                <div className="text-xs font-bold uppercase tracking-wider text-[#B7F000]">
-                  {lang === 'es' ? 'Páginas' : 'Main Menu'}
-                </div>
-                <div className="flex flex-col items-start gap-2 text-sm sm:text-lg font-bold text-[#F5F6FA]">
-                  <a
-                    href="#/"
-                    onClick={(e) => handleRouteClick('home', e)}
-                    className="group inline-flex items-center gap-1.5 hover:text-[#B7F000] transition-colors"
-                  >
-                    <span>{lang === 'es' ? 'Inicio' : 'Home'}</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-[#B7F000]" />
-                  </a>
-                  <a
-                    href="#/work"
-                    onClick={(e) => handleRouteClick('work', e)}
-                    className="group inline-flex items-center gap-1.5 hover:text-[#B7F000] transition-colors"
-                  >
-                    <span>{lang === 'es' ? 'Soluciones y Pilares' : 'Solutions & Pillars'}</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-[#B7F000]" />
-                  </a>
-                  <a
-                    href="#/about"
-                    onClick={(e) => handleRouteClick('about', e)}
-                    className="group inline-flex items-center gap-1.5 hover:text-[#B7F000] transition-colors"
-                  >
-                    <span>{lang === 'es' ? 'Sobre witt y el Equipo' : 'About us & Team'}</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-[#B7F000]" />
-                  </a>
-                </div>
+          {/* Right Column: Centralized Corporate Contact (Alternativa B) + Hours + Optional Socials */}
+          <div className="md:col-span-4 flex flex-col justify-between gap-5 sm:gap-7">
+            <div className="rounded-2xl bg-[#1C2029] border border-white/10 p-5 space-y-4">
+              <div className="text-xs font-extrabold uppercase tracking-wider text-[#B7F000]">
+                {lang === 'es' ? 'HABLEMOS' : "LET'S TALK"}
               </div>
 
-              <div className="hidden sm:block text-sm sm:text-base font-medium text-[#C9CDD5] leading-snug">
-                {lang === 'es' ? (
-                  <>
-                    Soluciones digitales prácticas,
-                    <br />
-                    con la capacitación necesaria para aprovecharlas.
-                  </>
-                ) : (
-                  <>
-                    Practical digital solutions,
-                    <br />
-                    with the training needed to own them.
-                  </>
-                )}
-              </div>
+              <a
+                href={corporateWaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() =>
+                  trackEvent('whatsapp_click', {
+                    contact: 'WITT Business',
+                    source: 'footer_centralized_card',
+                  })
+                }
+                className="group flex items-start justify-between gap-3 pb-3 border-b border-white/10 hover:text-[#B7F000] transition-colors"
+              >
+                <div className="flex items-start gap-3">
+                  <MessageCircle className="w-4 h-4 text-[#B7F000] mt-0.5 shrink-0" />
+                  <div>
+                    <div className="text-sm font-extrabold text-[#FFFFFF] group-hover:text-[#B7F000]">
+                      WhatsApp Business
+                    </div>
+                    <div className="text-xs text-[#C9CDD5]">
+                      {lang === 'es'
+                        ? `Atención comercial WITT · ${WITT_BRAND_CONFIG.whatsappDisplay}`
+                        : `WITT Commercial Desk · ${WITT_BRAND_CONFIG.whatsappDisplay}`}
+                    </div>
+                  </div>
+                </div>
+                <ArrowUpRight className="w-4 h-4 text-[#B7F000] shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+
+              <a
+                href={`mailto:${WITT_BRAND_CONFIG.email}`}
+                className="group flex items-start gap-3 hover:text-[#B7F000] transition-colors"
+              >
+                <Mail className="w-4 h-4 text-[#B7F000] mt-0.5 shrink-0" />
+                <div>
+                  <div className="text-sm font-extrabold text-[#FFFFFF] group-hover:text-[#B7F000]">
+                    {WITT_BRAND_CONFIG.email}
+                  </div>
+                  <div className="text-xs text-[#C9CDD5]">
+                    {lang === 'es' ? 'Correo corporativo' : 'Corporate email'}
+                  </div>
+                </div>
+              </a>
             </div>
 
-            {/* Far-Right Direct Founder WhatsApp Channels & Verified Socials */}
-            <div className="md:col-span-4 flex flex-col justify-between gap-5 sm:gap-8">
+            {verifiedSocials.length > 0 && (
               <div className="space-y-2">
-                <div className="text-xs font-bold uppercase tracking-wider text-[#B7F000]">
-                  {lang === 'es' ? 'WhatsApp Directo' : 'Direct WhatsApp'}
+                <div className="text-xs font-extrabold uppercase tracking-wider text-[#B7F000]">
+                  {lang === 'es' ? 'SÍGUENOS' : 'FOLLOW US'}
                 </div>
-                <ul className="space-y-2 text-xs sm:text-base font-bold text-[#F5F6FA]">
-                  {WITT_WHATSAPP_CONTACTS.map((contact) => (
-                    <li key={contact.id}>
-                      <a
-                        href={buildWhatsAppUrl(
-                          lang === 'es'
-                            ? `Hola ${contact.name.split(' ')[0]}, vi wittdev.com y quiero conversar sobre una solución digital.`
-                            : `Hi ${contact.name.split(' ')[0]}, I visited wittdev.com and would like to inquire about a digital solution.`,
-                          contact.digits
-                        )}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() =>
-                          trackEvent('whatsapp_click', {
-                            contact: contact.name,
-                            source: 'footer_directory',
-                          })
-                        }
-                        className="group flex flex-col sm:flex-row sm:items-center sm:justify-between w-full max-w-[300px] hover:text-[#B7F000] transition-colors"
-                      >
-                        <span>{contact.name}</span>
-                        <span className="inline-flex items-center gap-1 text-[11px] sm:text-sm text-[#C9CDD5] group-hover:text-[#B7F000] tabular-nums">
-                          {contact.display}
-                          <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                        </span>
-                      </a>
-                    </li>
+                <div className="flex flex-wrap gap-3">
+                  {verifiedSocials.map(({ label, url, Icon }) => (
+                    <a
+                      key={label}
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={label}
+                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#1C2029] border border-white/15 text-xs font-semibold text-[#F5F6FA] hover:border-[#B7F000] hover:text-[#B7F000] transition-colors"
+                    >
+                      <Icon className="w-3.5 h-3.5" />
+                      <span>{label}</span>
+                    </a>
                   ))}
-                </ul>
-
-                {verifiedSocials.length > 0 && (
-                  <div className="pt-3 flex flex-wrap gap-3 text-sm font-bold">
-                    {verifiedSocials.map((soc) => (
-                      <a
-                        key={soc.label}
-                        href={soc.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 hover:text-[#B7F000] transition-colors"
-                      >
-                        <span>{soc.label}</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </a>
-                    ))}
-                  </div>
-                )}
+                </div>
               </div>
+            )}
 
-              <div className="text-xs sm:text-sm font-medium text-[#F5F6FA]/90 leading-snug">
-                {WITT_BRAND_CONFIG.location[lang]}
-                <br />
-                <span className="text-[11px] sm:text-xs text-[#B7F000] tabular-nums">
-                  {hours.label} · {hours.value}
-                </span>
-              </div>
+            <div className="text-xs sm:text-sm font-medium text-[#F5F6FA]/90 leading-snug">
+              {WITT_BRAND_CONFIG.location[lang]}
+              <br />
+              <span className="text-[11px] sm:text-xs text-[#B7F000] tabular-nums">
+                {hours.label} · {hours.value}
+              </span>
             </div>
           </div>
         </div>

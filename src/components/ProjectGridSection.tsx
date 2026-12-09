@@ -221,7 +221,7 @@ export function ProjectGridSection({
                   transition={WITT_SPRING}
                   className="px-3 py-1 rounded-full bg-[#B7F000] text-[#111318] border border-[#111318] text-xs font-extrabold uppercase"
                 >
-                  {lang === 'es' ? '+ SaaS B2B' : '+ B2B SaaS'}
+                  {lang === 'es' ? '+ Sistemas a medida' : '+ Custom Systems'}
                 </motion.span>
                 <motion.span
                   initial={{ opacity: 0, scale: 0.75, rotate: 6 }}

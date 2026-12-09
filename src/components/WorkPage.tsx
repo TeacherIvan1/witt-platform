@@ -89,8 +89,8 @@ export function WorkPage({ lang, onOpenTalkWithService }: WorkPageProps) {
 
               <p className="text-base sm:text-xl text-[#343A46]/90 max-w-[620px] leading-relaxed font-medium">
                 {lang === 'es'
-                  ? 'Software SaaS B2B, plataformas web gestionadas, automatización de procesos, indexación técnica en Google, medición de métricas y capacitación directa.'
-                  : 'B2B SaaS products, managed web platforms, workflow automations, technical Google indexing, KPI tracking, and hands-on team training.'}
+                  ? 'Sitios web profesionales, sistemas y aplicaciones a medida, automatización de procesos, visibilidad en Google, analítica clara y capacitación directa.'
+                  : 'Professional websites, custom systems and applications, process automation, Google visibility, clear analytics, and hands-on team training.'}
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -115,7 +115,7 @@ export function WorkPage({ lang, onOpenTalkWithService }: WorkPageProps) {
 
                 <button
                   type="button"
-                  onClick={() => onOpenTalkWithService('saas')}
+                  onClick={() => onOpenTalkWithService('web-dev')}
                   data-cursor="pointer"
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#343A46] text-[#F5F6FA] text-sm font-semibold hover:bg-[#111318] transition-colors min-h-[44px]"
                 >
@@ -145,8 +145,8 @@ export function WorkPage({ lang, onOpenTalkWithService }: WorkPageProps) {
                 </h2>
                 <p className="text-sm text-[#C9CDD5] leading-relaxed">
                   {lang === 'es'
-                    ? 'Estamos publicando métricas e historias verificadas de clientes a medida que entran en producción. Mientras tanto, revisa nuestros 8 pilares de ejecución abajo o pídenos una demostración en vivo.'
-                    : 'We are publishing verified client stories and outcomes as systems go live. Explore our 8 execution pillars below or request a live walkthrough.'}
+                    ? 'Documentamos proyectos e historias verificadas de clientes a medida que entran en funcionamiento. Mientras tanto, revisa nuestra ruta de servicios abajo o pídenos una demostración en vivo.'
+                    : 'We publish verified client stories and real results as projects go live. Explore our service roadmap below or request a live walkthrough.'}
                 </p>
               </div>
             </motion.div>

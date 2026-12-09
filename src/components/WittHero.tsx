@@ -64,7 +64,7 @@ export function WittHero({ lang, onOpenTalk }: WittHeroProps) {
             className="flex justify-start lg:justify-end relative"
           >
             <h1 className="font-display-witt font-extrabold uppercase text-[#343A46] text-[10.4vw] sm:text-[8.8vw] lg:text-[7.1vw] leading-[1.0] tracking-[-0.035em] select-none max-w-full">
-              {lang === 'es' ? 'WHATEVER IT TAKES.' : 'WHATEVER IT TAKES.'}
+              {lang === 'es' ? 'QUIÉNES SOMOS.' : 'WHO WE ARE.'}
             </h1>
 
             {/* Floating tilted Acid Green badge with Black text (strictly accessible AAA contrast) */}
@@ -87,16 +87,16 @@ export function WittHero({ lang, onOpenTalk }: WittHeroProps) {
             <div className="font-display-witt font-extrabold uppercase text-[#111318] text-[10.4vw] sm:text-[8.8vw] lg:text-[7.1vw] leading-[1.04] tracking-[-0.035em] select-none max-w-full">
               {lang === 'es' ? (
                 <>
-                  TECNOLOGÍA QUE{' '}
+                  CUATRO FUNDADORES,{' '}
                   <span className="inline-block bg-[#B7F000] text-[#111318] px-3 sm:px-5 py-0.5 rounded-xl mt-1 sm:mt-2">
-                    SÍ FUNCIONA
+                    UN PROPÓSITO
                   </span>
                 </>
               ) : (
                 <>
-                  TECH BUILT FOR{' '}
+                  FOUR FOUNDERS,{' '}
                   <span className="inline-block bg-[#B7F000] text-[#111318] px-3 sm:px-5 py-0.5 rounded-xl mt-1 sm:mt-2">
-                    REAL WORK
+                    ONE PURPOSE
                   </span>
                 </>
               )}
@@ -209,19 +209,18 @@ export function WittHero({ lang, onOpenTalk }: WittHeroProps) {
               {lang === 'es' ? (
                 <>
                   <strong className="font-extrabold text-[#111318]">
-                    Hacemos que la tecnología trabaje para tu negocio.
+                    Creemos que la tecnología debe facilitar las cosas, no complicarlas.
                   </strong>{' '}
-                  Desarrollamos sitios web, catálogos, sistemas de reservas, automatizaciones y
-                  software SaaS, y capacitamos a tu equipo para aprovechar cada herramienta en su
-                  operación diaria.
+                  Desarrollamos sitios web, catálogos, sistemas de reservas y aplicaciones a medida,
+                  y enseñamos a tu equipo a utilizar cada herramienta en su operación diaria.
                 </>
               ) : (
                 <>
                   <strong className="font-extrabold text-[#111318]">
-                    We make technology work for your business.
+                    We believe technology should make things easier, not more complicated.
                   </strong>{' '}
-                  We build websites, digital catalogs, booking systems, workflow automations, and
-                  B2B SaaS tools—and train your team so they run them with real confidence.
+                  We build websites, digital catalogs, booking systems, and custom applications—and
+                  train your team so they manage them confidently every day.
                 </>
               )}
             </p>

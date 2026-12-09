@@ -250,15 +250,16 @@ export function WittStoryAndPillars({ lang, onOpenTalkWithContext }: WittStoryAn
               {lang === 'es' ? (
                 <>
                   <strong>witt (Whatever It Takes)</strong> nace para convertir el diseño, la web,
-                  el software SaaS y la automatización en herramientas prácticas y accesibles para
-                  negocios y emprendedores. Además de desarrollar e implementar cada solución,
-                  acompañamos a tu equipo con capacitación para que la aproveche todos los días.
+                  las aplicaciones a medida y la automatización en herramientas prácticas y
+                  accesibles para negocios y emprendedores. Además de desarrollar e implementar
+                  cada solución, acompañamos a tu equipo con capacitación para que la aproveche
+                  todos los días.
                 </>
               ) : (
                 <>
-                  <strong>witt (Whatever It Takes)</strong> turns design, web engineering, SaaS
-                  software, and automation into practical tools businesses use every day—backed by
-                  direct training so your team gains true autonomy.
+                  <strong>witt (Whatever It Takes)</strong> turns design, web engineering, custom
+                  business systems, and automation into practical tools teams use every day—backed
+                  by direct training so your staff manages them comfortably.
                 </>
               )}
             </p>
@@ -296,8 +297,8 @@ export function WittStoryAndPillars({ lang, onOpenTalkWithContext }: WittStoryAn
               </h2>
               <p className="text-[#343A46]/85 text-base sm:text-lg leading-[1.65]">
                 {lang === 'es'
-                  ? 'Unimos cercanía y rigor técnico en cuatro pilares claros: desarrollamos la solución correcta, la implementamos en tu operación, capacitamos a tu equipo para darle autonomía y respaldamos la plataforma con soporte y mantenimiento.'
-                  : 'We stay lean—four senior founders working directly with your business to develop the right tool, implement it into daily workflows, train your team, and maintain it reliably.'}
+                  ? 'Unimos cercanía y compromiso en cuatro pasos claros: desarrollamos la solución correcta, la implementamos en tu operación, capacitamos a tu equipo para gestionarla y respaldamos la herramienta con soporte y mantenimiento.'
+                  : 'We stay close—four founders working directly with your business to build the right tool, implement it into daily workflows, train your team, and keep it running reliably.'}
               </p>
             </motion.div>
 

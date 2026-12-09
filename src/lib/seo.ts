@@ -9,19 +9,19 @@ interface RouteMeta {
 const ROUTE_META: Record<Lang, Record<PageRoute, RouteMeta>> = {
   es: {
     home: {
-      title: 'witt — Whatever It Takes | Software SaaS, Web y Automatización',
+      title: 'witt — Whatever It Takes | Tecnología que resuelve para tu negocio',
       description:
-        'witt (wittdev.com): software SaaS B2B, desarrollo web, catálogos QR, reservas, automatización, indexación Google, métricas, pauta digital y capacitación.',
+        'witt (wittdev.com): desarrollo web, sistemas a medida, automatización de procesos, visibilidad en Google, analítica digital y capacitación.',
     },
     work: {
-      title: 'Proyectos y Soluciones | witt — Whatever It Takes',
+      title: 'Soluciones y Servicios | witt — Whatever It Takes',
       description:
-        'Explora nuestras arquitecturas digitales en SaaS B2B, catálogos y menús QR, automatización de reservas, rediseño de marca, SEO técnico en Google y soporte.',
+        'Explora nuestras soluciones en desarrollo web, catálogos QR, sistemas de reservas y gestión, automatización, diseño de marca, visibilidad en Google y capacitación.',
     },
     about: {
       title: 'Nosotros y Equipo Fundador | witt — Whatever It Takes',
       description:
-        'Conoce al equipo fundador de witt (Majo Iriarte, Ricardo Rivero, Laura Ledezma e Ivan Mancilla), nuestros principios y metodología práctica para tu negocio.',
+        'Conoce al equipo fundador de witt (Laura Ledezma, Majo Iriarte, Ricardo Rivero e Ivan Mancilla), nuestra forma de trabajar y cómo acompañamos a tu negocio.',
     },
     privacy: {
       title: 'Política de Privacidad | witt',
@@ -41,19 +41,19 @@ const ROUTE_META: Record<Lang, Record<PageRoute, RouteMeta>> = {
   },
   en: {
     home: {
-      title: 'witt — Whatever It Takes | B2B SaaS, Web Engineering & Automation',
+      title: 'witt — Whatever It Takes | Technology That Solves for Business',
       description:
-        'witt (wittdev.com): modular B2B SaaS products, managed websites, booking flows, workflow automation, brand redesign, Google indexing, metrics, and team training.',
+        'witt (wittdev.com): web development, custom systems, process automation, brand design, Google visibility, digital analytics, and team training.',
     },
     work: {
-      title: 'Selected Work & Solutions | witt — Whatever It Takes',
+      title: 'Solutions & Services | witt — Whatever It Takes',
       description:
-        'Browse witt software solutions across B2B SaaS, mobile catalogs, workflow automation, technical Google indexing, analytics telemetry, and team enablement.',
+        'Explore witt solutions across websites, QR catalogs, custom management systems, workflow automation, Google visibility, digital ads, and team training.',
     },
     about: {
       title: 'About Us & Founders | witt — Whatever It Takes',
       description:
-        'Meet the four witt co-founders (Majo Iriarte, Ricardo Rivero, Laura Ledezma, and Ivan Mancilla), our operating rules, and how we empower client teams.',
+        'Meet the four witt co-founders (Laura Ledezma, Majo Iriarte, Ricardo Rivero, and Ivan Mancilla), our operating principles, and how we support client teams.',
     },
     privacy: {
       title: 'Privacy Policy | witt',

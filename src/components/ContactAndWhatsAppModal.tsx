@@ -26,10 +26,10 @@ const SERVICE_OPTIONS: { id: ServiceId; es: string; en: string }[] = [
   { id: 'catalogs-menus', es: 'Catálogo / Menú QR', en: 'Catalog / QR Menu' },
   { id: 'booking-scheduling', es: 'Reservas y Citas', en: 'Booking & Scheduling' },
   { id: 'automation', es: 'Automatización', en: 'Automation' },
-  { id: 'saas', es: 'Software SaaS', en: 'B2B SaaS' },
+  { id: 'saas', es: 'Sistemas a Medida', en: 'Custom Systems' },
   { id: 'training', es: 'Capacitación', en: 'Team Training' },
   { id: 'support', es: 'Soporte y Mantenimiento', en: 'Support & Maintenance' },
-  { id: 'brand-growth', es: 'Marca, SEO y Ads', en: 'Brand, SEO & Ads' },
+  { id: 'brand-growth', es: 'Marca, Google y Publicidad', en: 'Brand, Google & Ads' },
 ];
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -512,7 +512,7 @@ export function ContactAndWhatsAppModal({
                           type="text"
                           value={business}
                           onChange={(e) => setBusiness(e.target.value)}
-                          placeholder={lang === 'es' ? 'Café / Clínica / SaaS' : 'Cafe / Clinic / SaaS'}
+                          placeholder={lang === 'es' ? 'Café / Clínica / Empresa' : 'Cafe / Clinic / Company'}
                           className="w-full rounded-xl border border-[#DCE0E7] bg-[#F5F6FA] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#343A46]"
                         />
                       </div>
@@ -659,8 +659,8 @@ export function ContactAndWhatsAppModal({
                               ? 'Enviando...'
                               : 'Sending...'
                             : lang === 'es'
-                              ? 'Preparar / Enviar brief'
-                              : 'Prepare / Submit brief'}
+                              ? 'Enviar consulta'
+                              : 'Send inquiry'}
                         </span>
                       </button>
                     </div>

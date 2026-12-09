@@ -63,7 +63,7 @@ export function ServicesJourneySection({ lang, onOpenTalkWithService }: Services
   const pathRef = useRef<SVGPathElement>(null);
   const reduced = useReducedMotion();
   const [markerPos, setMarkerPos] = useState({ x: 150, y: 30 });
-  const [openMobileId, setOpenMobileId] = useState<string>('srv-saas');
+  const [openMobileId, setOpenMobileId] = useState<string>('srv-web');
 
   const { scrollYProgress } = useScroll({
     target: journeyRef,
@@ -120,25 +120,25 @@ export function ServicesJourneySection({ lang, onOpenTalkWithService }: Services
             transition={{ duration: 0.6, ease: WITT_EASE }}
             className="lg:col-span-6 text-left lg:text-center space-y-2 sm:space-y-3"
           >
-            <h2 className="font-display-witt font-extrabold uppercase text-[#111318] text-3xl sm:text-6xl lg:text-[72px] leading-[0.96] tracking-[-0.03em]">
+            <h2 className="font-display-witt font-extrabold uppercase text-[#111318] text-3xl sm:text-5xl lg:text-[62px] leading-[0.96] tracking-[-0.03em]">
               {lang === 'es' ? (
                 <>
-                  8 PILARES DE
+                  DE LA NECESIDAD
                   <br />
-                  EJECUCIÓN
+                  A LA SOLUCIÓN
                 </>
               ) : (
                 <>
-                  8 PILLARS OF
+                  FROM NEED
                   <br />
-                  EXECUTION
+                  TO SOLUTION
                 </>
               )}
             </h2>
-            <p className="text-xs sm:text-base text-[#525866] max-w-[540px] mx-auto">
+            <p className="text-xs sm:text-base text-[#525866] max-w-[560px] mx-auto">
               {lang === 'es'
-                ? 'Del software SaaS y la web diaria hasta la indexación en Google, métricas, pauta y capacitación.'
-                : 'From modular SaaS and managed web systems to Google indexing, metrics telemetry, paid ads, and training.'}
+                ? 'Diseñamos, desarrollamos e implementamos herramientas digitales para ayudarte a trabajar mejor y seguir creciendo.'
+                : 'We design, build, and implement digital tools to help you work better and keep growing.'}
             </p>
           </motion.div>
 

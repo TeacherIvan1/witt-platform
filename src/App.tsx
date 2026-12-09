@@ -3,7 +3,6 @@ import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { DynamicWittCursor } from './components/DynamicWittCursor';
 import { Preloader } from './components/Preloader';
 import { WittNavbar } from './components/WittNavbar';
-import { FeedbackTab } from './components/FeedbackTab';
 import { HomeHeroSection } from './components/HomeHeroSection';
 import { CurvedArchMarquee } from './components/CurvedArchMarquee';
 import { ManifestoScrubSection } from './components/ManifestoScrubSection';
@@ -132,6 +131,22 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
+  const handleNavigateFaq = useCallback(() => {
+    const existing = document.getElementById('faq');
+    if (existing) {
+      existing.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    const targetHash = getHashForRoute('home');
+    if (window.location.hash !== targetHash) {
+      window.location.hash = targetHash;
+    }
+    setRoute('home');
+    window.setTimeout(() => {
+      document.getElementById('faq')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 160);
+  }, []);
+
   const handleCompletePreloader = useCallback(() => {
     setPreloaderVisible(false);
   }, []);
@@ -165,12 +180,11 @@ export default function App() {
         <WittNavbar
           route={route}
           onNavigate={handleNavigate}
+          onNavigateFaq={handleNavigateFaq}
           lang={lang}
           onToggleLang={setLang}
           onOpenTalk={() => handleOpenTalk()}
         />
-
-        <FeedbackTab lang={lang} onNavigate={handleNavigate} />
 
         <main>
           <AnimatePresence mode="wait">
@@ -278,6 +292,7 @@ export default function App() {
           lang={lang}
           onOpenTalk={() => handleOpenTalk()}
           onNavigate={handleNavigate}
+          onNavigateFaq={handleNavigateFaq}
           onOpenCookieSettings={() => setCookieSettingsOpen(true)}
         />
 

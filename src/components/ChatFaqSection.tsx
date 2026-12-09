@@ -58,8 +58,8 @@ export function ChatFaqSection({ lang, onOpenTalk }: ChatFaqSectionProps) {
 
             <p className="text-sm sm:text-base text-[#525866] leading-relaxed max-w-[420px]">
               {lang === 'es'
-                ? 'Cómo trabajamos, qué incluye la capacitación de tu equipo y cómo llevamos tu proyecto a producción.'
-                : 'How we scope builds, what live team training includes, and how we launch step by step.'}
+                ? 'Resolvemos tus dudas sobre nuestros servicios, cómo trabajamos y qué puedes esperar al contratar una solución con witt.'
+                : 'We answer your questions about our services, how we work, and what you can expect when partnering with witt.'}
             </p>
 
             {/* Subtly Animated Sticky WItt Brand Chat Illustration (shown on sm+ to keep mobile tight) */}
